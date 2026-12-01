@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Clock, MapPin, Users, ChevronRight, Calendar } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import LocationSection from "@/components/sections/LocationSection";
+import PageTitle from "@/components/ui/PageTitle";
 import { getSite, type Service } from "@/lib/content";
 import { getServiceTimesPage } from "@/lib/content/pages";
 import { ICONS } from "@/lib/icons";
@@ -64,7 +65,7 @@ function ServiceCard({ service }: { service: Service }) {
           </h3>
           {highlight && (
             <span
-              className="inline-block mt-0.5 text-xs font-semibold px-2 py-0.5 rounded-full"
+              className="inline-block mt-0.5 text-xs font-semibold px-2 py-0.5"
               style={{
                 backgroundColor: "var(--color-accent)",
                 color: "var(--color-dark)",
@@ -186,46 +187,11 @@ export default function ServiceTimesPage() {
   return (
     <main>
       {/* 1. Hero */}
-      <section
-        className="relative flex flex-col items-center justify-center text-center px-4"
-        style={{
-          minHeight: "40vh",
-          background:
-            "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 70%, var(--color-secondary) 120%)",
-        }}
-        aria-label="예배 안내 히어로"
-      >
-        <div className="flex flex-col items-center gap-4 max-w-xl">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "var(--color-white)",
-              border: "1px solid rgba(143,215,239,0.45)",
-            }}
-          >
-            {page.hero.badge}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-            {page.hero.title}
-          </h1>
-          <p
-            className="text-sm sm:text-base leading-relaxed"
-            style={{ color: "var(--color-white)" }}
-          >
-            {page.hero.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <PageTitle title={page.hero.title} lines={page.hero.lines} />
 
       {/* 2. 정기 예배 */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap">
           <SectionHeader
             label={page.regular.label}
             title={page.regular.title}
@@ -241,8 +207,8 @@ export default function ServiceTimesPage() {
       </section>
 
       {/* 3. 특별 예배 */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-white)" }}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap max-w-4xl mx-auto">
           <SectionHeader
             label={page.special.label}
             title={page.special.title}
@@ -286,14 +252,8 @@ export default function ServiceTimesPage() {
       </section>
 
       {/* 4. 처음 오시나요 CTA */}
-      <section
-        className="py-16 lg:py-20"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%)",
-        }}
-      >
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-6">
+      <section className="page-band">
+        <div className="page-wrap max-w-2xl mx-auto text-center flex flex-col items-center gap-6">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
             {page.cta.title}
           </h2>
@@ -311,7 +271,7 @@ export default function ServiceTimesPage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <Link
               href={page.cta.primary.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:brightness-110 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:brightness-110 active:scale-95"
               style={{ backgroundColor: "var(--color-accent)", color: "var(--color-dark)" }}
             >
               {page.cta.primary.label}
@@ -319,7 +279,7 @@ export default function ServiceTimesPage() {
             </Link>
             <Link
               href={page.cta.secondary.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:bg-white/20 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:bg-white/20 active:scale-95"
               style={{
                 backgroundColor: "rgba(255,255,255,0.12)",
                 color: "white",

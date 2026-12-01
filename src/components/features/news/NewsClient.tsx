@@ -54,19 +54,21 @@ export default function NewsClient({ items, categories }: { items: NewsItem[]; c
 
   return (
     <div>
-      <div className="flex items-center gap-2 flex-wrap mb-8" role="group" aria-label="분류">
-        {[ALL, ...categories].map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={cat === c}
-            style={chipStyle(cat === c)}
-            onClick={() => pick(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
+      {categories.length > 1 && (
+        <div className="flex items-center gap-2 flex-wrap mb-8" role="group" aria-label="분류">
+          {[ALL, ...categories].map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={cat === c}
+              style={chipStyle(cat === c)}
+              onClick={() => pick(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      )}
 
       {filtered.length === 0 ? (
         <EmptyState message="이 분류에 등록된 소식이 없습니다." />
@@ -105,7 +107,7 @@ export default function NewsClient({ items, categories }: { items: NewsItem[]; c
                         </span>
                         {n.pinned && (
                           <span
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold"
                             style={{ backgroundColor: "var(--color-bg-warm)", color: "var(--color-primary)" }}
                           >
                             <Pin className="w-3 h-3" aria-hidden="true" />

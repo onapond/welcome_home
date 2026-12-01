@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Instagram, Youtube, ChevronRight, MapPin } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import PageTitle from "@/components/ui/PageTitle";
 import { getSite } from "@/lib/content";
 import { getCommunityPage, type CommunityGroup } from "@/lib/content/pages";
 import { mediaUrl } from "@/lib/media";
@@ -36,39 +37,7 @@ export default function CommunityPage() {
   return (
     <main>
       {/* ── Hero ── */}
-      <section
-        className="relative flex flex-col items-center justify-center text-center px-4"
-        style={{
-          minHeight: "40vh",
-          background:
-            "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 70%, var(--color-secondary) 120%)",
-        }}
-        aria-label="공동체 히어로"
-      >
-        <div className="flex flex-col items-center gap-4 max-w-xl">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "var(--color-white)",
-              border: "1px solid rgba(143,215,239,0.45)",
-            }}
-          >
-            {page.hero.badge}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-            {page.hero.title}
-          </h1>
-          <p className="text-sm sm:text-base leading-relaxed max-w-md" style={{ color: "var(--color-white)" }}>
-            {page.hero.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <PageTitle title={page.hero.title} lines={page.hero.lines} />
 
       {/* ── Groups ── */}
       {page.groups.map((group, i) => {
@@ -80,10 +49,9 @@ export default function CommunityPage() {
           <section
             key={group.id}
             id={group.id}
-            className="py-20 lg:py-28"
-            style={{ backgroundColor: isEven ? "var(--color-bg)" : "var(--color-white)" }}
+            className="page-section"
           >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="page-wrap">
               <div
                 className={[
                   "flex flex-col gap-12 lg:gap-16 items-center",
@@ -156,7 +124,7 @@ export default function CommunityPage() {
                     {group.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full text-xs font-semibold"
+                        className="px-3 py-1 text-xs font-semibold"
                         style={{
                           backgroundColor: "var(--color-bg-warm)",
                           color: "var(--color-primary)",
@@ -197,7 +165,7 @@ export default function CommunityPage() {
                           href={site.sns.instagram}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:brightness-110"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-110"
                           style={{ backgroundColor: "var(--color-primary)", color: "white" }}
                         >
                           <Instagram className="w-4 h-4" />
@@ -209,7 +177,7 @@ export default function CommunityPage() {
                           href={site.sns.youtube}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all hover:brightness-110"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-110"
                           style={{
                             backgroundColor: "var(--color-bg-warm)",
                             color: "var(--color-primary)",
@@ -230,11 +198,8 @@ export default function CommunityPage() {
       })}
 
       {/* ── CTA ── */}
-      <section
-        className="py-20 text-center"
-        style={{ backgroundColor: "var(--color-primary)" }}
-      >
-        <div className="max-w-xl mx-auto px-4">
+      <section className="page-band text-center">
+        <div className="page-wrap max-w-xl mx-auto">
           <SectionHeader
             label={page.cta.label}
             title={page.cta.title}
@@ -248,7 +213,7 @@ export default function CommunityPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href={page.cta.primary.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
               style={{ backgroundColor: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)" }}
             >
               {page.cta.primary.label}
@@ -256,7 +221,7 @@ export default function CommunityPage() {
             </Link>
             <Link
               href={page.cta.secondary.href}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-semibold transition-all hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold transition-all hover:brightness-110"
               style={{ backgroundColor: "white", color: "var(--color-primary)" }}
             >
               <MapPin className="w-4 h-4" />

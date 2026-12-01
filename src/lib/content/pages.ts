@@ -24,6 +24,10 @@ const iconItem = z.strictObject({ icon, title: text, text });
 // ─── content/pages/home.yaml ─────────────────────────────────────────────────
 
 export const homeSchema = z.strictObject({
+  // 첫 화면 맨 위의 표어 배너 한 장(가로로 긴 그림, 2400×650). alt는 그림 속 글귀.
+  banner: z.strictObject({ image: mediaPath, alt: text }),
+  // 아래 hero · journey · newHere · community는 예전 첫 화면(src/components/sections)의 문구다.
+  // 지금 첫 화면은 쓰지 않지만 되돌릴 때를 위해 남겨 둔다(docs/design-legacy-look.md).
   hero: z.strictObject({
     badge: text,
     headline: text,

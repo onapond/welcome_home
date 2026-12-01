@@ -15,8 +15,8 @@ export default function LocationSection() {
   ];
 
   return (
-    <section id="location" className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-primary)" }}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="location" className="page-band">
+      <div className="page-wrap max-w-4xl mx-auto">
 
         {/* Header */}
         <div className="text-center mb-10">
@@ -64,7 +64,7 @@ export default function LocationSection() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-200 hover:brightness-110"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold transition-all duration-200 hover:brightness-110"
                   style={{
                     backgroundColor: "rgba(255,255,255,0.12)",
                     border: "1px solid rgba(255,255,255,0.2)",

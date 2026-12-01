@@ -50,7 +50,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
   const summary = [s.scripture, s.preacher, fmtDate(s.date)].filter(Boolean).join(" · ");
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -71,7 +71,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
             : []),
         ]}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+      <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
           <Link href="/sermons" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -118,7 +118,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
                   href={channel}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold"
                   style={{ color: "var(--color-white)", border: "1px solid rgba(255,255,255,0.35)" }}
                 >
                   유튜브 채널에서 찾아보기

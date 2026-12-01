@@ -43,7 +43,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
   }));
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
+    <main>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "홈", path: "/" },
@@ -51,7 +51,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
           { name: a.title, path: `/news/gallery/${a.id}` },
         ])}
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+      <div className="page-wrap">
         <Link href="/news/gallery" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           갤러리

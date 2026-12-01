@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BulletinClient from "@/components/features/bulletin/BulletinClient";
-import { NEWS_TABS, PageHero, fmtDate } from "@/components/features/news/shared";
+import { fmtDate } from "@/components/features/news/shared";
+import PageTitle from "@/components/ui/PageTitle";
 import { getBulletins } from "@/lib/content";
 import { getListPage } from "@/lib/content/lists";
 import { pageMetadata } from "@/lib/metadata";
@@ -21,9 +22,9 @@ export default function BulletinPage() {
 
   return (
     <main>
-      <PageHero label={page.label} title={page.heading} description={page.intro} tabs={NEWS_TABS} current="/news/bulletin" />
-      <section className="py-12 lg:py-16" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageTitle title={page.heading} lines={[page.intro]} />
+      <section>
+        <div className="page-wrap">
           <BulletinClient items={items} />
         </div>
       </section>

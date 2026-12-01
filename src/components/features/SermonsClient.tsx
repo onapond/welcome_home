@@ -61,29 +61,31 @@ export default function SermonsClient({ items, kinds, series }: Props) {
           }}
           aria-label="설교 검색"
           placeholder="제목, 본문, 설교자 검색"
-          className="w-full rounded-full pl-11 pr-5 py-3 text-sm outline-none focus:ring-2"
+          className="w-full pl-11 pr-5 py-3 text-sm outline-none focus:ring-2"
           style={{ backgroundColor: "var(--color-white)", border: "1px solid rgba(43,58,140,0.15)", color: "var(--color-dark)" }}
         />
       </div>
 
       <div className="flex flex-col gap-3 mb-8">
-        <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="예배 종류">
-          <span className={label} style={{ color: "var(--color-dark-soft)" }}>예배</span>
-          {[ALL, ...kinds].map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={kind === k}
-              style={chipStyle(kind === k)}
-              onClick={() => {
-                setKind(k);
-                setVisible(PAGE_SIZE);
-              }}
-            >
-              {k}
-            </button>
-          ))}
-        </div>
+        {kinds.length > 1 && (
+          <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="예배 종류">
+            <span className={label} style={{ color: "var(--color-dark-soft)" }}>예배</span>
+            {[ALL, ...kinds].map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={kind === k}
+                style={chipStyle(kind === k)}
+                onClick={() => {
+                  setKind(k);
+                  setVisible(PAGE_SIZE);
+                }}
+              >
+                {k}
+              </button>
+            ))}
+          </div>
+        )}
         {series.length > 0 && (
           <div className="flex items-center gap-2">
             <label htmlFor="series-select" className={label} style={{ color: "var(--color-dark-soft)" }}>
@@ -96,7 +98,7 @@ export default function SermonsClient({ items, kinds, series }: Props) {
                 setSeriesSel(e.target.value);
                 setVisible(PAGE_SIZE);
               }}
-              className="rounded-full px-4 py-2 text-sm"
+              className="px-4 py-2 text-sm"
               style={{ backgroundColor: "var(--color-white)", border: "1px solid rgba(43,58,140,0.15)", color: "var(--color-dark)" }}
             >
               <option value={ALL}>{ALL}</option>

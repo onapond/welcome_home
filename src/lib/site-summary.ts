@@ -6,9 +6,7 @@
 // ──────────────────────────────────────────
 
 import type { Site } from "@/lib/content/schema";
-import { getCommunityPage } from "@/lib/content/pages";
 import { fullAddress, latestMotto } from "@/lib/content/site-format";
-import type { NavChild } from "@/lib/nav";
 
 export { fullAddress, latestMotto };
 
@@ -25,8 +23,6 @@ export interface SiteSummary {
   email?: string;
   youtube?: string;
   instagram?: string;
-  /** 바닥글 「공동체」 링크 — 검증된 community.yaml groups에서 만든다. */
-  communityLinks: NavChild[];
 }
 
 /** "02-714-0041~3" → "tel:027140041" (대표번호의 첫 번호만 사용) */
@@ -35,10 +31,7 @@ export function telHref(phone: string): string {
   return `tel:${first.replace(/[^\d+]/g, "")}`;
 }
 
-export function buildSiteSummary(
-  site: Site,
-  groups: { id: string; title: string }[] = getCommunityPage().groups,
-): SiteSummary {
+export function buildSiteSummary(site: Site): SiteSummary {
   return {
     name: site.name,
     nameEn: site.nameEn,
@@ -52,6 +45,5 @@ export function buildSiteSummary(
     email: site.email,
     youtube: site.sns.youtube,
     instagram: site.sns.instagram,
-    communityLinks: groups.map((g) => ({ label: g.title, href: `/community#${g.id}` })),
   };
 }

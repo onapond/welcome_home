@@ -46,7 +46,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
     .sort((x, y) => x.id.localeCompare(y.id));
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
+    <main>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "홈", path: "/" },
@@ -54,7 +54,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
           { name: title, path: `/news/bulletin/${b.id}` },
         ])}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+      <div className="page-wrap max-w-3xl">
         <Link href="/news/bulletin" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           주보 목록
@@ -81,7 +81,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
                     <Link
                       href={`/news/bulletin/${w.id}`}
                       aria-current={current ? "page" : undefined}
-                      className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold"
+                      className="inline-block px-4 py-1.5 text-sm font-semibold"
                       style={
                         current
                           ? { backgroundColor: "var(--color-primary)", color: "var(--color-white)" }
@@ -104,7 +104,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
               href={pdf}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full text-sm font-semibold"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm font-semibold"
               style={{ backgroundColor: "var(--color-primary)", color: "var(--color-white)" }}
             >
               <Download className="w-4 h-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
             href={pdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full text-sm font-semibold"
+            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm font-semibold"
             style={{ backgroundColor: "var(--color-primary)", color: "var(--color-white)" }}
           >
             <ExternalLink className="w-4 h-4" aria-hidden="true" />

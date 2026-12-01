@@ -64,7 +64,7 @@ export default function GalleryClient({ items }: { items: AlbumItem[] }) {
                   className="object-cover"
                 />
                 <span
-                  className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs"
+                  className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-xs"
                   style={{ backgroundColor: "rgba(26,30,44,0.7)", color: "var(--color-white)" }}
                 >
                   <Images className="w-3 h-3" aria-hidden="true" />

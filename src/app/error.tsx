@@ -28,7 +28,7 @@ export default function Error({
   return (
     <main
       className="flex flex-col items-center justify-center text-center px-4 py-24"
-      style={{ minHeight: "60vh", backgroundColor: "var(--color-bg)" }}
+      style={{ minHeight: "40vh" }}
     >
       <div className="flex flex-col items-center gap-5 max-w-md">
         <h1 className="font-serif text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-dark)" }}>
@@ -43,7 +43,7 @@ export default function Error({
         <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
           <button
             onClick={reset}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-95"
             style={{ backgroundColor: "var(--color-primary)" }}
           >
             <RefreshCw className="w-4 h-4" strokeWidth={1.75} />
@@ -52,7 +52,7 @@ export default function Error({
 
           <a
             href={site.phoneHref}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all hover:brightness-105"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition-all hover:brightness-105"
             style={{
               backgroundColor: "var(--color-white)",
               color: "var(--color-primary)",

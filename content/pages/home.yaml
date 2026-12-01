@@ -1,12 +1,19 @@
-# 홈페이지(/) 문구 — 첫 화면(히어로) · 표어 여정 · 새가족 안내 · 공동체 섹션 제목.
-#   - 예배 시간 바는 site.yaml의 예배 목록, 공동체 카드는 community.yaml, 오시는 길은 location.yaml을 읽는다.
+# 홈페이지(/) — 첫 화면은 표어 배너 한 장 + 최신 설교 · 교회앨범 · 교회주보 칸이다(옛 사이트와 같은 모양).
+#   - 세 칸의 내용은 content/sermons · albums · bulletins의 최근 글에서 저절로 나온다.
+#   - 표어가 바뀌면 banner의 그림(가로 2400 × 세로 650쯤의 긴 그림)과 alt(그림 속 글귀)를 바꾼다.
+#   - banner 아래의 hero · journey · newHere · community는 예전 첫 화면의 문구다.
+#     지금은 화면에 나오지 않지만 형식 검사는 받으므로 지우지 말고 그대로 둔다.
 #   - 문구 안의 {{phone}} {{address}} {{service.sunday.time}} {{motto.latest.text}} 같은 표시는
 #     site.yaml의 값으로 바뀐다(쓸 수 있는 이름 목록은 content/README.md 「자리표시」).
 #   - icon 값은 정해진 이름만 쓸 수 있다: sun moon heart sunrise users music target book-open shield
 #     globe baby parking map-pin clock train bus home footprints arrow-up-right
-#   - 사진은 image/src에 경로를 적으면 자리표시 대신 나온다(비워 두면 「사진 준비 중」).
 #
 # TODO(이전): 옛 사이트 확인 전 — 소개 문구·교통편·주차 안내는 옛 사이트와 대조 후 바로잡는다.
+
+banner:
+  # 옛 사이트의 2026 표어 배너
+  image: /images/site/home-banner.webp
+  alt: "{{motto.latest.text}}"
 
 hero:
   badge: "{{motto.latest.year}} 표어"
