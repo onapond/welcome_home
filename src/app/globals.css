@@ -307,7 +307,8 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 
 /*
   주 메뉴: 어느 메뉴에 올리든(또는 키보드로 들어오면) 모든 하위 메뉴 상자가 함께 열린다.
-  상자 높이는 항목이 가장 많은 메뉴에 맞춘다(--gnb-rows, Header.tsx). 뒤의 흰 판은 ::after.
+  상자는 제 항목 수만큼만 차지한다(빈 남색 칸을 만들지 않는다). 뒤의 흰 판(::after)만
+  항목이 가장 많은 메뉴 높이에 맞춘다(--gnb-rows, Header.tsx).
 */
 .gnb::after {
   content: "";
@@ -322,7 +323,6 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 }
 
 .gnb-sub {
-  min-height: calc(var(--gnb-rows) * 2.75rem);
   margin-top: 1.25rem;
   transform: translateX(-50%);
 }
