@@ -84,7 +84,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
           <p className="text-xs font-semibold" style={{ color: "var(--color-primary)" }}>
             {s.kind}
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mt-2" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mt-2" style={{ color: "var(--color-primary)" }}>
             {s.title}
           </h1>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm" style={{ color: "var(--color-dark-soft)" }}>

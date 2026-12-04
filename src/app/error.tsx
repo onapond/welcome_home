@@ -31,7 +31,7 @@ export default function Error({
       style={{ minHeight: "40vh" }}
     >
       <div className="flex flex-col items-center gap-5 max-w-md">
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-dark)" }}>
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>
           일시적인 문제가 발생했습니다
         </h1>
         <p className="text-sm leading-relaxed" style={{ color: "var(--color-dark-soft)" }}>

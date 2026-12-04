@@ -17,7 +17,7 @@
   --color-secondary-light: #8FD7EF;
   --color-accent: #D4A843;
   /* 하위 페이지 경로 막대 · 모바일 메뉴 서랍 */
-  --color-bar: #295991;
+  --color-bar: #283891; /* 옛 사이트 막대 파랑 #295991 → 12/4 남색 하나로(바닥글 · 옆 메뉴와 맞춤) */
 
   /* 텍스트 */
   --color-dark: #333333;
@@ -461,6 +461,11 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
   margin-block: 2rem;
   padding-block: 2.5rem;
   background-color: var(--color-primary);
+}
+
+/* 남색 바닥글 바로 위에 오는 띠는 회색으로 — 남색 덩어리가 겹쳐 보이지 않게 */
+.page-band-light {
+  background-color: var(--color-bg-warm);
 }
 
 @media (min-width: 40rem) {

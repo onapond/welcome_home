@@ -15,32 +15,28 @@ export default function LocationSection() {
   ];
 
   return (
-    <section id="location" className="page-band">
+    <section id="location" className="page-band page-band-light">
       <div className="page-wrap max-w-4xl mx-auto">
 
         {/* Header */}
         <div className="text-center mb-10">
           <p
             className="text-xs font-semibold mb-3"
-            style={{ color: "var(--color-secondary)" }}
+            style={{ color: "var(--color-primary)" }}
           >
             {location.label}
           </p>
-          <h2 className="font-serif text-3xl font-bold text-white mb-3">
+          <h2 className="font-serif text-3xl font-bold text-primary mb-3">
             {site.name}
           </h2>
-          <p className="text-sm" style={{ color: "rgba(255,255,255,0.65)" }}>
+          <p className="text-sm" style={{ color: "var(--color-dark-soft)" }}>
             {fullAddress(site.address)}
           </p>
         </div>
 
         {/* Map + directions — 화면 속 지도는 구글(키 없음), 길찾기는 카카오 · 네이버 앱으로 연결한다 */}
         <div
-          className="rounded-2xl mb-8 overflow-hidden"
-          style={{
-            backgroundColor: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.1)",
-          }}
+          className="mb-8 overflow-hidden bg-white"
         >
           <iframe
             src={googleMapEmbedUrl(site)}
@@ -52,8 +48,8 @@ export default function LocationSection() {
           />
           <div className="flex flex-col items-center justify-center px-6 py-8 gap-5 text-center">
             <div>
-              <p className="text-sm font-medium text-white mb-1">{location.directions.title}</p>
-              <p className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>
+              <p className="text-sm font-medium text-dark mb-1">{location.directions.title}</p>
+              <p className="text-xs" style={{ color: "var(--color-dark-soft)" }}>
                 {location.directions.text}
               </p>
             </div>
@@ -65,11 +61,7 @@ export default function LocationSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold transition-all duration-200 hover:brightness-110"
-                  style={{
-                    backgroundColor: "rgba(255,255,255,0.12)",
-                    border: "1px solid rgba(255,255,255,0.2)",
-                    color: "white",
-                  }}
+                  style={{ backgroundColor: "var(--color-primary)", color: "white" }}
                 >
                   {label}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -88,30 +80,26 @@ export default function LocationSection() {
             return (
             <div
               key={id}
-              className="flex items-start gap-4 rounded-xl px-5 py-4"
-              style={{
-                backgroundColor: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.08)",
-              }}
+              className="flex items-start gap-4 bg-white px-5 py-4"
             >
               <div
                 className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg"
-                style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+                style={{ backgroundColor: "var(--color-bg-warm)" }}
               >
                 <Icon
                   className="w-4 h-4"
-                  style={{ color: "var(--color-secondary)" }}
+                  style={{ color: "var(--color-primary)" }}
                   strokeWidth={1.75}
                 />
               </div>
               <div>
                 <p
                   className="text-xs font-semibold mb-0.5"
-                  style={{ color: "var(--color-secondary-light)" }}
+                  style={{ color: "var(--color-primary)" }}
                 >
                   {label}
                 </p>
-                <p className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
+                <p className="text-sm" style={{ color: "var(--color-dark)" }}>
                   {text}
                 </p>
               </div>
@@ -121,33 +109,29 @@ export default function LocationSection() {
 
           {/* Phone */}
           <div
-            className="flex items-start gap-4 rounded-xl px-5 py-4"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
+            className="flex items-start gap-4 bg-white px-5 py-4"
           >
             <div
               className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg"
-              style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+              style={{ backgroundColor: "var(--color-bg-warm)" }}
             >
               <Phone
                 className="w-4 h-4"
-                style={{ color: "var(--color-secondary)" }}
+                style={{ color: "var(--color-primary)" }}
                 strokeWidth={1.75}
               />
             </div>
             <div>
               <p
                 className="text-xs font-semibold mb-0.5"
-                style={{ color: "var(--color-secondary-light)" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 전화
               </p>
               <a
                 href={telHref(site.phone)}
-                className="text-sm underline underline-offset-4 decoration-white/30 hover:text-white"
-                style={{ color: "rgba(255,255,255,0.85)" }}
+                className="text-sm underline underline-offset-4 decoration-primary/30 hover:text-primary"
+                style={{ color: "var(--color-dark)" }}
               >
                 {site.phone}
               </a>
@@ -157,30 +141,26 @@ export default function LocationSection() {
           {/* Fax */}
           {site.fax && (
           <div
-            className="flex items-start gap-4 rounded-xl px-5 py-4"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
+            className="flex items-start gap-4 bg-white px-5 py-4"
           >
             <div
               className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-lg"
-              style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+              style={{ backgroundColor: "var(--color-bg-warm)" }}
             >
               <Printer
                 className="w-4 h-4"
-                style={{ color: "var(--color-secondary)" }}
+                style={{ color: "var(--color-primary)" }}
                 strokeWidth={1.75}
               />
             </div>
             <div>
               <p
                 className="text-xs font-semibold mb-0.5"
-                style={{ color: "var(--color-secondary-light)" }}
+                style={{ color: "var(--color-primary)" }}
               >
                 FAX
               </p>
-              <p className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>
+              <p className="text-sm" style={{ color: "var(--color-dark)" }}>
                 {site.fax}
               </p>
             </div>

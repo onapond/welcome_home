@@ -60,7 +60,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
           주보 목록
         </Link>
         <header className="mt-6">
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold" style={{ color: "var(--color-primary)" }}>
             {title}
           </h1>
           <p className="text-sm mt-2" style={{ color: "var(--color-dark-soft)" }}>

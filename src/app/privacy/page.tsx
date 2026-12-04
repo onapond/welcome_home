@@ -25,7 +25,7 @@ export default function PrivacyPage() {
     <main>
       <div className="page-wrap max-w-3xl">
         <header className="pb-8 border-b" style={{ borderColor: "rgba(43,58,140,0.12)" }}>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-primary)" }}>
             {page.title}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed mt-4" style={{ color: "var(--color-dark-soft)" }}>

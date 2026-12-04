@@ -107,7 +107,7 @@ export default function CommunityPage() {
                   </div>
 
                   <div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-1" style={{ color: "var(--color-dark)" }}>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-1" style={{ color: "var(--color-primary)" }}>
                       {group.title}
                     </h2>
                     <p className="text-sm" style={{ color: "var(--color-dark-soft)" }}>
@@ -198,23 +198,22 @@ export default function CommunityPage() {
       })}
 
       {/* ── CTA ── */}
-      <section className="page-band text-center">
+      <section className="page-band page-band-light text-center">
         <div className="page-wrap max-w-xl mx-auto">
           <SectionHeader
             label={page.cta.label}
             title={page.cta.title}
             align="center"
             className="mb-4"
-            onDark
           />
-          <p className="text-sm sm:text-base leading-relaxed mb-8" style={{ color: "rgba(255,255,255,0.75)" }}>
+          <p className="text-sm sm:text-base leading-relaxed mb-8" style={{ color: "var(--color-dark-soft)" }}>
             {page.cta.text}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href={page.cta.primary.href}
               className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
-              style={{ backgroundColor: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.3)" }}
+              style={{ backgroundColor: "var(--color-primary)" }}
             >
               {page.cta.primary.label}
               <ChevronRight className="w-4 h-4" />
@@ -222,7 +221,7 @@ export default function CommunityPage() {
             <Link
               href={page.cta.secondary.href}
               className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold transition-all hover:brightness-110"
-              style={{ backgroundColor: "white", color: "var(--color-primary)" }}
+              style={{ backgroundColor: "white", color: "var(--color-primary)", border: "1px solid var(--color-primary)" }}
             >
               <MapPin className="w-4 h-4" />
               {page.cta.secondary.label}

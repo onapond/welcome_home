@@ -39,11 +39,9 @@ function VisitSteps({ steps }: { steps: NonNullable<VisitPage["steps"]> }) {
                     style={{ backgroundColor: "rgba(43,58,140,0.15)" }}
                   />
                 )}
-                <span
-                  className="relative flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  <Icon className="w-5 h-5 text-white" strokeWidth={1.75} aria-hidden="true" />
+                {/* 홈 「처음 오셨나요?」와 같은 원: 흰 바탕 + 회색 테 + 남색 아이콘 */}
+                <span className="relative flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full border-4 border-bg-warm bg-white lg:w-24 lg:h-24 lg:border-[6px]">
+                  <Icon className="w-5 h-5 text-primary lg:w-8 lg:h-8" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="pt-1 lg:pt-0">
                   <p className="text-xs font-bold tracking-wide mb-1" style={{ color: "var(--color-primary-light)" }}>

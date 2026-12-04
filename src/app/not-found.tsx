@@ -40,7 +40,7 @@ export default function NotFound() {
       </div>
 
       {/* Heading */}
-      <h1 className="font-serif text-2xl sm:text-3xl font-bold mb-3" style={{ color: "var(--color-dark)" }}>
+      <h1 className="font-serif text-2xl sm:text-3xl font-bold mb-3" style={{ color: "var(--color-primary)" }}>
         페이지를 찾을 수 없습니다
       </h1>
 
