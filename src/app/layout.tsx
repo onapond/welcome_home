@@ -1,27 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
-// Noto Serif KR is vendored (scripts/fonts/fetch-noto-serif-kr.mjs) so the
-// build never downloads fonts. Imported before globals.css like next/font was.
-import "./fonts/noto-serif-kr.css";
-import { NOTO_SERIF_KR_PRELOAD } from "./fonts/noto-serif-kr";
-// Pretendard is vendored the same way (scripts/fonts/fetch-pretendard.mjs).
+// Site font: Chungpa Sans = Gmarket Sans, the old site's font, vendored by
+// scripts/fonts/build-chungpa-sans.py so the build never downloads fonts.
+import "./fonts/chungpa-sans.css";
+import { CHUNGPA_SANS_PRELOAD } from "./fonts/chungpa-sans";
+// Pretendard (scripts/fonts/fetch-pretendard.mjs) only draws the characters
+// Chungpa Sans lacks (hanja, rare symbols); its slices load on demand.
 import "./fonts/pretendard.css";
-import { PRETENDARD_PRELOAD } from "./fonts/pretendard";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileActionBar from "@/components/layout/MobileActionBar";
+import SubFrame from "@/components/layout/SubFrame";
 import { SiteProvider } from "@/components/layout/SiteProvider";
 import { getSite } from "@/lib/content";
 import { JsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { rssAlternate } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 import { buildSiteSummary } from "@/lib/site-summary";
-
-// Same file next/font preloaded before (the latin subset), from the same
-// content-versioned folder as the CSS. Korean slices are fetched on demand
-// through unicode-range.
-const SERIF_PRELOAD = NOTO_SERIF_KR_PRELOAD;
 
 export function generateMetadata(): Metadata {
   const site = getSite();
@@ -70,9 +66,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  preload(SERIF_PRELOAD, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-  // The body-text slice with the most common menu/heading syllables.
-  preload(PRETENDARD_PRELOAD, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  // The slice with the most menu/heading syllables, in both weights. Other
+  // slices are fetched on demand through unicode-range.
+  for (const href of CHUNGPA_SANS_PRELOAD) {
+    preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
     <html lang="ko" className="h-full">
       <body className="min-h-full flex flex-col antialiased">
@@ -82,10 +80,8 @@ export default function RootLayout({
         </a>
         <SiteProvider site={buildSiteSummary(getSite())}>
           <Header />
-          {/* Pages render their own <main>; a second one here would nest landmarks. */}
-          <div id="main-content" tabIndex={-1} className="flex-1 outline-none shadow-none">
-            {children}
-          </div>
+          {/* 하위 페이지의 구름 띠 · 경로 막대 · 옆 메뉴. 본문 바로가기의 도착점(#main-content)도 여기서 그린다. */}
+          <SubFrame>{children}</SubFrame>
           {/* 빌드한 해를 넘겨 서버 HTML과 첫 클라이언트 렌더의 연도를 맞춘다 */}
           <Footer buildYear={new Date().getFullYear()} />
           <MobileActionBar />

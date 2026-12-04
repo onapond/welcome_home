@@ -121,7 +121,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/파일이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
 | 교역자 | `content/staff.yaml` | `public/images/staff/` |
-| 홈 첫 화면 사진 | `content/pages/home.yaml`의 `hero.slides` | `public/images/site/` |
+| 홈 첫 화면 배너 그림 | `content/pages/home.yaml`의 `banner` | `public/images/site/` |
 | 공동체 사진 · 로고 | `content/pages/community.yaml`의 `image` · `logo` | `public/images/site/` |
 
 ## 파일 · 사진 · PDF 규칙

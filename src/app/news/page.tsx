@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NewsClient from "@/components/features/news/NewsClient";
-import { NEWS_TABS, PageHero } from "@/components/features/news/shared";
-import { NEWS_CATEGORIES, getNews } from "@/lib/content";
+import PageTitle from "@/components/ui/PageTitle";
+import { NEWCOMER_CATEGORY, NEWS_CATEGORIES, getNews } from "@/lib/content";
 import { getListPage } from "@/lib/content/lists";
 import { thumbUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,7 +12,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function NewsPage() {
-  const news = getNews();
+  // 새가족 소개는 「새가족소개」(/news/newcomers)에 따로 모은다.
+  const news = getNews().filter((n) => n.category !== NEWCOMER_CATEGORY);
   const page = getListPage("news");
   const categories = NEWS_CATEGORIES.filter((c) => news.some((n) => n.category === c));
   const items = news.map((n) => ({
@@ -26,9 +27,9 @@ export default function NewsPage() {
 
   return (
     <main>
-      <PageHero label={page.label} title={page.heading} description={page.intro} tabs={NEWS_TABS} current="/news" />
-      <section className="py-12 lg:py-16" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageTitle title={page.heading} lines={[page.intro]} />
+      <section>
+        <div className="page-wrap">
           <NewsClient items={items} categories={[...categories]} />
         </div>
       </section>

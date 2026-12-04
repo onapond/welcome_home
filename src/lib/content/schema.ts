@@ -346,6 +346,8 @@ function mergeVideo<T extends { video?: Video; youtube?: string }>({ youtube, ..
 }
 
 export const SERMON_KINDS = ["주일예배", "수요예배", "금요기도회", "새벽기도", "특별예배"] as const;
+/** 「금요예배」 목록(/sermons/friday)에 따로 모으는 종류 — 나머지는 「주일예배」(/sermons). */
+export const FRIDAY_KIND = "금요기도회" satisfies (typeof SERMON_KINDS)[number];
 
 export const sermonSchema = z.strictObject({
   title: text,
@@ -371,6 +373,8 @@ export const praiseSchema = z.strictObject({
   .transform(mergeVideo);
 
 export const NEWS_CATEGORIES = ["공지", "소식", "간증", "새가족", "중보기도"] as const;
+/** 「새가족소개」 목록(/news/newcomers)에 따로 모으는 분류 — 나머지는 「소식」(/news). */
+export const NEWCOMER_CATEGORY = "새가족" satisfies (typeof NEWS_CATEGORIES)[number];
 
 /**
  * A news (or video post) photo: either just a path, or { src, alt, thumb }

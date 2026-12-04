@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Phone, MapPin, Clock, Mail, CheckCircle, Send, HandHeart } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PhoneLinkText from "@/components/ui/PhoneLinkText";
+import PageTitle from "@/components/ui/PageTitle";
 import type { ContactPage } from "@/lib/content/pages";
 
 interface ContactClientProps {
@@ -105,43 +106,11 @@ export default function ContactClient({
   return (
     <main>
       {/* ── Hero ── */}
-      <section
-        className="relative flex flex-col items-center justify-center text-center px-4"
-        style={{
-          minHeight: "36vh",
-          background:
-            "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 70%, var(--color-secondary) 120%)",
-        }}
-        aria-label="문의 히어로"
-      >
-        <div className="flex flex-col items-center gap-4 max-w-xl">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "var(--color-white)",
-              border: "1px solid rgba(143,215,239,0.45)",
-            }}
-          >
-            {page.hero.badge}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
-            {page.hero.title}
-          </h1>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--color-white)" }}>
-            {page.hero.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <PageTitle title={page.hero.title} lines={page.hero.lines} />
 
       {/* ── Contact Info + Form ── */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
 
             {/* Left — Info */}
@@ -191,7 +160,7 @@ export default function ContactClient({
               {page.giving && (
                 <div
                   id="giving"
-                  className="rounded-2xl p-6 mb-10 scroll-mt-24"
+                  className="rounded-2xl p-6 mb-10 scroll-mt-4"
                   style={{ backgroundColor: "var(--color-white)", border: "1px solid rgba(43,58,140,0.1)" }}
                 >
                   <p className="flex items-center gap-2 text-xs font-semibold mb-2" style={{ color: "var(--color-primary)" }}>
@@ -241,7 +210,7 @@ export default function ContactClient({
                     href={mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 px-4 py-1.5 rounded-full text-xs font-semibold transition-all hover:brightness-110"
+                    className="mt-1 px-4 py-1.5 text-xs font-semibold transition-all hover:brightness-110"
                     style={{ backgroundColor: "var(--color-primary)", color: "white" }}
                   >
                     카카오맵에서 보기
@@ -279,7 +248,7 @@ export default function ContactClient({
                   </div>
                   <button
                     onClick={() => { setSubmitted(false); setForm(EMPTY_CONTACT_FORM); setConsent(false); setError(null); }}
-                    className="mt-2 px-6 py-2 rounded-full text-sm font-semibold transition-all hover:brightness-110"
+                    className="mt-2 px-6 py-2 text-sm font-semibold transition-all hover:brightness-110"
                     style={{ backgroundColor: "var(--color-bg-warm)", color: "var(--color-primary)", border: "1px solid rgba(43,58,140,0.12)" }}
                   >
                     다시 문의하기
@@ -436,7 +405,7 @@ export default function ContactClient({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="self-start inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
+                    className="self-start inline-flex items-center gap-2 px-8 py-3.5 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-95 disabled:opacity-60"
                     style={{ backgroundColor: "var(--color-primary)" }}
                   >
                     {loading ? "전송 중..." : (

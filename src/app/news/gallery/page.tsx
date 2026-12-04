@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import GalleryClient from "@/components/features/gallery/GalleryClient";
-import { NEWS_TABS, PageHero } from "@/components/features/news/shared";
+import PageTitle from "@/components/ui/PageTitle";
 import { albumCover, getAlbums } from "@/lib/content";
 import { getListPage } from "@/lib/content/lists";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,9 +24,9 @@ export default function GalleryPage() {
 
   return (
     <main>
-      <PageHero label={page.label} title={page.heading} description={page.intro} tabs={NEWS_TABS} current="/news/gallery" />
-      <section className="py-12 lg:py-16" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageTitle title={page.heading} lines={[page.intro]} />
+      <section>
+        <div className="page-wrap">
           <GalleryClient items={items} />
         </div>
       </section>

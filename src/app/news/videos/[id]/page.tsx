@@ -44,7 +44,7 @@ export default async function VideoPostPage({ params }: { params: Promise<{ id: 
   }));
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
+    <main>
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -65,16 +65,16 @@ export default async function VideoPostPage({ params }: { params: Promise<{ id: 
             : []),
         ]}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+      <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/news/videos" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+          <Link href="/news/videos" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             영상 목록
           </Link>
           <ShareButton title={v.title} />
         </div>
         <header className="mt-6">
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-primary)" }}>
             {v.title}
           </h1>
           <p className="text-sm mt-3" style={{ color: "var(--color-dark-soft)" }}>

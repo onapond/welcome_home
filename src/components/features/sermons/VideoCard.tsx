@@ -93,7 +93,7 @@ export default function VideoCard({ item }: { item: VideoItem }) {
           )}
           {item.badge && (
             <span
-              className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold"
+              className="absolute top-3 left-3 px-2.5 py-1 text-xs font-semibold"
               style={{ backgroundColor: "var(--color-white)", color: "var(--color-primary)" }}
             >
               {item.badge}

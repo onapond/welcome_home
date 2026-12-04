@@ -5,7 +5,7 @@ interface SectionHeaderProps {
   title: string;
   align?: "center" | "left";
   className?: string;
-  /** Set on navy/dark sections: light label and white title instead of navy/black. */
+  /** Set on navy/dark sections: light label and white title instead of navy. */
   onDark?: boolean;
 }
 
@@ -28,7 +28,7 @@ export default function SectionHeader({
       </p>
       <h2
         className="font-serif text-3xl font-bold"
-        style={{ color: onDark ? "var(--color-white)" : "var(--color-dark)" }}
+        style={{ color: onDark ? "var(--color-white)" : "var(--color-primary)" }}
       >
         {title}
       </h2>

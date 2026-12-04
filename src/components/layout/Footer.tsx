@@ -2,150 +2,100 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Youtube, Instagram, Mail } from "lucide-react";
+import { Instagram, Youtube } from "lucide-react";
 import { useSite } from "./SiteProvider";
-import { footerLinkGroups } from "@/lib/nav";
 
 const noSubscribe = () => () => {};
 
 /**
- * 서버 HTML과 첫 클라이언트 렌더는 빌드한 해(buildYear)를 쓰고, 하이드레이션 뒤에
- * 지금 연도로 바꾼다. 연말에 만든 HTML을 새해에 열어도 하이드레이션이 어긋나지 않는다.
+ * 저작권 표기의 연도. 서버 HTML과 첫 클라이언트 렌더는 빌드한 해(buildYear)를 쓰고,
+ * 그 뒤에는 방문자 시계의 올해로 바뀐다 — 해가 바뀐 뒤 다시 빌드하지 않아도 맞는다.
  */
 function useCurrentYear(buildYear: number): number {
-  return useSyncExternalStore(noSubscribe, () => new Date().getFullYear(), () => buildYear);
+  return useSyncExternalStore(
+    noSubscribe,
+    () => new Date().getFullYear(),
+    () => buildYear,
+  );
 }
 
+/**
+ * 남색 바닥글(벧엘교회 구성 참고, 12/4 교회 선택 6번 · 색은 사이트 남색에 맞춤):
+ * 왼쪽에 교회 이름 · 주소 · 전화 · SNS, 오른쪽에 지도, 맨 아래 저작권 줄.
+ */
 export default function Footer({ buildYear }: { buildYear: number }) {
   const site = useSite();
-  const currentYear = useCurrentYear(buildYear);
-
-  // 주소·SNS는 site.yaml에 값이 있는 것만 보인다.
-  const snsLinks = [
-    site.youtube && { label: "유튜브 채널", href: site.youtube, Icon: Youtube },
-    site.instagram && { label: "인스타그램", href: site.instagram, Icon: Instagram },
-    site.email && { label: "이메일 문의", href: `mailto:${site.email}`, Icon: Mail },
-  ].filter((l): l is { label: string; href: string; Icon: typeof Mail } => Boolean(l));
+  const year = useCurrentYear(buildYear);
+  const sns = [
+    { href: site.youtube, label: "유튜브", Icon: Youtube },
+    { href: site.instagram, label: "청년부 인스타그램", Icon: Instagram },
+  ].filter((s): s is { href: string; label: string; Icon: typeof Youtube } => Boolean(s.href));
 
   return (
-    <footer style={{ backgroundColor: "var(--color-dark)" }}>
-      {/* Main Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
-
-          {/* Column 1 — Church Info */}
-          <div className="md:col-span-2 lg:col-span-1">
-            <Link href="/" aria-label={`${site.name} 홈으로`}>
-              <Image
-                src="/images/logo-mark-h80.webp"
-                alt={site.name}
-                width={214}
-                height={80}
-                className="h-9 w-auto mb-5"
-                style={{ filter: "brightness(0) invert(1)" }}
-              />
-            </Link>
-
-            <p
-              className="text-sm leading-relaxed mb-5"
-              style={{ color: "rgba(255,255,255,0.55)" }}
-            >
-              {site.vision}.
-              <br />
-              {site.latestMotto}.
+    <footer className="bg-primary text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-12 md:py-12">
+        <div>
+          <p className="text-2xl font-bold">{site.name}</p>
+          <address className="mt-4 space-y-0.5 text-sm not-italic leading-relaxed text-white/85">
+            <p>{site.address}</p>
+            <p>
+              TEL : <a href={site.phoneHref}>{site.phone}</a>
             </p>
-
-            <address
-              className="not-italic text-sm space-y-1"
-              style={{ color: "rgba(255,255,255,0.7)" }}
-            >
-              <p>{site.address}</p>
+            {site.fax && <p>FAX : {site.fax}</p>}
+            {site.email && (
               <p>
-                Tel. <a href={site.phoneHref} className="hover:text-white">{site.phone}</a>
+                E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
-              {site.fax && <p>Fax. {site.fax}</p>}
-            </address>
-
-            {/* SNS Icons */}
-            <div className="flex items-center gap-3 mt-6">
-              {snsLinks.map(({ label, href, Icon }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="p-2 rounded-lg transition-colors duration-200"
-                  style={{ color: "rgba(255,255,255,0.5)" }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.color = "rgba(255,255,255,1)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "rgba(255,255,255,0.5)")
-                  }
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
+            )}
+          </address>
+          <ul className="mt-5 flex items-center gap-3 text-[13px] text-white/85">
+            <li>
+              <Link href="/privacy" className="hover:text-white">
+                개인정보처리방침
+              </Link>
+            </li>
+            <li aria-hidden="true" className="text-white/40">
+              |
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-white">
+                문의하기
+              </Link>
+            </li>
+          </ul>
+          {sns.length > 0 && (
+            <ul className="mt-5 flex gap-2.5">
+              {sns.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                </li>
               ))}
-            </div>
-          </div>
-
-          {/* Columns 2–4 — Link Groups */}
-          {footerLinkGroups(site.communityLinks).map(
-            ({ title: category, links }) => (
-              <div key={category}>
-                <h3
-                  className="text-xs font-semibold mb-4"
-                  style={{ color: "var(--color-secondary)" }}
-                >
-                  {category}
-                </h3>
-                <ul className="space-y-3">
-                  {links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-sm transition-colors duration-200"
-                        style={{ color: "rgba(255,255,255,0.55)" }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.color = "rgba(255,255,255,1)")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.color =
-                            "rgba(255,255,255,0.55)")
-                        }
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
+            </ul>
           )}
         </div>
+        <iframe
+          src={site.mapEmbedUrl}
+          title={`${site.name} 위치 지도`}
+          className="block h-64 w-full border-0 bg-white/5 md:h-[300px]"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
-
-      {/* Bottom Bar */}
-      <div
-        className="border-t"
-        style={{ borderColor: "rgba(255,255,255,0.08)" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p
-            className="text-xs"
-            style={{ color: "rgba(255,255,255,0.6)" }}
-          >
-            &copy; {currentYear} {site.name} ({site.nameEn}). All rights reserved.
-          </p>
-          <div className="flex items-center gap-4 text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>
-            <Link href="/privacy" className="font-bold hover:text-white" style={{ color: "rgba(255,255,255,0.85)" }}>
-              개인정보 처리방침
-            </Link>
-            <p>{site.denomination}</p>
-          </div>
-        </div>
+      <div className="border-t border-white/15 px-4 py-6 text-center text-xs leading-relaxed text-white/60">
+        <p>
+          {site.denomination} {site.name}
+        </p>
+        <p>
+          Copyright © {year} {site.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

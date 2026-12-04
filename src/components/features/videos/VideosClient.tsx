@@ -42,7 +42,7 @@ export default function VideosClient({ items }: { items: VideoItem[] }) {
           }}
           aria-label="영상 검색"
           placeholder="제목 검색"
-          className="w-full rounded-full pl-11 pr-5 py-3 text-sm outline-none focus:ring-2"
+          className="w-full pl-11 pr-5 py-3 text-sm outline-none focus:ring-2"
           style={{ backgroundColor: "var(--color-white)", border: "1px solid rgba(43,58,140,0.15)", color: "var(--color-dark)" }}
         />
       </div>
