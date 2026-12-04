@@ -11,27 +11,12 @@
 
 ---
 
-## 사본 브랜치 `design/legacy-look` — 2026-12-01 (이 절은 사본에만 있다)
-
-**지금 상태**: 디자인을 옛 사이트(웹처치) 모양으로 맞춘 시안. 사용자 요청 「그냥 원래 사이트랑 똑같이 만들어줘」 · 「결국 사이트 통일감을 말하는거야」(교회 쪽 의견: 벧엘교회의 파란 네모 드롭다운 · 옆 메뉴 네모만 가져오기). main은 손대지 않았고 push · 배포도 하지 않았다. 바꾼 것 · 다르게 둔 것 · 한계 · 보는 법 · 되돌리는 법은 `docs/design-legacy-look.md`.
-
-- 받은 자료: 카톡 캡처 4장(사용자 · 대화에만 있음), 옛 사이트 화면 · CSS(브라우저로 확인), Gmarket Sans 원본 글꼴(공식 배포본 → 조각내어 `public/fonts/chungpa-sans/`)
-- 만든 것: 머리글 · 드롭다운 · 하위 페이지 틀(`SubFrame`) · 서랍 메뉴 · 바닥글 · 홈(배너 + 카드 3개) · 새 목록 2개(`/sermons/friday` · `/news/newcomers`) · 글꼴 · 공통 클래스. 작업자 문서의 홈 사진 안내를 `banner`로 고침
-- 확인: CHECK 통과, 화면은 1200px 이상 · 390px에서 주요 페이지 전부 눈으로 확인. 대립 검토 · Codex는 돌리지 않음
-
-**다음 할 일**
-1. 사용자 · 교회가 시안을 보고 반영 여부 결정 → 반영이면 PR(코드 포함이라 관리자 검토) → 배포, CLAUDE.md 「디자인 시스템」 절 갱신
-2. 반영 전에 정할 것: 배너 그림 출처(AI 생성 여부) · 상세 페이지 옆 메뉴 표시(주소를 나눌지)
-3. 벧엘 식 전면 개편 시안은 브랜치 `design/bethel-reference`(`4a10b46`, 도중에 멈춤)
-
----
-
 ## 지금 상태 — 2026-11-28 (저녁 · 작업자 인계 준비 끝)
 
 **12/4 사용자 결정 (아래 「막힌 것」의 ①②를 닫음)**
 - 새 DNS = **교회 Cloudflare**. 네임서버는 **디자인을 정한 뒤** 바꾼다(만료 2027-01-16 전 후이즈 연장은 별개로 교회가 함)
 - 시안: 공유 링크를 교회에 보냈더니 「옛 사이트와 너무 똑같다」 → **옛 사이트 시안(`design/legacy-look`)을 바탕으로 벧엘을 약간 섞는다**. 무엇을 섞을지 고르라고 벧엘 후보 6개(1 넓은 사진 슬라이더 · 2 이번 주 설교 크게 · 3 처음 오셨나요? 단계 · 4 바로가기 타일 4개 · 5 하위 페이지 머리 · 6 어두운 바닥글 + 지도) 캡처 PDF를 사용자에게 보냄 — 사용자가 번호를 고르기를 기다림. PDF는 다른 교회 화면이라 저장소에 넣지 않음(만드는 스크립트는 세션 임시 폴더에만 있었다 — 다시 만들 때는 `www.bethelchurch.or.kr/main/main.html`을 스크롤해 가며 찍는다. 첫 주소는 iframe 껍데기)
-- **교회 선택(12/4 · 김유창 「1, 3, 4, 6은 벧엘스타일로」) → 구현 끝**: 시안 사본 `../welcome_home-design`의 새 브랜치 **`design/legacy-bethel`**(`6ac2c20`, `design/legacy-look`에서 갈라짐 · push 안 함 · 배포 안 함). 1 넓은 사진 슬라이더 · 3 처음 오셨나요? 5단계(아이콘) · 4 바로가기 칸 4개 · 6 어두운 바닥글 + 구글 지도. 2 · 5는 옛 사이트 모양 그대로. 설명 = 그 브랜치 `docs/design-legacy-look.md` 「벧엘 섞기」 절. 점검(tsc · lint · build) 통과 · 데스크톱/휴대폰 캡처 확인. 교회에 보낼 PDF = `~/Downloads/시안-벧엘섞기-홈.pdf`(저장소 밖). **미리보기 새로 만듦(12/4 · 사용자 「그렇게 해」)**: 배포 `dpl_9L9xFxTiKwUJZRjGcomXNGgvKA7p`, 교회용 공유 링크 `https://welcomehome-in3bgch2g-onaponds-projects.vercel.app?_vercel_share=z3gCXazhurVTIhuULWC39X3a3LnBwcI9`(로그인 없이 열림 확인). 12/1 공유 링크(`lerzzgj84`)는 끊김. 그 뒤 사용자 「위 아래가 안 어우러진다」 → 아래 구역 색을 위에 맞춤(`0ae6ac3` · 제목 남색 · 회색 하나 · 바닥글 남색, 비교 `~/Downloads/시안-위아래-맞춤-비교.png`) → 미리보기 다시 올림(사용자 「미리보기로 올려」 · 배포 `dpl_9gnHDyRq6sK8B18jaue39VZywi4T`). **지금 교회용 공유 링크** `https://welcomehome-okixow6i0-onaponds-projects.vercel.app?_vercel_share=mrKnA2AbG0ktopgDTIwz2k6ususWfqYP`(로그인 없이 열림 확인 · 위의 `in3bgch2g` 링크는 끊김). 그 뒤 사용자 「이런식으로 해. 하부 페이지들도 검토」 → 하위 페이지 18곳 캡처 검토 후 같은 방식으로 맞춤(시안 브랜치 커밋 · 설명 문서 「벧엘 섞기」 절, 비교 `~/Downloads/시안-하위페이지-맞춤-비교.jpg`) → 미리보기 올림(사용자 「이렇게 수정해서 발행해」 · 배포 `dpl_EeQKqQ8J7gu9ZifADB15fZdzi5oL`). **지금 교회용 공유 링크** `https://welcomehome-d23jna8kj-onaponds-projects.vercel.app?_vercel_share=8q9fClsAlRtuwqPnZuSF26EONdFeAjVi`(로그인 없이 열림 확인 · 앞의 `okixow6i0` 링크는 끊김). 운영 배포는 안 함. 그 뒤 사용자 「휴대폰 화면도 하위 페이지 다 검토」 → 19곳 검토 · 고침(시안 브랜치 커밋 · 바닥글 아래 흰 띠 · 목록 링크 누르는 높이 · 「앨범 목록」) — **이 수정은 아직 미리보기에 안 올림**(올리면 공유 링크가 또 바뀜). **다음**: 사용자가 링크를 교회에 전달 → 의견 반영 → 확정되면 시안 브랜치를 PR로 main에 넣고 운영 배포. 대립 검토 · Codex 검토는 아직
+- **교회 선택(12/4 · 김유창 「1, 3, 4, 6은 벧엘스타일로」) → 구현 끝**: 시안 사본 `../welcome_home-design`의 새 브랜치 **`design/legacy-bethel`**(`6ac2c20`, `design/legacy-look`에서 갈라짐 · push 안 함 · 배포 안 함). 1 넓은 사진 슬라이더 · 3 처음 오셨나요? 5단계(아이콘) · 4 바로가기 칸 4개 · 6 어두운 바닥글 + 구글 지도. 2 · 5는 옛 사이트 모양 그대로. 설명 = 그 브랜치 `docs/design-legacy-look.md` 「벧엘 섞기」 절. 점검(tsc · lint · build) 통과 · 데스크톱/휴대폰 캡처 확인. 교회에 보낼 PDF = `~/Downloads/시안-벧엘섞기-홈.pdf`(저장소 밖). **미리보기 새로 만듦(12/4 · 사용자 「그렇게 해」)**: 배포 `dpl_9L9xFxTiKwUJZRjGcomXNGgvKA7p`, 교회용 공유 링크 `https://welcomehome-in3bgch2g-onaponds-projects.vercel.app?_vercel_share=z3gCXazhurVTIhuULWC39X3a3LnBwcI9`(로그인 없이 열림 확인). 12/1 공유 링크(`lerzzgj84`)는 끊김. 그 뒤 사용자 「위 아래가 안 어우러진다」 → 아래 구역 색을 위에 맞춤(`0ae6ac3` · 제목 남색 · 회색 하나 · 바닥글 남색, 비교 `~/Downloads/시안-위아래-맞춤-비교.png`) → 미리보기 다시 올림(사용자 「미리보기로 올려」 · 배포 `dpl_9gnHDyRq6sK8B18jaue39VZywi4T`). **지금 교회용 공유 링크** `https://welcomehome-okixow6i0-onaponds-projects.vercel.app?_vercel_share=mrKnA2AbG0ktopgDTIwz2k6ususWfqYP`(로그인 없이 열림 확인 · 위의 `in3bgch2g` 링크는 끊김). 그 뒤 사용자 「이런식으로 해. 하부 페이지들도 검토」 → 하위 페이지 18곳 캡처 검토 후 같은 방식으로 맞춤(시안 브랜치 커밋 · 설명 문서 「벧엘 섞기」 절, 비교 `~/Downloads/시안-하위페이지-맞춤-비교.jpg`) → 미리보기 올림(사용자 「이렇게 수정해서 발행해」 · 배포 `dpl_EeQKqQ8J7gu9ZifADB15fZdzi5oL`). **지금 교회용 공유 링크** `https://welcomehome-d23jna8kj-onaponds-projects.vercel.app?_vercel_share=8q9fClsAlRtuwqPnZuSF26EONdFeAjVi`(로그인 없이 열림 확인 · 앞의 `okixow6i0` 링크는 끊김). 운영 배포는 안 함. 그 뒤 사용자 「휴대폰 화면도 하위 페이지 다 검토」 → 19곳 검토 · 고침(시안 브랜치 커밋 · 바닥글 아래 흰 띠 · 목록 링크 누르는 높이 · 「앨범 목록」) — **이 수정은 아직 미리보기에 안 올림**(올리면 공유 링크가 또 바뀜). → **12/4 사용자 「정식 사이트에 반영해」 → 브랜치 `release/design-legacy-bethel`로 main에 PR · 운영 배포(아래 결과 줄 참고)**. 이전 **다음**: 사용자가 링크를 교회에 전달 → 의견 반영 → 확정되면 시안 브랜치를 PR로 main에 넣고 운영 배포. 대립 검토 · Codex 검토는 아직
 - ③ 구글 지도 · ④ 네이버 지도는 **나중으로 미룸**(우선순위 아님)
 - 협업자: `fluent44` 수락 확인(12/4), `chungpa21c`는 아직
 
