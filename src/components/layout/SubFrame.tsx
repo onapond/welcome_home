@@ -2,14 +2,27 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Home } from "lucide-react";
 import { useSite } from "./SiteProvider";
 import { NAV_ITEMS, navLocate, type NavChild } from "@/lib/nav";
 
+/** 하위 페이지 머리 띠의 교회 사진 — 주 메뉴마다 하나(없으면 SUB_TOP_FALLBACK). y = 띠에 보일 세로 위치(얼굴이 잘리지 않게). */
+const SUB_TOP_PHOTOS: Record<string, { src: string; y: string }> = {
+  교회소개: { src: "/images/site/community-students.webp", y: "72%" },
+  "예배/찬양": { src: "/images/site/community-worship.webp", y: "40%" },
+  교회앨범: { src: "/images/site/hero-worship.webp", y: "50%" },
+  교회소식: { src: "/images/site/hero-together.webp", y: "30%" },
+  새가족: { src: "/images/site/new-here.webp", y: "35%" },
+};
+const SUB_TOP_FALLBACK = SUB_TOP_PHOTOS["교회앨범"];
+
 /**
- * 홈을 뺀 모든 페이지의 공통 틀 — 옛 사이트(웹처치)의 하위 페이지 모양:
- * 구름 띠(주 메뉴 이름) → 파란 경로 막대(홈 · 주 메뉴 고르기 · 하위 메뉴 고르기) → 본문.
+ * 홈을 뺀 모든 페이지의 공통 틀:
+ * 사진 띠(주 메뉴 이름 · 지금 메뉴) → 남색 경로 막대(홈 · 주 메뉴 고르기 · 하위 메뉴 고르기) → 본문.
+ * 사진 띠는 12/4 사용자 「기존 사이트의 형태도 조금은 바뀌어야」로 옛 사이트의 구름 띠를 바꾼 것 —
+ * 교회 사진을 남색으로 어둡게 깔고 제목을 왼쪽에 둔다.
  * 1200px 이상에서는 본문 왼쪽에 옆 메뉴(네모 칸, 지금 페이지는 남색 채움)가 붙는다.
  * 그보다 좁으면 옆 메뉴 대신 경로 막대의 고르기 칸으로 옮겨 다닌다.
  */
@@ -17,6 +30,7 @@ export default function SubFrame({ children }: { children: ReactNode }) {
   const site = useSite();
   const pathname = usePathname();
   const here = navLocate(pathname);
+  const photo = SUB_TOP_PHOTOS[here?.section.label ?? ""] ?? SUB_TOP_FALLBACK;
 
   // 페이지가 자기 <main>을 그리므로 여기서는 div — <main>을 겹치지 않는다.
   if (pathname === "/") {
@@ -29,10 +43,20 @@ export default function SubFrame({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex-1">
-      <div className="sub-top flex h-[72px] items-center justify-center desk:h-[114px]">
-        <p className="sub-top-title text-xl font-semibold text-white desk:text-3xl">
-          {here?.section.label ?? site.name}
-        </p>
+      <div className="relative h-[120px] overflow-hidden bg-primary desk:h-[200px]">
+        <Image
+          src={photo.src}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition: `50% ${photo.y}` }}
+        />
+        <div className="sub-top-shade absolute inset-0" />
+        <div className="relative mx-auto flex h-full max-w-[1200px] flex-col justify-center px-4">
+          <p className="text-2xl font-semibold text-white desk:text-4xl">{here?.section.label ?? site.name}</p>
+          {here && <p className="mt-1.5 text-sm text-white/80 desk:mt-2.5 desk:text-base">{here.child.label}</p>}
+        </div>
       </div>
 
       <PathBar key={pathname} sectionLabel={here?.section.label} childLabel={here?.child.label} />

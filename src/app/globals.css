@@ -436,12 +436,14 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 /* ── 하위 페이지 틀 ───────────────────────────────────────────── */
 
 /* 구름 띠 */
-.sub-top {
-  background: #1b3f96 url("/images/site/sub-top-bg.webp") center / cover no-repeat;
-}
-
-.sub-top-title {
-  text-shadow: 0 0 4px #858282;
+/* 하위 페이지 사진 띠 — 왼쪽(제목 쪽)은 남색으로 짙게, 오른쪽으로 갈수록 사진이 보이게 */
+.sub-top-shade {
+  background: linear-gradient(
+    90deg,
+    rgb(40 56 145 / 0.92) 0%,
+    rgb(40 56 145 / 0.75) 45%,
+    rgb(40 56 145 / 0.45) 100%
+  );
 }
 
 /*
