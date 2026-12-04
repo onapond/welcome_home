@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import VideosClient from "@/components/features/videos/VideosClient";
 import { videoPostToItem } from "@/components/features/sermons/items";
-import { NEWS_TABS, PageHero } from "@/components/features/news/shared";
+import PageTitle from "@/components/ui/PageTitle";
 import { getVideos } from "@/lib/content";
 import { getListPage } from "@/lib/content/lists";
 import { pageMetadata } from "@/lib/metadata";
@@ -16,9 +16,9 @@ export default function VideosPage() {
 
   return (
     <main>
-      <PageHero label={page.label} title={page.heading} description={page.intro} tabs={NEWS_TABS} current="/news/videos" />
-      <section className="py-12 lg:py-16" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageTitle title={page.heading} lines={[page.intro]} />
+      <section>
+        <div className="page-wrap">
           <VideosClient items={getVideos().map(videoPostToItem)} />
         </div>
       </section>

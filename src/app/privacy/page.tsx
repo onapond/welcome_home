@@ -22,10 +22,10 @@ export default function PrivacyPage() {
   const page = getPrivacyPage();
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+    <main>
+      <div className="page-wrap max-w-3xl">
         <header className="pb-8 border-b" style={{ borderColor: "rgba(43,58,140,0.12)" }}>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug" style={{ color: "var(--color-primary)" }}>
             {page.title}
           </h1>
           <p className="text-sm sm:text-base leading-relaxed mt-4" style={{ color: "var(--color-dark-soft)" }}>

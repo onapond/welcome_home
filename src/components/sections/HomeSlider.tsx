@@ -1,0 +1,141 @@
+"use client";
+
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { Pause, Play } from "lucide-react";
+
+export interface HomeSlide {
+  /** 이미 mediaUrl()로 풀어 쓴 주소 */
+  imageUrl: string;
+  alt: string;
+  /** 글귀가 그림 안에 들어 있는 장(표어 배너) — 위에 표어 글을 얹지 않고 그림 전체가 보이게 둔다 */
+  artwork?: boolean;
+}
+
+export interface HomeSliderProps {
+  slides: HomeSlide[];
+  headline: string;
+  lines: string[];
+}
+
+const INTERVAL_MS = 5000;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+/**
+ * 홈 첫 화면의 넓은 사진 슬라이더(벧엘교회 참고, 12/4 교회 선택 1번).
+ * 사진 장에는 표어와 문구를 얹고, 표어 배너처럼 글귀가 그림에 들어 있는 장은 그림만 보인다.
+ * 자동 전환은 멈춤 단추 · 마우스 올림 · 키보드 포커스 · 움직임 줄이기 설정에서 멈춘다(WCAG 2.2.2).
+ */
+export default function HomeSlider({ slides, headline, lines }: HomeSliderProps) {
+  const [current, setCurrent] = useState(0);
+  const [userPaused, setUserPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+  const paused = userPaused || hovered || focused || reducedMotion;
+
+  const next = useCallback(() => setCurrent((prev) => (prev + 1) % slides.length), [slides.length]);
+
+  useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const timer = setInterval(next, INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [next, paused, slides.length]);
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="교회 사진"
+      className="relative h-[clamp(280px,32vw,520px)] w-full overflow-hidden bg-dark"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
+      {/* 모든 장을 그려 두고 투명도로 바꾼다 — JS가 없어도 첫 장은 보인다 */}
+      {slides.map((slide, i) => (
+        <div
+          key={`${slide.imageUrl}-${i}`}
+          className="absolute inset-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none"
+          style={{ opacity: i === current ? 1 : 0 }}
+          aria-hidden={i !== current}
+        >
+          {slide.artwork ? (
+            <>
+              {/* 좁은 화면에서는 긴 배너가 잘리지 않게 그림 전체를 두고, 남는 위아래는 같은 그림을 흐리게 깐다 */}
+              <Image src={slide.imageUrl} alt="" fill sizes="100vw" className="scale-110 object-cover blur-xl md:hidden" aria-hidden />
+              <Image
+                src={slide.imageUrl}
+                alt={slide.alt}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-contain md:object-cover md:object-[85%_50%]"
+              />
+            </>
+          ) : (
+            <>
+              <Image src={slide.imageUrl} alt={slide.alt} fill sizes="100vw" priority={i === 0} className="object-cover" />
+              <div className="absolute inset-0 bg-black/45" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
+                <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight">{headline}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/90 md:mt-5 md:text-xl">
+                  {lines.map((line, j) => (
+                    <span key={j} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+
+      {slides.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 md:bottom-6">
+          <button
+            type="button"
+            onClick={() => setUserPaused((p) => !p)}
+            aria-label={userPaused ? "사진 자동 넘김 다시 시작" : "사진 자동 넘김 멈추기"}
+            className="mr-1 flex h-7 w-7 items-center justify-center text-white/80 hover:text-white"
+          >
+            {userPaused ? (
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            ) : (
+              <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+            )}
+          </button>
+          {slides.map((slide, i) => (
+            // 누르는 칸은 넉넉하게, 보이는 막대는 작게(벧엘 식 짧은 막대)
+            <button
+              key={`${slide.imageUrl}-${i}`}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={`${i + 1}번째 사진 보기`}
+              aria-current={i === current ? "true" : undefined}
+              className="flex h-7 items-center px-0.5"
+            >
+              <span
+                className="block h-1 w-5 transition-colors duration-300"
+                style={{ backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)" }}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

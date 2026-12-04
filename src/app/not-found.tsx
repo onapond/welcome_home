@@ -16,8 +16,7 @@ const QUICK_LINKS = [
 export default function NotFound() {
   return (
     <main
-      className="min-h-[70vh] flex flex-col items-center justify-center px-4 pt-28 pb-16 text-center"
-      style={{ backgroundColor: "var(--color-bg)" }}
+      className="flex flex-col items-center justify-center px-4 py-16 text-center"
     >
       {/* 404 Number */}
       <p
@@ -41,7 +40,7 @@ export default function NotFound() {
       </div>
 
       {/* Heading */}
-      <h1 className="font-serif text-2xl sm:text-3xl font-bold mb-3" style={{ color: "var(--color-dark)" }}>
+      <h1 className="font-serif text-2xl sm:text-3xl font-bold mb-3" style={{ color: "var(--color-primary)" }}>
         페이지를 찾을 수 없습니다
       </h1>
 
@@ -80,7 +79,7 @@ export default function NotFound() {
       {/* Home CTA */}
       <Link
         href="/"
-        className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
+        className="inline-flex items-center gap-2 px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
         style={{ backgroundColor: "var(--color-primary)" }}
       >
         <Home className="w-4 h-4" />

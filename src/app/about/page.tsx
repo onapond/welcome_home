@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
+import PageTitle from "@/components/ui/PageTitle";
 import { getSite, type StaffMember } from "@/lib/content";
 import {
   formatHistoryDate,
@@ -46,43 +47,11 @@ export default function AboutPage() {
   return (
     <main>
       {/* ── Hero ── */}
-      <section
-        className="relative flex flex-col items-center justify-center text-center px-4"
-        style={{
-          minHeight: "40vh",
-          background:
-            "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 70%, var(--color-secondary) 120%)",
-        }}
-        aria-label="교회소개 히어로"
-      >
-        <div className="flex flex-col items-center gap-4 max-w-xl">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "var(--color-white)",
-              border: "1px solid rgba(143,215,239,0.45)",
-            }}
-          >
-            {page.hero.badge}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-            {page.hero.title}
-          </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-white)" }}>
-            {page.hero.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <PageTitle title={page.hero.title} lines={page.hero.lines} />
 
       {/* ── 1. Vision ── */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap">
           <SectionHeader
             label={page.vision.label}
             title={page.vision.title}
@@ -133,8 +102,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── 2. Pastor ── */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-white)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap">
           <SectionHeader
             label={page.pastor.label}
             title={site.pastor}
@@ -227,8 +196,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── 3. History ── */}
-      <section id="history" className="scroll-mt-16 py-20 lg:py-28" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="history" className="page-section">
+        <div className="page-wrap max-w-3xl mx-auto">
           <SectionHeader
             label={page.history.label}
             title={page.history.title}
@@ -272,7 +241,7 @@ export default function AboutPage() {
                         {formatHistoryDate(node.date)}
                       </span>
                       <span
-                        className="px-2 py-0.5 rounded-full text-xs font-semibold"
+                        className="px-2 py-0.5 text-xs font-semibold"
                         style={{
                           backgroundColor: "var(--color-accent)",
                           color: "var(--color-dark)",
@@ -339,8 +308,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── 4. Beliefs ── */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-primary)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-band">
+        <div className="page-wrap">
           {/* Header */}
           <div className="text-center mb-12">
             <p
@@ -392,8 +361,8 @@ export default function AboutPage() {
       </section>
 
       {/* ── 5. Staff ── */}
-      <section id="staff" className="scroll-mt-16 py-20 lg:py-28" style={{ backgroundColor: "var(--color-white)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="staff" className="page-section">
+        <div className="page-wrap">
           <SectionHeader
             label={page.staff.label}
             title={page.staff.title}
@@ -450,7 +419,7 @@ export default function AboutPage() {
                           </p>
                           {person.group && (
                             <span
-                              className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-medium"
+                              className="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium"
                               style={{
                                 backgroundColor: "var(--color-bg-warm)",
                                 color: "var(--color-dark-soft)",

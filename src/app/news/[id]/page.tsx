@@ -45,7 +45,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
   );
 
   return (
-    <main style={{ backgroundColor: "var(--color-bg)" }}>
+    <main>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "홈", path: "/" },
@@ -53,9 +53,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           { name: n.title, path: `/news/${n.id}` },
         ])}
       />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 lg:pt-32 pb-20">
+      <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/news" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+          <Link href="/news" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             소식 목록
           </Link>
@@ -65,7 +65,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
           <p className="text-xs font-bold" style={{ color: "var(--color-primary)" }}>
             {n.category}
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mt-2" style={{ color: "var(--color-dark)" }}>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mt-2" style={{ color: "var(--color-primary)" }}>
             {n.title}
           </h1>
           <p className="text-sm mt-3" style={{ color: "var(--color-dark-soft)" }}>

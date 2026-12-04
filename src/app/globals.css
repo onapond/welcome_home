@@ -1,33 +1,38 @@
-/* Pretendard Variable: self-hosted (src/app/fonts/pretendard.css, imported in layout.tsx) */
+/* Chungpa Sans (= G마켓 산스) · Pretendard: self-hosted (src/app/fonts/*.css, imported in layout.tsx) */
 
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────
    Design Tokens (CSS Variables)
-   브랜드 컬러 — 로고 남색+하늘색 2톤
+   옛 사이트(웹처치) 값 — 남색 #283891 · 하늘색 #57B7DF · 막대 파랑 #295991,
+   글꼴 G마켓 산스 한 가지, 각진 모서리 · 그림자 없는 평면.
+   (바꾼 내용과 되돌리는 법: docs/design-legacy-look.md)
 ────────────────────────────────────────── */
 :root {
   /* 브랜드 컬러 */
-  --color-primary: #2B3A8C;
+  --color-primary: #283891;
   --color-primary-light: #3D4EAE;
   --color-primary-pale: #5A6AC7;
-  --color-secondary: #6EC6E6;
+  --color-secondary: #57B7DF;
   --color-secondary-light: #8FD7EF;
   --color-accent: #D4A843;
+  /* 하위 페이지 경로 막대 · 모바일 메뉴 서랍 */
+  --color-bar: #283891; /* 옛 사이트 막대 파랑 #295991 → 12/4 남색 하나로(바닥글 · 옆 메뉴와 맞춤) */
 
   /* 텍스트 */
-  --color-dark: #1A1E2C;
-  --color-dark-soft: #4A5568;
+  --color-dark: #333333;
+  --color-dark-soft: #666666;
 
-  /* 배경 */
-  --color-bg: #F4F6FA;
-  --color-bg-warm: #EDF0F8;
+  /* 배경 · 선 */
+  --color-bg: #F5F5F5;
+  --color-bg-warm: #EEEEEE;
   --color-white: #FFFFFF;
+  --color-line: #E5E5E5;
 
-  /* 폰트 */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  /* 폰트 — 제목 · 본문 모두 한 글꼴. G마켓 산스에 없는 글자(한자 등)만 Pretendard로 받는다. */
+  --font-sans: "Chungpa Sans", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-serif: "Noto Serif KR", "Noto Serif", Georgia, serif;
+  --font-serif: var(--font-sans);
 }
 
 /* ──────────────────────────────────────────
@@ -45,10 +50,36 @@
   --color-dark-soft: var(--color-dark-soft);
   --color-bg: var(--color-bg);
   --color-bg-warm: var(--color-bg-warm);
+  --color-bar: var(--color-bar);
+  --color-line: var(--color-line);
 
   /* 폰트 패밀리 */
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+}
+
+@theme {
+  /* 데스크톱 메뉴 · 왼쪽 메뉴가 펼쳐지는 폭(옛 사이트의 1200px) — desk: */
+  --breakpoint-desk: 75rem;
+
+  /* 각진 모서리: rounded-sm … rounded-3xl 은 모두 0 (원은 rounded-full 로 그대로) */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+
+  /* 평면: 그림자 대신 가는 테두리 한 줄 */
+  --shadow-2xs: 0 0 0 1px rgb(0 0 0 / 0.06);
+  --shadow-xs: 0 0 0 1px rgb(0 0 0 / 0.06);
+  --shadow-sm: 0 0 0 1px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 0 0 1px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 0 0 1px rgb(0 0 0 / 0.1);
 }
 
 /* ──────────────────────────────────────────
@@ -86,14 +117,14 @@
     color: var(--color-dark);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.75;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3 {
-    font-family: var(--font-serif);
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-weight: 600;
     line-height: 1.3;
     color: var(--color-dark);
   }
@@ -210,7 +241,6 @@
   left: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
   background-color: var(--color-primary);
   color: var(--color-white);
   font-size: 0.875rem;
@@ -230,10 +260,280 @@
 
 .mobile-action-bar-spacer {
   height: calc(4rem + env(safe-area-inset-bottom));
+  /* 바닥글 아래에 오므로 바닥글과 같은 색(흰 띠가 남지 않게) */
+  background-color: var(--color-primary);
 }
 
 /* 메뉴가 열렸거나 입력 칸에 글을 쓰는 동안(화면 키보드)에는 감춘다 */
 html[data-mobile-nav-open] .mobile-action-bar,
 html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
   display: none;
+}
+
+/* ── 남색 네모 (사이트 공통 모양) ─────────────────────────────── */
+
+/*
+  메뉴 · 옆 메뉴 · 고르기 칸 · 단추가 모두 같은 모양을 쓴다:
+  각진 네모, 남색 채움 + 흰 글씨 = 「지금 고른 것」, 흰 바탕 + 가는 테두리 = 나머지.
+
+  .menu-box — 주 메뉴 드롭다운과 경로 막대의 고르기 목록. 남색 단색 상자에
+  흰 가운데 글씨, 항목 사이 가는 흰 선.
+*/
+.menu-box {
+  background-color: var(--color-primary);
+}
+
+/* 항목 사이 선은 칸 안쪽에 긋는다 — 칸 높이가 선 때문에 늘지 않아 상자 높이가 줄 수와 딱 맞는다. */
+.menu-box > li + li > a {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.menu-box a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  padding: 0.125rem 0.75rem 0;
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+
+.menu-box a:hover,
+.menu-box a:focus-visible,
+.menu-box a[aria-current] {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/*
+  주 메뉴: 어느 메뉴에 올리든(또는 키보드로 들어오면) 모든 하위 메뉴 상자가 함께 열린다.
+  열린 목록은 흰 판 위의 글자이고, 마우스가 올라간(또는 키보드가 들어간) 메뉴의 목록만
+  남색 상자가 된다 — 「지금 고른 것 = 남색 채움」. 뒤의 흰 판(::after)은 항목이 가장 많은
+  메뉴 높이에 맞춘다(--gnb-rows, Header.tsx).
+*/
+.gnb::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(var(--gnb-rows) * 2.75rem + 2.5rem);
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gnb-sub {
+  margin-top: 1.25rem;
+  transform: translateX(-50%);
+}
+
+/* 메뉴 이름과 목록 사이 틈 — 마우스가 지나가는 동안 그 메뉴에 올라간 상태가 풀리지 않게 잇는다. */
+.gnb-sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 1.25rem;
+}
+
+.gnb .gnb-sub {
+  background-color: transparent;
+  transition: background-color 0.15s, opacity 0.2s, visibility 0s 0.2s;
+}
+
+.gnb .gnb-sub > li + li > a {
+  box-shadow: none;
+}
+
+.gnb .gnb-sub a {
+  color: var(--color-dark);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.gnb li:hover > .gnb-sub,
+.gnb li:focus-within > .gnb-sub {
+  background-color: var(--color-primary);
+}
+
+.gnb li:hover > .gnb-sub > li + li > a,
+.gnb li:focus-within > .gnb-sub > li + li > a {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.gnb li:hover > .gnb-sub a,
+.gnb li:focus-within > .gnb-sub a {
+  color: var(--color-white);
+}
+
+/* 목록 안에 있는 동안에도 그 메뉴 이름을 올라간 색으로 둔다. */
+.gnb > ul > li:hover > a,
+.gnb > ul > li:focus-within > a {
+  color: var(--color-secondary);
+}
+
+.gnb::after,
+.gnb-sub {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.gnb:hover::after,
+.gnb:focus-within::after,
+.gnb:hover .gnb-sub,
+.gnb:focus-within .gnb-sub {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* 항목을 눌러 페이지를 옮긴 직후에는 마우스가 메뉴 위에 있어도 닫아 둔다 */
+.gnb[data-closed]::after,
+.gnb[data-closed] .gnb-sub {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gnb::after,
+  .gnb-sub {
+    transition: none;
+  }
+}
+
+/* .box-link — 네모 단추 · 옆 메뉴 칸. 지금 고른 것(aria-current · aria-pressed)은 남색 채움. */
+.box-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem 0.375rem;
+  border: 1px solid #cccccc;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.box-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.box-link[aria-current],
+.box-link[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ── 하위 페이지 틀 ───────────────────────────────────────────── */
+
+/* 구름 띠 */
+.sub-top {
+  background: #1b3f96 url("/images/site/sub-top-bg.webp") center / cover no-repeat;
+}
+
+.sub-top-title {
+  text-shadow: 0 0 4px #858282;
+}
+
+/*
+  본문 칸 안쪽 여백. 1200px 이상에서는 틀(SubFrame)이 이미 폭을 잡으므로 0,
+  그보다 좁으면 화면 가장자리에서 띄운다.
+*/
+.page-wrap {
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+/* 본문 구역 하나. 구역 사이는 여백으로만 나눈다(배경색 띠 없음). */
+.page-section {
+  padding-block: 2rem;
+}
+
+/* 남색 띠 구역(오시는 길 · 안내 문구) — 본문 칸 안의 남색 네모. */
+.page-band {
+  margin-block: 2rem;
+  padding-block: 2.5rem;
+  background-color: var(--color-primary);
+}
+
+/* 남색 바닥글 바로 위에 오는 띠는 회색으로 — 남색 덩어리가 겹쳐 보이지 않게 */
+.page-band-light {
+  background-color: var(--color-bg-warm);
+}
+
+@media (min-width: 40rem) {
+  .page-wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .page-wrap {
+    padding-inline: 0;
+  }
+
+  .page-section {
+    padding-block: 2.5rem;
+  }
+
+  .page-band {
+    padding: 3rem 2.5rem;
+  }
+}
+
+/* ── 홈 바로가기 칸 (QuickTiles) — 회색 칸과 남색 칸 ─────────────── */
+
+.quick-tile {
+  --tile-bg: var(--color-bg-warm);
+  --tile-fg: var(--color-primary);
+  --tile-sub: var(--color-dark-soft);
+  --tile-arrow-bg: var(--color-primary);
+  --tile-arrow-fg: var(--color-white);
+  background-color: var(--tile-bg);
+  color: var(--tile-fg);
+}
+
+.quick-tile[data-dark-narrow] {
+  --tile-bg: var(--color-primary);
+  --tile-fg: var(--color-white);
+  --tile-sub: rgb(255 255 255 / 0.85);
+  --tile-arrow-bg: var(--color-white);
+  --tile-arrow-fg: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .quick-tile,
+  .quick-tile[data-dark-narrow] {
+    --tile-bg: var(--color-bg-warm);
+    --tile-fg: var(--color-primary);
+    --tile-sub: var(--color-dark-soft);
+    --tile-arrow-bg: var(--color-primary);
+    --tile-arrow-fg: var(--color-white);
+  }
+
+  .quick-tile[data-dark-wide] {
+    --tile-bg: var(--color-primary);
+    --tile-fg: var(--color-white);
+    --tile-sub: rgb(255 255 255 / 0.85);
+    --tile-arrow-bg: var(--color-white);
+    --tile-arrow-fg: var(--color-primary);
+  }
+}
+
+.quick-tile-sub {
+  color: var(--tile-sub);
+}
+
+.quick-tile-arrow {
+  background-color: var(--tile-arrow-bg);
+  color: var(--tile-arrow-fg);
 }

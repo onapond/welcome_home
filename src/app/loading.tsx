@@ -9,7 +9,7 @@ export default function Loading() {
   return (
     <div
       className="flex flex-col items-center justify-center px-4 py-24"
-      style={{ minHeight: "60vh", backgroundColor: "var(--color-bg)" }}
+      style={{ minHeight: "40vh" }}
       aria-busy="true"
     >
       <div className="flex flex-col items-center gap-5">

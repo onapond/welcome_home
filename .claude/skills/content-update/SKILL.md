@@ -38,7 +38,7 @@ main에는 PR로만 들어간다. PR마다 GitHub 「범위 검사」(scope)가 
 | 일정 | `content/events/` | `public/images/events/` |
 | 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/파일이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
-| 홈 첫 화면 사진 | `content/pages/home.yaml` 의 `hero.slides` | `public/images/site/` |
+| 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner` · 뒤 사진들 = `hero.slides` | `public/images/site/` |
 
 - 사진 경로는 `/images/...`(앞에 `/`)로 적는다. 보관소 경로(`albums/...`처럼 `/` 없는 것)는 R2에 올려야 해서 작업자 컴퓨터에서는 쓰지 않는다.
 

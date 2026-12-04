@@ -46,7 +46,7 @@ export default function ShareButton({ title }: { title: string }) {
       <button
         type="button"
         onClick={handleClick}
-        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 hover:bg-white"
+        className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-white"
         style={{ color: "var(--color-primary)", border: "1px solid rgba(43,58,140,0.2)" }}
       >
         <Share2 className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

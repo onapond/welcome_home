@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
-import { NAV_CTA, NAV_ITEMS } from "@/lib/nav";
+import { usePathname } from "next/navigation";
+import { ChevronDown, X } from "lucide-react";
+import { NAV_ITEMS, navLocate } from "@/lib/nav";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -13,10 +14,18 @@ interface MobileNavProps {
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-/** 데스크톱 메뉴가 펼쳐지는 폭(Header의 lg). 이 폭이 되면 열린 서랍을 닫는다. */
-const DESKTOP_QUERY = "(min-width: 1024px)";
+/** 데스크톱 메뉴가 펼쳐지는 폭(Header의 desk = 1200px). 이 폭이 되면 열린 서랍을 닫는다. */
+const DESKTOP_QUERY = "(min-width: 1200px)";
 
+/**
+ * 옛 사이트(웹처치)와 같은 서랍 메뉴: 오른쪽에서 나오는 파란 판, 주 메뉴를 누르면
+ * 하위 메뉴가 펼쳐진다(한 번에 하나). 닫기 단추는 서랍 왼쪽 바깥 위에 붙는다.
+ */
 export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNavProps) {
+  const pathname = usePathname();
+  // 펼친 주 메뉴. 고르기 전에는 지금 페이지가 속한 메뉴가 펼쳐져 있다.
+  const [picked, setPicked] = useState<{ path: string; label: string | null } | null>(null);
+  const expanded = picked?.path === pathname ? picked.label : (navLocate(pathname)?.section.label ?? null);
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -88,7 +97,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-black/50 transition-opacity duration-200 lg:hidden"
+        className="fixed inset-0 z-40 bg-black/50 transition-opacity duration-200 desk:hidden"
         style={{
           opacity: isOpen ? 1 : 0,
           pointerEvents: isOpen ? "auto" : "none",
@@ -101,74 +110,60 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
       <nav
         id="mobile-nav"
         ref={drawerRef}
-        className="fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-in-out lg:hidden"
-        style={{ transform: isOpen ? "translateX(0)" : "translateX(100%)" }}
+        className="fixed top-0 right-0 z-50 h-full w-[70%] max-w-sm bg-bar transition-transform duration-300 ease-in-out desk:hidden"
+        // 닫기 단추(50px)가 서랍 왼쪽 바깥에 붙어 있으므로, 닫힐 때 그만큼 더 민다.
+        style={{ transform: isOpen ? "translateX(0)" : "translateX(calc(100% + 50px))" }}
         aria-label="모바일 메뉴"
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-              <span
-                className="font-serif text-lg font-bold"
-                style={{ color: "var(--color-primary)" }}
-              >
-                메뉴
-              </span>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={onClose}
-                aria-label="메뉴 닫기"
-                className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                <X className="w-5 h-5" style={{ color: "var(--color-dark)" }} aria-hidden="true" />
-              </button>
-            </div>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={onClose}
+          aria-label="메뉴 닫기"
+          className="absolute right-full top-0 flex h-[50px] w-[50px] items-center justify-center bg-bar text-white"
+        >
+          <X className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
+        </button>
 
-            {/* Nav Links */}
-            <ul className="flex-1 overflow-y-auto py-4">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={onClose}
-                    className="flex items-center px-6 py-4 text-base font-medium border-b border-gray-50 transition-colors hover:bg-gray-50"
-                    style={{ color: "var(--color-dark)" }}
-                  >
-                    {item.label}
-                  </Link>
-                  {item.children && (
-                    <ul className="bg-gray-50/60">
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            onClick={onClose}
-                            className="flex items-center pl-10 pr-6 py-3 text-sm border-b border-gray-50 transition-colors hover:bg-gray-50"
-                            style={{ color: "var(--color-dark-soft)" }}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-
-            {/* CTA */}
-            <div className="p-6 border-t border-gray-100">
-              <Link
-                href={NAV_CTA.href}
-                onClick={onClose}
-                className="block w-full text-center px-6 py-3 rounded-lg text-sm font-semibold text-white transition-all duration-300 hover:brightness-110"
-                style={{ backgroundColor: "var(--color-primary)" }}
-              >
-                {NAV_CTA.label}
-              </Link>
-            </div>
+        <ul className="h-full overflow-y-auto px-5 pb-10 pt-4">
+          {NAV_ITEMS.map((item, i) => {
+            const open = expanded === item.label;
+            const panelId = `mobile-nav-sub-${i}`;
+            return (
+              <li key={item.label} className="border-b border-white/70">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setPicked({ path: pathname, label: open ? null : item.label })}
+                  className="flex w-full items-center justify-between pb-3 pt-4 text-left text-[22px] font-semibold text-[#eeeeee]"
+                >
+                  {item.label}
+                  <ChevronDown
+                    className={`h-5 w-5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                </button>
+                <ul id={panelId} hidden={!open} className="pb-3">
+                  {item.children.map((child) => (
+                    <li key={child.href}>
+                      <Link
+                        href={child.href}
+                        onClick={onClose}
+                        className="block py-2 pl-2 text-[17px] font-medium text-white/80 hover:text-white"
+                      >
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
     </>
   );

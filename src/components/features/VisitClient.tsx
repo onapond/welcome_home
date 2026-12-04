@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Users, Clock, MapPin, CalendarDays } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PhoneLinkText from "@/components/ui/PhoneLinkText";
+import PageTitle from "@/components/ui/PageTitle";
 import { getIcon } from "@/lib/icons";
 import { VISIT_COUNT_OPTIONS } from "@/lib/forms";
 import { formatKoreanDate, visitDateChoices, VISIT_DATE_UNDECIDED } from "@/lib/schedule";
@@ -16,8 +17,8 @@ import type { VisitPage } from "@/lib/content/pages";
 
 function VisitSteps({ steps }: { steps: NonNullable<VisitPage["steps"]> }) {
   return (
-    <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-white)" }}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="page-section">
+      <div className="page-wrap">
         <SectionHeader label={steps.label} title={steps.title} align="center" className="mb-12 lg:mb-16" />
         <ol className="relative grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-6">
           {/* 넓은 화면: 첫 원과 마지막 원의 중심을 잇는 가로선 */}
@@ -38,11 +39,9 @@ function VisitSteps({ steps }: { steps: NonNullable<VisitPage["steps"]> }) {
                     style={{ backgroundColor: "rgba(43,58,140,0.15)" }}
                   />
                 )}
-                <span
-                  className="relative flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  <Icon className="w-5 h-5 text-white" strokeWidth={1.75} aria-hidden="true" />
+                {/* 홈 「처음 오셨나요?」와 같은 원: 흰 바탕 + 회색 테 + 남색 아이콘 */}
+                <span className="relative flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full border-4 border-bg-warm bg-white lg:w-24 lg:h-24 lg:border-[6px]">
+                  <Icon className="w-5 h-5 text-primary lg:w-8 lg:h-8" strokeWidth={1.5} aria-hidden="true" />
                 </span>
                 <div className="pt-1 lg:pt-0">
                   <p className="text-xs font-bold tracking-wide mb-1" style={{ color: "var(--color-primary-light)" }}>
@@ -519,7 +518,7 @@ function VisitForm({
       <button
         type="submit"
         disabled={loading}
-        className="self-start inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="self-start inline-flex items-center gap-2 px-8 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
         style={{ backgroundColor: "var(--color-primary)" }}
       >
         {loading ? "신청 중..." : copy.submitLabel}
@@ -550,45 +549,14 @@ export default function VisitClient({
   return (
     <main>
       {/* 1. Hero Banner */}
-      <section
-        className="relative flex flex-col items-center justify-center text-center px-4"
-        style={{
-          minHeight: "40vh",
-          background: "linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 70%, var(--color-secondary) 120%)",
-        }}
-        aria-label="새가족 안내 히어로"
-      >
-        <div className="flex flex-col items-center gap-4 max-w-xl">
-          <span
-            className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold"
-            style={{
-              backgroundColor: "var(--color-primary)",
-              color: "var(--color-white)",
-              border: "1px solid rgba(143,215,239,0.45)",
-            }}
-          >
-            {page.hero.badge}
-          </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">
-            {page.hero.title}
-          </h1>
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-white)" }}>
-            {page.hero.lines.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <PageTitle title={page.hero.title} lines={page.hero.lines} />
 
       {/* 2. 처음 오시면 이렇게 진행돼요 */}
       {page.steps && <VisitSteps steps={page.steps} />}
 
       {/* 3. FAQ */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap max-w-3xl mx-auto">
           <SectionHeader label={page.faq.label} title={page.faq.title} align="center" className="mb-12" />
           <ul className="flex flex-col gap-3">
             {page.faq.items.map((faq) => (
@@ -601,8 +569,8 @@ export default function VisitClient({
       </section>
 
       {/* 4. Service Cards */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "var(--color-white)" }}>
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="page-section">
+        <div className="page-wrap">
           <SectionHeader label={page.services.label} title={page.services.title} align="center" className="mb-12" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {services.map((service) => {
@@ -646,8 +614,8 @@ export default function VisitClient({
       </section>
 
       {/* 5. Visit Form */}
-      <section id="reservation" className="py-20 lg:py-28 scroll-mt-16" style={{ backgroundColor: "var(--color-bg)" }}>
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="reservation" className="page-section">
+        <div className="page-wrap max-w-2xl mx-auto">
           <SectionHeader label={page.reservation.label} title={page.reservation.title} align="center" className="mb-3" />
           <p className="text-sm text-center mb-12" style={{ color: "var(--color-dark-soft)" }}>
             {page.reservation.intro}

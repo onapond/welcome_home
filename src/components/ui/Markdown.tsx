@@ -6,12 +6,12 @@ import { markdownMediaUrl } from "@/lib/media";
 // Safe mode only: no raw HTML (rehype-raw is intentionally not used).
 const components: Components = {
   h1: ({ children }) => (
-    <h2 className="font-serif text-2xl font-bold mt-10 mb-4" style={{ color: "var(--color-dark)" }}>
+    <h2 className="font-serif text-2xl font-bold mt-10 mb-4" style={{ color: "var(--color-primary)" }}>
       {children}
     </h2>
   ),
   h2: ({ children }) => (
-    <h2 className="font-serif text-xl font-bold mt-10 mb-3" style={{ color: "var(--color-dark)" }}>
+    <h2 className="font-serif text-xl font-bold mt-10 mb-3" style={{ color: "var(--color-primary)" }}>
       {children}
     </h2>
   ),
