@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import VideoFacade from "@/components/features/VideoFacade";
 import { fmtDate } from "@/components/features/news/shared";
 import AlbumSlider from "@/components/sections/AlbumSlider";
+import FirstVisitSection from "@/components/sections/FirstVisitSection";
+import HomeSlider from "@/components/sections/HomeSlider";
+import QuickTiles from "@/components/sections/QuickTiles";
 import { albumCover, getAlbums, getBulletins, getSermons, getSite } from "@/lib/content";
 import { getHomePage } from "@/lib/content/pages";
 import { JsonLd, churchJsonLd } from "@/lib/jsonld";
@@ -18,12 +20,16 @@ export function generateMetadata(): Metadata {
 const HOME_LIST_COUNT = 5;
 
 /**
- * 옛 사이트(웹처치)와 같은 첫 화면: 표어 배너 한 장 + 회색 바탕의 흰 칸 세 개
- * (최신 설교 영상 · 교회앨범 · 교회주보).
+ * 첫 화면: 사진 슬라이더(첫 장은 표어 배너) → 회색 바탕의 흰 칸 세 개(최신 설교 영상 · 교회앨범 · 교회주보)
+ * → 처음 오셨나요? → 바로가기 칸. 흰 칸 세 개는 옛 사이트(웹처치) 모양, 나머지는 벧엘교회 참고(12/4 교회 선택).
  */
 export default function Home() {
   const site = getSite();
-  const { banner } = getHomePage();
+  const { banner, hero } = getHomePage();
+  const slides = [
+    { imageUrl: mediaUrl(banner.image), alt: banner.alt, artwork: true },
+    ...hero.slides.flatMap((s) => (s.image ? [{ imageUrl: mediaUrl(s.image), alt: s.label }] : [])),
+  ];
   const sermon = getSermons().find((s) => s.video);
   const albums = getAlbums()
     .slice(0, HOME_LIST_COUNT)
@@ -36,15 +42,7 @@ export default function Home() {
       <JsonLd data={churchJsonLd(site)} />
       <h1 className="sr-only">{site.name}</h1>
 
-      <Image
-        src={mediaUrl(banner.image)}
-        alt={banner.alt}
-        width={2400}
-        height={650}
-        sizes="100vw"
-        priority
-        className="h-auto w-full"
-      />
+      <HomeSlider slides={slides} headline={hero.headline} lines={hero.lines} />
 
       <div className="bg-bg-warm py-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 px-4 md:grid-cols-3 md:gap-[2%]">
@@ -102,6 +100,9 @@ export default function Home() {
           )}
         </div>
       </div>
+
+      <FirstVisitSection />
+      <QuickTiles />
     </main>
   );
 }

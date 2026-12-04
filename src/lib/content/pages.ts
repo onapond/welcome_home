@@ -24,9 +24,18 @@ const iconItem = z.strictObject({ icon, title: text, text });
 // ─── content/pages/home.yaml ─────────────────────────────────────────────────
 
 export const homeSchema = z.strictObject({
-  // 첫 화면 맨 위의 표어 배너 한 장(가로로 긴 그림, 2400×650). alt는 그림 속 글귀.
+  // 첫 화면 사진 슬라이더의 첫 장 — 표어 배너(가로로 긴 그림, 2400×650). alt는 그림 속 글귀.
   banner: z.strictObject({ image: mediaPath, alt: text }),
-  // 아래 hero · journey · newHere · community는 예전 첫 화면(src/components/sections)의 문구다.
+  // 「처음 오셨나요?」 왼쪽 안내 글. 오른쪽 단계는 visit.yaml steps에서 온다.
+  firstVisit: z.strictObject({ title: text, text, cta: link }),
+  // 바로가기 네모 칸(4개 권장). giving: true면 contact.yaml의 헌금 계좌를 칸에 함께 적는다.
+  quickLinks: z
+    .array(z.strictObject({ label: text, href: text, giving: z.boolean().optional() }))
+    .min(1)
+    .max(4),
+  // hero는 슬라이더의 둘째 장부터 쓰인다: slides의 사진 위에 headline · lines를 얹는다
+  // (badge · primaryCta · secondaryCta는 지금 화면에 나오지 않는다).
+  // 아래 journey · newHere · community는 예전 첫 화면(src/components/sections)의 문구다.
   // 지금 첫 화면은 쓰지 않지만 되돌릴 때를 위해 남겨 둔다(docs/design-legacy-look.md).
   hero: z.strictObject({
     badge: text,

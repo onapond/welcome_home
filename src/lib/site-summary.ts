@@ -7,6 +7,7 @@
 
 import type { Site } from "@/lib/content/schema";
 import { fullAddress, latestMotto } from "@/lib/content/site-format";
+import { googleMapEmbedUrl } from "@/lib/directions";
 
 export { fullAddress, latestMotto };
 
@@ -23,6 +24,8 @@ export interface SiteSummary {
   email?: string;
   youtube?: string;
   instagram?: string;
+  /** 바닥글 지도(구글 지도 퍼가기 주소, 키 없음) */
+  mapEmbedUrl: string;
 }
 
 /** "02-714-0041~3" → "tel:027140041" (대표번호의 첫 번호만 사용) */
@@ -45,5 +48,6 @@ export function buildSiteSummary(site: Site): SiteSummary {
     email: site.email,
     youtube: site.sns.youtube,
     instagram: site.sns.instagram,
+    mapEmbedUrl: googleMapEmbedUrl(site),
   };
 }

@@ -482,3 +482,51 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
     padding: 3rem 2.5rem;
   }
 }
+
+/* ── 홈 바로가기 칸 (QuickTiles) — 회색 칸과 남색 칸 ─────────────── */
+
+.quick-tile {
+  --tile-bg: #f2f2f2;
+  --tile-fg: var(--color-dark);
+  --tile-sub: var(--color-dark-soft);
+  --tile-arrow-bg: var(--color-primary);
+  --tile-arrow-fg: var(--color-white);
+  background-color: var(--tile-bg);
+  color: var(--tile-fg);
+}
+
+.quick-tile[data-dark-narrow] {
+  --tile-bg: var(--color-primary);
+  --tile-fg: var(--color-white);
+  --tile-sub: rgb(255 255 255 / 0.85);
+  --tile-arrow-bg: var(--color-white);
+  --tile-arrow-fg: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+  .quick-tile,
+  .quick-tile[data-dark-narrow] {
+    --tile-bg: #f2f2f2;
+    --tile-fg: var(--color-dark);
+    --tile-sub: var(--color-dark-soft);
+    --tile-arrow-bg: var(--color-primary);
+    --tile-arrow-fg: var(--color-white);
+  }
+
+  .quick-tile[data-dark-wide] {
+    --tile-bg: var(--color-primary);
+    --tile-fg: var(--color-white);
+    --tile-sub: rgb(255 255 255 / 0.85);
+    --tile-arrow-bg: var(--color-white);
+    --tile-arrow-fg: var(--color-primary);
+  }
+}
+
+.quick-tile-sub {
+  color: var(--tile-sub);
+}
+
+.quick-tile-arrow {
+  background-color: var(--tile-arrow-bg);
+  color: var(--tile-arrow-fg);
+}

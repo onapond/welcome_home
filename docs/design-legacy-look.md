@@ -87,6 +87,22 @@
 - 옆 메뉴는 화면을 따라오지 않는다(옛 사이트와 같음). 연혁처럼 긴 페이지에서는 위로 올라가야 보인다.
 - 대립 검토 · Codex 검토는 돌리지 않았다.
 
+## 벧엘 섞기 (12/4 · 브랜치 `design/legacy-bethel`)
+
+> 사용자 「기존이랑 너무 똑같아서, 벧엘이랑 약간 섞어서 진행」 → 후보 6개 캡처 비교 PDF를 교회에 보냄 → 교회(김유창) 「1, 3, 4, 6은 벧엘스타일로 변경하면 좋을듯」.
+> 이 브랜치는 `design/legacy-look`에서 갈라졌다. 2(설교 카드)와 5(하위 페이지 머리)는 옛 사이트 모양 그대로.
+
+| 번호 | 바뀐 것 | 파일 |
+|---|---|---|
+| 1 넓은 사진 슬라이더 | 표어 배너(그림 장)와 홈 사진(표어 글을 얹은 장)을 화면 너비로 넘긴다. 5초 간격, 멈춤 단추 · 마우스 · 포커스 · 움직임 줄이기에서 멈춤. 휴대폰에서 배너는 잘리지 않게 전체를 보이고 위아래는 흐린 같은 그림 | `sections/HomeSlider.tsx`, `app/page.tsx` |
+| 3 처음 오셨나요? | 왼쪽 안내 글 + 오른쪽 5단계 원. 단계는 새가족 페이지와 같은 `visit.yaml` steps. 사진 대신 Lucide 아이콘(교회 사진이 없고 스톡 사진은 규칙 위반) | `sections/FirstVisitSection.tsx`, `home.yaml` firstVisit |
+| 4 바로가기 칸 4개 | 예배안내 · 교회주보 · 교회앨범 · 온라인헌금(계좌 표시). 회색 · 남색이 데스크톱은 번갈아, 2열에서는 바둑판 | `sections/QuickTiles.tsx`, `globals.css` `.quick-tile`, `home.yaml` quickLinks |
+| 6 어두운 바닥글 + 지도 | 짙은 회색 바닥에 교회 정보 · SNS, 오른쪽 구글 지도 | `layout/Footer.tsx`, `lib/site-summary.ts` mapEmbedUrl |
+
+- 작업자가 고칠 수 있는 것: `content/pages/home.yaml`의 firstVisit 글 · quickLinks(최대 4개) · hero.slides 사진.
+- 쓰지 않게 된 `HeroSlider` · `HeroSection`은 지우지 않았다(반영이 정해지면 정리).
+- 대립 검토 · Codex 검토는 돌리지 않았다.
+
 ## 보는 법
 
 ```bash
@@ -100,5 +116,5 @@ NEXT_PUBLIC_MEDIA_BASE_URL=http://127.0.0.1:4100 npx next dev -p 3100
 ## 반영 · 되돌리기
 
 - 반영: 이 브랜치를 PR로 main에 넣는다(코드가 섞여 있어 `scope` 검사는 실패 → 저장소 관리자 검토 후 병합) → `vercel --prod`.
-- 버리기: `git worktree remove ../welcome_home-design` 후 `git branch -D design/legacy-look`. main은 그대로다.
+- 버리기: `git worktree remove ../welcome_home-design` 후 `git branch -D design/legacy-bethel design/legacy-look`. main은 그대로다.
 - 벧엘교회를 본뜬 전면 개편 시안(도중에 멈춤)은 브랜치 `design/bethel-reference`(`4a10b46`)에 남아 있다.
