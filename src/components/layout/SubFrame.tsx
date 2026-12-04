@@ -8,13 +8,17 @@ import { ChevronDown, Home } from "lucide-react";
 import { useSite } from "./SiteProvider";
 import { NAV_ITEMS, navLocate, type NavChild } from "@/lib/nav";
 
-/** 하위 페이지 머리 띠의 교회 사진 — 주 메뉴마다 하나(없으면 SUB_TOP_FALLBACK). y = 띠에 보일 세로 위치(얼굴이 잘리지 않게). */
+/**
+ * 하위 페이지 머리 띠의 교회 사진 — 주 메뉴마다 하나(없으면 SUB_TOP_FALLBACK). y = 띠에 보일 세로 위치.
+ * 띠는 낮고 넓어 넓은 화면에서는 사진 높이의 15~20%만 보인다. 그래서 얼굴이 큰 사진은 쓰지 않고(12/4 사용자 「사람 얼굴이 잘려서 이상해」),
+ * 사람이 없는 부분(건물 벽 · 하늘)이나 얼굴이 작게 한 줄로 모인 단체 사진만 쓴다. 바꿀 때는 폭 390 · 1199 · 1920에서 얼굴이 잘리지 않는지 본다.
+ */
 const SUB_TOP_PHOTOS: Record<string, { src: string; y: string }> = {
-  교회소개: { src: "/images/site/community-students.webp", y: "72%" },
-  "예배/찬양": { src: "/images/site/community-worship.webp", y: "40%" },
-  교회앨범: { src: "/images/site/hero-worship.webp", y: "50%" },
-  교회소식: { src: "/images/site/hero-together.webp", y: "30%" },
-  새가족: { src: "/images/site/new-here.webp", y: "35%" },
+  교회소개: { src: "/images/site/community-students.webp", y: "0%" },
+  "예배/찬양": { src: "/images/site/hero-journey.webp", y: "0%" },
+  교회앨범: { src: "/images/site/community-students.webp", y: "53%" },
+  교회소식: { src: "/images/site/hero-journey.webp", y: "48%" },
+  새가족: { src: "/images/site/community-students.webp", y: "53%" },
 };
 const SUB_TOP_FALLBACK = SUB_TOP_PHOTOS["교회앨범"];
 
@@ -43,7 +47,7 @@ export default function SubFrame({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex-1">
-      <div className="relative h-[120px] overflow-hidden bg-primary desk:h-[200px]">
+      <div className="relative h-[clamp(120px,15vw,240px)] overflow-hidden bg-primary">
         <Image
           src={photo.src}
           alt=""
