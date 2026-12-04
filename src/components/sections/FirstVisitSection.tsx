@@ -16,7 +16,7 @@ export default function FirstVisitSection() {
     <section aria-labelledby="first-visit-title" className="mx-auto max-w-[1200px] px-4 py-12 md:py-16">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-center">
         <div className="lg:w-[240px] lg:flex-none">
-          <h2 id="first-visit-title" className="text-[26px] font-bold leading-tight text-dark">
+          <h2 id="first-visit-title" className="text-[26px] font-semibold leading-tight text-primary">
             {firstVisit.title}
           </h2>
           <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-dark-soft">{firstVisit.text}</p>
@@ -35,10 +35,10 @@ export default function FirstVisitSection() {
               const Icon = getIcon(step.icon);
               return (
                 <li key={step.title} className="flex flex-col items-center text-center">
-                  <span className="flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-[#ececec] bg-bg-warm shadow-[0_4px_10px_rgb(0_0_0/0.12)] md:h-32 md:w-32">
+                  <span className="flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-bg-warm bg-white md:h-32 md:w-32">
                     <Icon className="h-10 w-10 text-primary" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <span className="mt-4 text-sm font-bold text-dark">step{i + 1}</span>
+                  <span className="mt-4 text-sm font-semibold text-primary">step{i + 1}</span>
                   <span className="mt-0.5 text-base text-dark">{step.title}</span>
                 </li>
               );

@@ -486,8 +486,8 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 /* ── 홈 바로가기 칸 (QuickTiles) — 회색 칸과 남색 칸 ─────────────── */
 
 .quick-tile {
-  --tile-bg: #f2f2f2;
-  --tile-fg: var(--color-dark);
+  --tile-bg: var(--color-bg-warm);
+  --tile-fg: var(--color-primary);
   --tile-sub: var(--color-dark-soft);
   --tile-arrow-bg: var(--color-primary);
   --tile-arrow-fg: var(--color-white);
@@ -506,8 +506,8 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 @media (min-width: 1024px) {
   .quick-tile,
   .quick-tile[data-dark-narrow] {
-    --tile-bg: #f2f2f2;
-    --tile-fg: var(--color-dark);
+    --tile-bg: var(--color-bg-warm);
+    --tile-fg: var(--color-primary);
     --tile-sub: var(--color-dark-soft);
     --tile-arrow-bg: var(--color-primary);
     --tile-arrow-fg: var(--color-white);

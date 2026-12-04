@@ -97,8 +97,9 @@
 | 1 넓은 사진 슬라이더 | 표어 배너(그림 장)와 홈 사진(표어 글을 얹은 장)을 화면 너비로 넘긴다. 5초 간격, 멈춤 단추 · 마우스 · 포커스 · 움직임 줄이기에서 멈춤. 휴대폰에서 배너는 잘리지 않게 전체를 보이고 위아래는 흐린 같은 그림 | `sections/HomeSlider.tsx`, `app/page.tsx` |
 | 3 처음 오셨나요? | 왼쪽 안내 글 + 오른쪽 5단계 원. 단계는 새가족 페이지와 같은 `visit.yaml` steps. 사진 대신 Lucide 아이콘(교회 사진이 없고 스톡 사진은 규칙 위반) | `sections/FirstVisitSection.tsx`, `home.yaml` firstVisit |
 | 4 바로가기 칸 4개 | 예배안내 · 교회주보 · 교회앨범 · 온라인헌금(계좌 표시). 회색 · 남색이 데스크톱은 번갈아, 2열에서는 바둑판 | `sections/QuickTiles.tsx`, `globals.css` `.quick-tile`, `home.yaml` quickLinks |
-| 6 어두운 바닥글 + 지도 | 짙은 회색 바닥에 교회 정보 · SNS, 오른쪽 구글 지도 | `layout/Footer.tsx`, `lib/site-summary.ts` mapEmbedUrl |
+| 6 어두운 바닥글 + 지도 | 남색 바닥에 교회 정보 · SNS, 오른쪽 구글 지도 | `layout/Footer.tsx`, `lib/site-summary.ts` mapEmbedUrl |
 
+- 12/4 사용자 「위 아래가 제대로 안 어우러진 것 같은데?」 → 아래 구역을 위의 옛 사이트 말투에 맞춤: 「처음 오셨나요?」 · 단계 · 바로가기 칸 글씨를 카드 제목과 같은 남색 semibold로, 회색은 카드 바탕과 같은 `bg-warm`(#EEE) 하나로, 단계 원은 그림자 없이 흰 바탕 + 회색 테, 바닥글은 숯색(#2a2a2a) 대신 사이트 남색.
 - 작업자가 고칠 수 있는 것: `content/pages/home.yaml`의 firstVisit 글 · quickLinks(최대 4개) · hero.slides 사진.
 - 쓰지 않게 된 `HeroSlider` · `HeroSection`은 지우지 않았다(반영이 정해지면 정리).
 - 대립 검토 · Codex 검토는 돌리지 않았다.

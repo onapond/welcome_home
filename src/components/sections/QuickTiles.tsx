@@ -25,7 +25,7 @@ export default function QuickTiles() {
                 data-dark-wide={darkWide || undefined}
                 className="quick-tile group flex h-40 flex-col items-center justify-center gap-2 px-3 text-center md:h-[200px] lg:h-[240px]"
               >
-                <span className="text-xl font-bold md:text-[26px]">{tile.label}</span>
+                <span className="text-xl font-semibold md:text-[26px]">{tile.label}</span>
                 {tile.giving && giving && (
                   <span className="quick-tile-sub text-xs md:text-sm">
                     {giving.bank} {giving.account}

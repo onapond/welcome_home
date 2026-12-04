@@ -20,7 +20,7 @@ function useCurrentYear(buildYear: number): number {
 }
 
 /**
- * 어두운 바닥글(벧엘교회 참고, 12/4 교회 선택 6번):
+ * 남색 바닥글(벧엘교회 구성 참고, 12/4 교회 선택 6번 · 색은 사이트 남색에 맞춤):
  * 왼쪽에 교회 이름 · 주소 · 전화 · SNS, 오른쪽에 지도, 맨 아래 저작권 줄.
  */
 export default function Footer({ buildYear }: { buildYear: number }) {
@@ -32,7 +32,7 @@ export default function Footer({ buildYear }: { buildYear: number }) {
   ].filter((s): s is { href: string; label: string; Icon: typeof Youtube } => Boolean(s.href));
 
   return (
-    <footer className="bg-[#2a2a2a] text-white">
+    <footer className="bg-primary text-white">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 md:grid-cols-[1fr_1.5fr] md:items-center md:gap-12 md:py-12">
         <div>
           <p className="text-2xl font-bold">{site.name}</p>
@@ -72,7 +72,7 @@ export default function Footer({ buildYear }: { buildYear: number }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </a>
@@ -89,7 +89,7 @@ export default function Footer({ buildYear }: { buildYear: number }) {
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
-      <div className="border-t border-white/10 px-4 py-6 text-center text-xs leading-relaxed text-white/50">
+      <div className="border-t border-white/15 px-4 py-6 text-center text-xs leading-relaxed text-white/60">
         <p>
           {site.denomination} {site.name}
         </p>
