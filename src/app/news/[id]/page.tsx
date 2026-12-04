@@ -55,7 +55,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       />
       <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/news" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+          <Link href="/news" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             소식 목록
           </Link>

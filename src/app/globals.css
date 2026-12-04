@@ -260,6 +260,8 @@
 
 .mobile-action-bar-spacer {
   height: calc(4rem + env(safe-area-inset-bottom));
+  /* 바닥글 아래에 오므로 바닥글과 같은 색(흰 띠가 남지 않게) */
+  background-color: var(--color-primary);
 }
 
 /* 메뉴가 열렸거나 입력 칸에 글을 쓰는 동안(화면 키보드)에는 감춘다 */

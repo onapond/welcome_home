@@ -52,9 +52,9 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
         ])}
       />
       <div className="page-wrap">
-        <Link href="/news/gallery" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+        <Link href="/news/gallery" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          갤러리
+          앨범 목록
         </Link>
         <header className="mt-6 mb-8">
           <p className="text-xs font-bold" style={{ color: "var(--color-primary)" }}>

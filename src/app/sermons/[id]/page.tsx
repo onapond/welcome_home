@@ -73,7 +73,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
       />
       <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/sermons" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+          <Link href="/sermons" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             설교 목록
           </Link>

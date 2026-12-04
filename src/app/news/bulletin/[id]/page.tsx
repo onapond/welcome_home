@@ -55,7 +55,7 @@ export default async function BulletinDetailPage({ params }: { params: Promise<{
         ])}
       />
       <div className="page-wrap max-w-3xl">
-        <Link href="/news/bulletin" className="inline-flex items-center gap-1 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+        <Link href="/news/bulletin" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
           <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           주보 목록
         </Link>
