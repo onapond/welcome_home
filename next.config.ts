@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
       "./content/bulletins/*.md",
     ],
   },
+  async redirects() {
+    return [
+      {
+        // 새가족 소개는 따로 모은 목록에 있다 — 예전 연결(/news?category=새가족)도 그리로.
+        // 다른 분류(category=중보기도 등)는 그대로 소식 목록의 필터로 연다.
+        source: "/news",
+        has: [{ type: "query", key: "category", value: "새가족" }],
+        destination: "/news/newcomers",
+        permanent: true,
+      },
+    ];
+  },
   // Font files in /public/fonts live in a content-versioned folder
   // (scripts/fonts/fetch-noto-serif-kr.mjs): a changed file gets a new URL,
   // so the old URL can be cached for a year without revalidation.

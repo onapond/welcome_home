@@ -6,10 +6,7 @@
 #   - 「처음 오셨나요?」의 단계는 visit.yaml steps(새가족 페이지와 같은 내용)에서 온다.
 #   - 문구 안의 {{phone}} {{address}} {{service.sunday.time}} {{motto.latest.text}} 같은 표시는
 #     site.yaml의 값으로 바뀐다(쓸 수 있는 이름 목록은 content/README.md 「자리표시」).
-#   - icon 값은 정해진 이름만 쓸 수 있다: sun moon heart sunrise users music target book-open shield
-#     globe baby parking map-pin clock train bus home footprints arrow-up-right
-#
-# TODO(이전): 옛 사이트 확인 전 — 소개 문구·교통편·주차 안내는 옛 사이트와 대조 후 바로잡는다.
+#   - 교통편 · 주차 안내는 홈에 없다 — location.yaml(교통편) · visit.yaml faq(주차)에 있다.
 
 banner:
   # 옛 사이트의 2026 표어 배너
@@ -41,4 +38,3 @@ hero:
     - { label: 청년 몽골 비전트립, image: /images/site/hero-journey.webp }
     - { label: 전교인수련회, image: /images/site/hero-together.webp }
     - { label: 부활절 칸타타, image: /images/site/hero-worship.webp }
-

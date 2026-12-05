@@ -37,7 +37,7 @@
 - **배포**: Vercel
 - **지도**: Kakao Maps API
 - **영상**: YouTube embed (설교 아카이브)
-- **폰트**: Noto Serif KR (제목), Pretendard (본문)
+- **폰트**: G마켓 산스(`Chungpa Sans`) 하나로 제목 · 본문, 없는 글자만 Pretendard (12/4 · 아래 「타이포그래피」)
 
 ## 디자인 시스템
 

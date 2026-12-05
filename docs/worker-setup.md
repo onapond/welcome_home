@@ -122,6 +122,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
 | 교역자 | `content/staff.yaml` | `public/images/staff/` |
 | 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner` · 뒤 사진들 = `hero.slides` | `public/images/site/` |
+| 하위 페이지 머리 사진 띠 | `content/site.yaml`의 `subTopPhotos` — 주 메뉴별(about · worship · album · news · visit) `image`, 세로 위치 `y`(0 = 사진 위 끝 ~ 100 = 아래 끝). 줄을 지우면 기본 사진 | `public/images/site/` |
 | 공동체 사진 · 로고 | `content/pages/community.yaml`의 `image` · `logo` | `public/images/site/` |
 
 ## 파일 · 사진 · PDF 규칙
@@ -185,7 +186,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 가10 | 신앙고백 | `pages/about.yaml` |
 | 가11 | 공동체 소개 · 인원 · 문의 번호(청소년부 02-714-0042) | `pages/community.yaml` |
 | 가12 | 사무실 운영 시간 | `pages/contact.yaml` |
-| 가13 | 지하철 · 버스 · 주차 안내 | `pages/location.yaml` · `pages/home.yaml` |
+| 가13 | 지하철 · 버스 · 주차 안내 | `pages/location.yaml`(교통편) · `pages/visit.yaml` faq(주차) |
 | 가14 | 우편번호 | `site.yaml` |
 | 가15 | 교회 위치 좌표(지도에서 확인, 짐작 금지) | `site.yaml` |
 | 가16~18 | 개인정보처리방침: 보호책임자 · 보관 기간 · 시행일 | `pages/privacy.yaml` |

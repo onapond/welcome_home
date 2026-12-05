@@ -4,13 +4,16 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
-import { NAV_ITEMS, navLocate } from "@/lib/nav";
+import { NAV_ITEMS, navLocate, type DetailLists } from "@/lib/nav";
+import { useLocationHash } from "@/lib/use-location-hash";
 
 interface MobileNavProps {
   isOpen: boolean;
   onClose: () => void;
   /** 닫힐 때 포커스를 돌려줄 요소(머리글의 메뉴 열기 버튼) */
   returnFocusRef: RefObject<HTMLElement | null>;
+  /** 상세 글의 소속 목록(SubFrame과 같은 값 — 경로 막대와 같은 메뉴를 펼친다) */
+  detailLists: DetailLists;
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -21,11 +24,14 @@ const DESKTOP_QUERY = "(min-width: 1200px)";
  * 옛 사이트(웹처치)와 같은 서랍 메뉴: 오른쪽에서 나오는 파란 판, 주 메뉴를 누르면
  * 하위 메뉴가 펼쳐진다(한 번에 하나). 닫기 단추는 서랍 왼쪽 바깥 위에 붙는다.
  */
-export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNavProps) {
+export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists }: MobileNavProps) {
   const pathname = usePathname();
-  // 펼친 주 메뉴. 고르기 전에는 지금 페이지가 속한 메뉴가 펼쳐져 있다.
-  const [picked, setPicked] = useState<{ path: string; label: string | null } | null>(null);
-  const expanded = picked?.path === pathname ? picked.label : (navLocate(pathname)?.section.label ?? null);
+  const hash = useLocationHash();
+  const url = pathname + hash;
+  // 펼친 주 메뉴. 고르기 전에는(또는 주소 · 책갈피가 바뀌면) 지금 페이지가 속한 메뉴가 펼쳐져 있다.
+  const [picked, setPicked] = useState<{ url: string; label: string | null } | null>(null);
+  const expanded =
+    picked?.url === url ? picked.label : (navLocate(pathname, { hash, detailLists })?.section.label ?? null);
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -156,7 +162,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
                   type="button"
                   aria-expanded={open}
                   aria-controls={panelId}
-                  onClick={() => setPicked({ path: pathname, label: open ? null : item.label })}
+                  onClick={() => setPicked({ url, label: open ? null : item.label })}
                   className="flex w-full items-center justify-between pb-3 pt-4 text-left text-[22px] font-semibold text-[#eeeeee]"
                 >
                   {item.label}

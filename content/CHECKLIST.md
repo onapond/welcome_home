@@ -49,7 +49,7 @@
 - [ ] **가12. 사무실 운영 시간** — 지금 「월~금 09:00 – 18:00」(임시).
   고칠 곳: `content/pages/contact.yaml` `officeHours`
 - [ ] **가13. 지하철 · 버스 · 주차 안내** — 옛 사이트 「오시는 길」과 맞춰 봅니다.
-  고칠 곳: `content/pages/location.yaml`, `content/pages/home.yaml`
+  고칠 곳: `content/pages/location.yaml`(교통편) · `content/pages/visit.yaml`의 `faq` 「주차는 가능한가요?」
 - [ ] **가14. 우편번호** — 5자리.
   고칠 곳: `content/site.yaml` `postalCode` (앞의 `#`을 지우고 적기)
 - [ ] **가15. 교회 위치 좌표(위도 · 경도)** — 카카오맵 · 네이버 지도에서 교회 건물을 찍어 숫자를 확인합니다. 짐작해서 적지 않습니다.

@@ -1,18 +1,31 @@
 import { useSyncExternalStore } from "react";
 
-// 주소의 책갈피(#giving 등). Next의 Link로 같은 페이지 안을 옮길 때는 hashchange가 나지 않으므로
-// 링크를 누른 뒤에도 다시 읽는다(라우터가 주소를 바꾼 다음 — 바로 한 번, 조금 뒤 한 번).
+type NavigationLike = EventTarget;
+
+// 주소의 책갈피(#giving 등). Next의 Link로 같은 페이지 안을 옮길 때는 hashchange가 나지 않는다.
+// 주소 변경(pushState 포함)을 알려 주는 Navigation API가 있으면 그것으로 듣고,
+// 없는 브라우저에서는 링크를 누른 뒤 다시 읽는다(바로 한 번, 조금 뒤 한 번 — 앞 클릭의 예약은 지운다).
 function subscribe(onChange: () => void) {
-  const timers: number[] = [];
-  const later = () => {
-    timers.push(window.setTimeout(onChange, 0), window.setTimeout(onChange, 150));
-  };
   window.addEventListener("hashchange", onChange);
-  window.addEventListener("popstate", later);
+  window.addEventListener("popstate", onChange);
+  const navigation = (window as Window & { navigation?: NavigationLike }).navigation;
+  if (navigation) {
+    navigation.addEventListener("currententrychange", onChange);
+    return () => {
+      window.removeEventListener("hashchange", onChange);
+      window.removeEventListener("popstate", onChange);
+      navigation.removeEventListener("currententrychange", onChange);
+    };
+  }
+  let timers: number[] = [];
+  const later = () => {
+    timers.forEach((t) => window.clearTimeout(t));
+    timers = [window.setTimeout(onChange, 0), window.setTimeout(onChange, 150)];
+  };
   document.addEventListener("click", later, true);
   return () => {
     window.removeEventListener("hashchange", onChange);
-    window.removeEventListener("popstate", later);
+    window.removeEventListener("popstate", onChange);
     document.removeEventListener("click", later, true);
     timers.forEach((t) => window.clearTimeout(t));
   };

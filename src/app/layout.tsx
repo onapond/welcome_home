@@ -72,6 +72,8 @@ export default function RootLayout({
   for (const href of CHUNGPA_SANS_PRELOAD) {
     preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   }
+  // 상세 글의 소속 목록 — 경로 막대 · 옆 메뉴(SubFrame)와 휴대폰 서랍(Header)이 같이 쓴다.
+  const detailLists = getDetailLists();
   return (
     <html lang="ko" className="h-full">
       <body className="min-h-full flex flex-col antialiased">
@@ -80,9 +82,9 @@ export default function RootLayout({
           본문 바로가기
         </a>
         <SiteProvider site={buildSiteSummary(getSite())}>
-          <Header />
+          <Header detailLists={detailLists} />
           {/* 하위 페이지의 구름 띠 · 경로 막대 · 옆 메뉴. 본문 바로가기의 도착점(#main-content)도 여기서 그린다. */}
-          <SubFrame detailLists={getDetailLists()}>{children}</SubFrame>
+          <SubFrame detailLists={detailLists}>{children}</SubFrame>
           {/* 빌드한 해를 넘겨 서버 HTML과 첫 클라이언트 렌더의 연도를 맞춘다 */}
           <Footer buildYear={new Date().getFullYear()} />
           <MobileActionBar />

@@ -323,15 +323,17 @@ export const siteSchema = z.strictObject({
     .default([]),
   // 하위 페이지 머리 띠의 사진 — 주 메뉴마다 하나(키는 src/lib/nav.ts NAV_KEYS).
   // 비운 메뉴는 기본 사진(교회 앞 단체 사진)을 쓴다.
-  subTopPhotos: z
-    .strictObject({
+  // 다섯 줄을 다 지워 제목만 남으면 YAML 값이 null이 된다 — 빈 묶음(모두 기본 사진)으로 본다.
+  subTopPhotos: z.preprocess(
+    (v) => v ?? {},
+    z.strictObject({
       about: optional(subTopPhoto),
       worship: optional(subTopPhoto),
       album: optional(subTopPhoto),
       news: optional(subTopPhoto),
       visit: optional(subTopPhoto),
-    })
-    .default({}),
+    }),
+  ),
 });
 
 // ─── Collections (one .md file per item; id = file name) ────────────────────
