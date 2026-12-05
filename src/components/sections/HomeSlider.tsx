@@ -115,23 +115,22 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
                 className="object-contain md:object-cover md:object-[85%_50%]"
               />
             </>
+          ) : !slide.imageUrl ? (
+            // 사진을 비운 장: 이름과 「사진 준비 중」 안내만 보인다(표어 문구를 얹지 않아 겹치지 않는다)
+            <ImagePlaceholder
+              label={`${slide.alt} — 사진 준비 중`}
+              className="absolute inset-0 aspect-auto rounded-none"
+            />
           ) : (
             <>
-              {slide.imageUrl ? (
-                <Image
-                  src={slide.imageUrl}
-                  alt={slide.alt}
-                  fill
-                  sizes="100vw"
-                  priority={i === 0}
-                  className="object-cover"
-                />
-              ) : (
-                <ImagePlaceholder
-                  label={`${slide.alt} — 사진 준비 중`}
-                  className="absolute inset-0 aspect-auto rounded-none"
-                />
-              )}
+              <Image
+                src={slide.imageUrl}
+                alt={slide.alt}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
               <div className="absolute inset-0 bg-black/45" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
                 <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight">{headline}</p>

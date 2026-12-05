@@ -40,7 +40,15 @@ export const homeSchema = z.strictObject({
     lines,
     // 둘째 장부터의 배경 사진(label = 사진 설명). image를 비우면 「사진 준비 중」 자리표시가 나오고,
     // 목록을 비우면(slides: []) 첫 장 표어 배너만 남는다.
-    slides: z.array(z.strictObject({ label: text, image: optional(mediaPath) })).default([]),
+    // image: ""(빈 따옴표)도 비운 것으로 본다.
+    slides: z
+      .array(
+        z.strictObject({
+          label: text,
+          image: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? null : v), optional(mediaPath)),
+        }),
+      )
+      .default([]),
   }),
 });
 
