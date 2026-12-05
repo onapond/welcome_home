@@ -28,10 +28,15 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
   const pathname = usePathname();
   const hash = useLocationHash();
   const url = pathname + hash;
-  // 펼친 주 메뉴. 고르기 전에는(또는 주소 · 책갈피가 바뀌면) 지금 페이지가 속한 메뉴가 펼쳐져 있다.
-  const [picked, setPicked] = useState<{ url: string; label: string | null } | null>(null);
-  const expanded =
-    picked?.url === url ? picked.label : (navLocate(pathname, { hash, detailLists })?.section.label ?? null);
+  // 펼친 주 메뉴. 고르기 전에는 지금 페이지가 속한 메뉴가 펼쳐져 있다.
+  // 주소 · 책갈피가 바뀌면(뒤로 가기로 같은 주소에 돌아와도) 고른 것을 버린다.
+  const [picked, setPicked] = useState<string | null | undefined>(undefined);
+  const [pickedAt, setPickedAt] = useState(url);
+  if (pickedAt !== url) {
+    setPickedAt(url);
+    setPicked(undefined);
+  }
+  const expanded = picked !== undefined ? picked : (navLocate(pathname, { hash, detailLists })?.section.label ?? null);
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -162,7 +167,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
                   type="button"
                   aria-expanded={open}
                   aria-controls={panelId}
-                  onClick={() => setPicked({ url, label: open ? null : item.label })}
+                  onClick={() => setPicked(open ? null : item.label)}
                   className="flex w-full items-center justify-between pb-3 pt-4 text-left text-[22px] font-semibold text-[#eeeeee]"
                 >
                   {item.label}

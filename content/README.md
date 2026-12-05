@@ -83,6 +83,12 @@ date: 2026-11-23
 | `{{motto.2024}}` | 그 연도의 표어 |
 | `{{transport.교통편id}}` | `pages/location.yaml` 교통편 문구. 예: `{{transport.subway}}` (location.yaml 안에서는 못 씀) |
 
+## 아이콘 이름 (`icon:` 칸)
+
+`icon:`에는 아래 이름만 쓸 수 있다(그 밖의 값은 검사에서 막힌다). 새 아이콘이 필요하면 개발자에게 요청한다(`src/lib/icons.ts`).
+
+`sun` `moon` `heart` `sunrise` `users` `music` `target` `book-open` `shield` `globe` `baby` `parking` `map-pin` `clock` `train` `bus` `home` `footprints` `arrow-up-right` `door-open` `hand-heart` `utensils`
+
 ## 사진 · 파일 경로
 
 사진(`image`, `photo`, `cover`, `thumbnail`, `photos.src`, 소식 · 영상 `images`, 그리고 아래 `thumb`)과 주보 `pdf`에는 다음 세 가지만 씁니다.

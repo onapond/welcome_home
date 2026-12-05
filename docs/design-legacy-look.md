@@ -39,7 +39,7 @@
 
 **홈**(`src/app/page.tsx`)
 - 표어 배너 그림 한 장 + 흰 카드 3개(최신 설교 · 교회앨범 슬라이더 · 교회주보). 배너는 `content/pages/home.yaml`의 `banner`.
-- 예전 홈의 구역(히어로 슬라이더 · 예배 시간 바 · 표어 여정 · 새가족 안내 · 공동체)은 홈에서 뺐다. 12/5 Codex 검토 반영으로 그 컴포넌트 7개 · `home.yaml` 문구(journey · newHere · community · badge · 버튼) · 스키마 · 전용 CSS를 지웠다(오시는 길 `LocationSection`은 예배시간 페이지가 써서 남김). 되살리려면 커밋 `843de5b`에서 `src/components/sections/` 파일과 `src/lib/content/pages.ts` 홈 스키마 · `content/pages/home.yaml` 항목을 함께 가져온다.
+- 예전 홈의 구역(히어로 슬라이더 · 예배 시간 바 · 표어 여정 · 새가족 안내 · 공동체)은 홈에서 뺐다. 12/5 Codex 검토 반영으로 그 컴포넌트 7개 · `home.yaml` 문구(journey · newHere · community · badge · 버튼) · 스키마 · 전용 CSS를 지웠다(오시는 길 `LocationSection`은 예배시간 페이지가 써서 남김). 되살리려면 커밋 `843de5b`에서 ① `src/components/sections/`의 그 파일 ② `src/lib/content/pages.ts` 홈 스키마 ③ `content/pages/home.yaml` 항목 ④ `src/app/globals.css`의 「히어로」 · 「순차 등장」 절(`.hero-enter` · `.hero-ghost-button` · `.rise-in`)을 가져오고, ⑤ `src/app/page.tsx`에서 그 구역을 불러 그린다(옛 히어로를 쓰면 지금의 `HomeSlider`는 뺀다).
 
 **페이지 머리**
 - 페이지마다 달랐던 큰 히어로(배지 + 그라데이션)를 없애고, 모든 페이지가 같은 남색 제목(`PageTitle.tsx`)으로 시작한다. `*.yaml`의 `hero.badge`는 화면에 쓰지 않는다(값은 남겨 둠 · 홈 `home.yaml`의 badge는 12/5 지움).

@@ -1,33 +1,34 @@
 import { useSyncExternalStore } from "react";
 
-type NavigationLike = EventTarget;
+// 주소의 책갈피(#giving 등)를 모든 부품이 하나의 구독으로 함께 읽는다.
+// Next의 Link로 같은 페이지 안을 옮길 때는 hashchange가 나지 않고 history.pushState만 불린다 —
+// 그래서 history.pushState · replaceState를 한 번 감싸 주소가 바뀐 직후 알린다(늦게 바뀌어도 놓치지 않는다).
+const listeners = new Set<() => void>();
+let installed = false;
 
-// 주소의 책갈피(#giving 등). Next의 Link로 같은 페이지 안을 옮길 때는 hashchange가 나지 않는다.
-// 주소 변경(pushState 포함)을 알려 주는 Navigation API가 있으면 그것으로 듣고,
-// 없는 브라우저에서는 링크를 누른 뒤 다시 읽는다(바로 한 번, 조금 뒤 한 번 — 앞 클릭의 예약은 지운다).
-function subscribe(onChange: () => void) {
-  window.addEventListener("hashchange", onChange);
-  window.addEventListener("popstate", onChange);
-  const navigation = (window as Window & { navigation?: NavigationLike }).navigation;
-  if (navigation) {
-    navigation.addEventListener("currententrychange", onChange);
-    return () => {
-      window.removeEventListener("hashchange", onChange);
-      window.removeEventListener("popstate", onChange);
-      navigation.removeEventListener("currententrychange", onChange);
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+function install() {
+  if (installed) return;
+  installed = true;
+  window.addEventListener("hashchange", notify);
+  window.addEventListener("popstate", notify);
+  for (const method of ["pushState", "replaceState"] as const) {
+    const original = window.history[method];
+    window.history[method] = function (this: History, ...args: Parameters<History["pushState"]>) {
+      original.apply(this, args);
+      notify();
     };
   }
-  let timers: number[] = [];
-  const later = () => {
-    timers.forEach((t) => window.clearTimeout(t));
-    timers = [window.setTimeout(onChange, 0), window.setTimeout(onChange, 150)];
-  };
-  document.addEventListener("click", later, true);
+}
+
+function subscribe(onChange: () => void) {
+  install();
+  listeners.add(onChange);
   return () => {
-    window.removeEventListener("hashchange", onChange);
-    window.removeEventListener("popstate", onChange);
-    document.removeEventListener("click", later, true);
-    timers.forEach((t) => window.clearTimeout(t));
+    listeners.delete(onChange);
   };
 }
 
