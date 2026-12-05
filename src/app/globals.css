@@ -316,8 +316,11 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
   color: var(--color-white);
 }
 
-/* 주 메뉴 이름은 올려도 남색 그대로 둔다 — 어느 메뉴인지는 아래 남색 목록이 보여 준다
-   (밑줄은 웹 링크처럼 보여 뺐고, 흰 바탕의 하늘색 글자는 대비가 모자라 쓰지 않는다). */
+/* 목록 안에 있는 동안에도 그 메뉴 이름을 올라간 색(하늘색)으로 둔다 — 옛 사이트 모양(12/5 사용자 「처음대로」). */
+.gnb > ul > li:hover > a,
+.gnb > ul > li:focus-within > a {
+  color: var(--color-secondary);
+}
 
 .gnb::after,
 .gnb-sub {

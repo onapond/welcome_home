@@ -38,7 +38,7 @@ export default function FirstVisitSection() {
                   <span className="flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-bg-warm bg-white md:h-32 md:w-32">
                     <Icon className="h-10 w-10 text-primary" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <span className="mt-4 text-sm font-semibold text-primary">{i + 1}단계</span>
+                  <span className="mt-4 text-sm font-semibold text-primary">step{i + 1}</span>
                   <span className="mt-0.5 text-base text-dark">{step.title}</span>
                 </li>
               );
