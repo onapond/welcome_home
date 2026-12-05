@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
+import NavLink from "./NavLink";
 import Image from "next/image";
 import { Menu, Youtube } from "lucide-react";
 import MobileNav from "./MobileNav";
@@ -96,19 +97,19 @@ export default function Header({ detailLists }: { detailLists: DetailLists }) {
             <ul className="flex">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label} className="relative w-44 text-center">
-                  <Link
+                  <NavLink
                     href={item.href}
                     onClick={closeOnPointer}
                     className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary"
                   >
                     {item.label}
-                  </Link>
+                  </NavLink>
                   <ul className="gnb-sub menu-box absolute left-1/2 top-full z-10 w-44">
                     {item.children.map((child) => (
                       <li key={child.href}>
-                        <Link href={child.href} onClick={closeOnPointer}>
+                        <NavLink href={child.href} onClick={closeOnPointer}>
                           {child.label}
-                        </Link>
+                        </NavLink>
                       </li>
                     ))}
                   </ul>

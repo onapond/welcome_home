@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import Link from "next/link";
+import NavLink from "./NavLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X } from "lucide-react";
 import { NAV_ITEMS, navLocate, type DetailLists } from "@/lib/nav";
@@ -180,13 +180,13 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
                 <ul id={panelId} hidden={!open} className="pb-3">
                   {item.children.map((child) => (
                     <li key={child.href}>
-                      <Link
+                      <NavLink
                         href={child.href}
                         onClick={onClose}
                         className="block py-2 pl-2 text-[17px] font-medium text-white/80 hover:text-white"
                       >
                         {child.label}
-                      </Link>
+                      </NavLink>
                     </li>
                   ))}
                 </ul>

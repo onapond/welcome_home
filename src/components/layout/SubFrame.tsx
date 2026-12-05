@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import NavLink from "./NavLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Home } from "lucide-react";
@@ -66,9 +67,9 @@ export default function SubFrame({ children, detailLists }: { children: ReactNod
             <ul className="mt-4 space-y-2">
               {here.section.children.map((child) => (
                 <li key={child.href}>
-                  <Link href={child.href} className="box-link" aria-current={currentOf(child, here.child, pathname + hash)}>
+                  <NavLink href={child.href} className="box-link" aria-current={currentOf(child, here.child, pathname + hash)}>
                     {child.label}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -143,9 +144,9 @@ function PathBar({ sectionLabel, childLabel }: { sectionLabel?: string; childLab
       <ul id={`path-bar-${which}`} hidden={open !== which} className="menu-box absolute left-0 top-full z-20 w-full">
         {items.map((item) => (
           <li key={item.href}>
-            <Link href={item.href} aria-current={item.label === current ? "true" : undefined} onClick={() => setOpen(null)}>
+            <NavLink href={item.href} aria-current={item.label === current ? "true" : undefined} onClick={() => setOpen(null)}>
               {item.label}
-            </Link>
+            </NavLink>
           </li>
         ))}
       </ul>

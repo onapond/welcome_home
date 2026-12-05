@@ -1,34 +1,13 @@
 import { useSyncExternalStore } from "react";
 
-// 주소의 책갈피(#giving 등)를 모든 부품이 하나의 구독으로 함께 읽는다.
-// Next의 Link로 같은 페이지 안을 옮길 때는 hashchange가 나지 않고 history.pushState만 불린다 —
-// 그래서 history.pushState · replaceState를 한 번 감싸 주소가 바뀐 직후 알린다(늦게 바뀌어도 놓치지 않는다).
-const listeners = new Set<() => void>();
-let installed = false;
-
-function notify() {
-  listeners.forEach((listener) => listener());
-}
-
-function install() {
-  if (installed) return;
-  installed = true;
-  window.addEventListener("hashchange", notify);
-  window.addEventListener("popstate", notify);
-  for (const method of ["pushState", "replaceState"] as const) {
-    const original = window.history[method];
-    window.history[method] = function (this: History, ...args: Parameters<History["pushState"]>) {
-      original.apply(this, args);
-      notify();
-    };
-  }
-}
-
+// 주소의 책갈피(#giving 등). 같은 페이지로 가는 메뉴는 브라우저 기본 링크(NavLink)라 hashchange가 난다.
+// 다른 페이지로 가는 Next 링크는 경로가 바뀌어 다시 그려질 때 함께 읽힌다.
 function subscribe(onChange: () => void) {
-  install();
-  listeners.add(onChange);
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
   return () => {
-    listeners.delete(onChange);
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
   };
 }
 

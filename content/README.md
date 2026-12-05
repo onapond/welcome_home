@@ -85,7 +85,7 @@ date: 2026-11-23
 
 ## 아이콘 이름 (`icon:` 칸)
 
-`icon:`에는 아래 이름만 쓸 수 있다(그 밖의 값은 검사에서 막힌다). 새 아이콘이 필요하면 개발자에게 요청한다(`src/lib/icons.ts`).
+`content/pages/*.yaml`의 `icon:`에는 아래 이름만 쓸 수 있다(그 밖의 값은 검사에서 막힌다). **정기 예배**(`site.yaml`의 예배 `icon:`)는 따로 `sun` `moon` `heart` `sunrise` `users` `music` 여섯 개만 된다. 새 아이콘이 필요하면 개발자에게 요청한다(`src/lib/icons.ts`).
 
 `sun` `moon` `heart` `sunrise` `users` `music` `target` `book-open` `shield` `globe` `baby` `parking` `map-pin` `clock` `train` `bus` `home` `footprints` `arrow-up-right` `door-open` `hand-heart` `utensils`
 
