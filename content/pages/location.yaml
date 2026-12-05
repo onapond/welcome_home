@@ -1,4 +1,4 @@
-# 오시는 길 — 홈 · 새가족 · 예배 안내 페이지 아래에 공통으로 나오는 「오시는 길」 섹션.
+# 오시는 길 — 새가족(/visit#location)과 예배시간(/visit/service-times#location) 본문의 지도 · 교통편 안내.
 #   주소 · 전화 · 팩스 · 지도 검색어는 site.yaml에서 가져온다. 여기에는 지도 버튼 · 길찾기 안내 · 교통편 문구를 둔다.
 #   id는 다른 파일의 문구에서 {{transport.subway}} 처럼 불러 쓸 수 있다(이 파일 안에서는 못 씀). 자리표시 목록은 content/README.md.
 #   icon: train bus map-pin 등 (목록은 content/README.md 「아이콘 이름」)

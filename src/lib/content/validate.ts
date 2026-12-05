@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { CONTENT_DIR, ContentError, fsProblem, notFolderProblem, rel } from "./load";
@@ -41,6 +42,31 @@ function checkPagesFolder(): void {
 }
 
 /**
+ * 저장소 안의 사진 파일이 있는가. 커밋 전 검사(.githooks/pre-commit)는 content/만 임시 폴더로 꺼내므로
+ * CHECK_PUBLIC_GIT_DIR(저장소 경로)를 주면 public/은 스테이징된 Git 인덱스에서 찾는다.
+ */
+function publicFileExists(src: string): boolean {
+  const gitDir = process.env.CHECK_PUBLIC_GIT_DIR;
+  if (!gitDir) return fs.existsSync(path.join(process.cwd(), "public", src));
+  try {
+    execFileSync("git", ["-C", gitDir, "cat-file", "-e", `:public${src}`], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** site.yaml subTopPhotos의 사진(/images/...)이 실제로 있는가 — 없으면 머리 띠가 빈 칸이 된다. */
+function checkSubTopPhotos(): void {
+  const problems = Object.entries(getSite().subTopPhotos).flatMap(([key, photo]) =>
+    photo && photo.image.startsWith("/") && !publicFileExists(photo.image)
+      ? [`site.yaml subTopPhotos.${key}.image → 사진 파일이 없습니다: public${photo.image} (사진을 함께 올리거나 경로를 고칩니다)`]
+      : [],
+  );
+  if (problems.length) throw new ContentError(problems);
+}
+
+/**
  * Read and validate every content file, including ones no page renders yet
  * (e.g. events). Called from src/app/sitemap.ts, which every build generates,
  * so a broken file anywhere under content/ fails the build. All problems are
@@ -59,6 +85,7 @@ export function validateAllContent(): void {
     getEvents,
     getVideos,
     checkPagesFolder,
+    checkSubTopPhotos,
     ...Object.values(PAGE_GETTERS),
     ...listsSchema.keyof().options.map((key) => () => getListPage(key)),
   ];

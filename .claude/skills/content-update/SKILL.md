@@ -38,7 +38,7 @@ main에는 PR로만 들어간다. PR마다 GitHub 「범위 검사」(scope)가 
 | 일정 | `content/events/` | `public/images/events/` |
 | 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/파일이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
-| 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner` · 뒤 사진들 = `hero.slides` | `public/images/site/` |
+| 홈 첫 화면 슬라이더 | 가1은 `content/pages/home.yaml`의 첫 장 표어 그림(`banner.image`)과 대체 문구(`banner.alt`). 뒤쪽 사진은 `hero.slides` | `public/images/site/` |
 | 하위 페이지 머리 사진 띠 | `content/site.yaml`의 `subTopPhotos` — 주 메뉴별(about · worship · album · news · visit) `image`, 세로 위치 `y`(0 = 사진 위 끝 ~ 100 = 아래 끝). 줄을 지우면 기본 사진 | `public/images/site/` |
 
 - 사진 경로는 `/images/...`(앞에 `/`)로 적는다. 보관소 경로(`albums/...`처럼 `/` 없는 것)는 R2에 올려야 해서 작업자 컴퓨터에서는 쓰지 않는다.
@@ -49,6 +49,7 @@ main에는 PR로만 들어간다. PR마다 GitHub 「범위 검사」(scope)가 
 
 - 남은 항목(`[ ]`)을 「가」(작업자가 할 일) · 「나」(교회가 정하고 개발자가 할 일)로 나눠 짧게 보여 준다.
 - 「가」 항목은 작업자에게 답이나 파일을 받아 적힌 「고칠 곳」을 고친다. 답을 짐작해 채우지 않는다(좌표 · 번호 · 이름 등). 해당 파일의 `TODO` 주석 중 끝난 것은 지운다. 목록 항목을 `[x]`로 바꾸고 날짜 · 확인한 분을 적는다. 여러 항목을 한 PR로 묶어도 된다.
+- 가4에서 청소년부 사진을 비공개로 정하면 목록에 적힌 공동체 사진과 세 메뉴의 머리 사진을 바꾸고, 개발자에게 머리 띠 기본 사진 교체를 요청한다. 반영 뒤 메뉴 밖 `/privacy`까지 확인하고 가4를 완료로 표시한다.
 - 「나」 항목은 고치지 않는다. 교회가 정한 내용을 「정한 것」 줄에만 적어 PR로 올리고 「개발자에게 알려 주세요」라고 말한다.
 - 계정 비밀번호 · 인증 정보는 목록에도 어디에도 적지 않는다.
 

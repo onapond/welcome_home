@@ -35,7 +35,7 @@
 - **언어**: TypeScript
 - **콘텐츠**: 저장소 파일(`content/`) — Claude Code가 고치고 git이 이력을 맡는다. Sanity는 제거함(2026-11-27 · 새 의존 추가 금지). 홈페이지는 Supabase를 쓰지 않는다(무료 한도 · 교적 DB와 분리). 폼 = Resend 메일 (사용자 결정 2026-11-27)
 - **배포**: Vercel
-- **지도**: Kakao Maps API
+- **지도**: 구글 지도 삽입 · 카카오맵과 네이버 지도 길찾기
 - **영상**: YouTube embed (설교 아카이브)
 - **폰트**: G마켓 산스(`Chungpa Sans`) 하나로 제목 · 본문, 없는 글자만 Pretendard (12/4 · 아래 「타이포그래피」)
 
@@ -112,51 +112,21 @@
 
 ## 사이트맵
 
-```
-/ (홈)
-├── /about (교회소개)
-│   ├── /about/vision (비전 & 미션)
-│   ├── /about/pastor (담임목사 소개)
-│   ├── /about/history (교회 역사)
-│   └── /about/beliefs (신앙고백)
-├── /visit (새가족 안내) ★ 핵심 페이지
-│   ├── /visit/first-time (처음 오시는 분)
-│   ├── /visit/service-times (예배 안내)
-│   ├── /visit/location (오시는 길)
-│   └── /visit/kids (자녀 프로그램)
-├── /sermons (설교)
-│   ├── /sermons/latest (최신 설교)
-│   ├── /sermons/archive (설교 아카이브)
-│   └── /sermons/[series] (시리즈별)
-├── /community (공동체)
-│   ├── /community/youth (청년부 United)
-│   ├── /community/students (청소년부)
-│   ├── /community/mission (선교)
-│   └── /community/groups (소그룹/구역)
-├── /connect (참여하기)
-│   ├── /connect/serve (봉사)
-│   ├── /connect/baptism (세례)
-│   ├── /connect/give (헌금)
-│   └── /connect/prayer (기도 요청)
-├── /news (소식)
-│   ├── /news/announcements (공지사항)
-│   ├── /news/calendar (교회 캘린더)
-│   ├── /news/bulletin (주보)
-│   └── /news/gallery (갤러리)
-└── /contact (문의)
-```
+홈은 `/`이며, 주 메뉴와 하위 메뉴 주소는 `src/lib/nav.ts`를 따른다.
+
+| 주 메뉴 | 하위 메뉴와 주소 |
+|---|---|
+| 교회소개 | 소개 및 비전 `/about` · 교회연혁 `/about#history` · 섬기는 분들 `/about#staff` · 공동체 `/community` · 예배시간 `/visit/service-times` · 오시는길 `/visit/service-times#location` |
+| 예배/찬양 | 주일예배 `/sermons` · 금요예배 `/sermons/friday` · 찬양 `/sermons/praise` |
+| 교회앨범 | 청파앨범 `/news/gallery` · 특별영상 `/news/videos` · 새가족소개 `/news/newcomers` |
+| 교회소식 | 소식 `/news` · 주보 `/news/bulletin` · 온라인헌금 `/contact#giving` |
+| 새가족 | 새가족 안내 `/visit` · 방문 예약 `/visit#reservation` · 문의 `/contact` |
 
 ## 페이지별 상세 요구사항
 
 ### 홈페이지 (/)
-1. **히어로 섹션**: 풀스크린 슬라이더. 교회 실제 사진 배경 + 2026 표어 "일어나 함께가자" + CTA 2개(예배 안내/온라인 예배)
-2. **예배 시간 바**: 주일/수요/금요/새벽 예배 시간을 한 줄로 표시. 아이콘은 Lucide의 Sun/Moon/Heart/Sunrise 사용
-3. **표어 여정 섹션**: 2024→2025→2026 3년 타임라인. 원형 노드 + 연결선
-4. **새가족 안내 섹션**: 좌측 텍스트 + 우측 사진. "방문 예약하기" CTA
-5. **최신 설교 섹션**: 메인 카드 1개(최신) + 사이드 리스트 4개
-6. **공동체 섹션**: 청년부/청소년부/선교 카드 3개
-7. **오시는 길**: 카카오맵 임베드 + 교통편 안내
-8. **푸터**: 3컬럼 링크 + 교회 정보 + SNS 링크
+
+사진 슬라이더(첫 장 표어 배너, 뒤쪽은 사진과 문구) → 최신 설교 · 교회앨범 · 교회주보 카드 → 「처음 오셨나요?」 새가족 안내 → 바로가기 칸 순서다. 슬라이더는 `content/pages/home.yaml`, 새가족 단계는 `content/pages/visit.yaml`의 `steps`에서 고친다.
 
 ### 새가족 페이지 (/visit)
 - 가장 중요한 페이지. 미국 성장교회의 "Plan Your Visit" 패턴 적용
@@ -181,7 +151,6 @@ src/
 │   ├── visit/
 │   ├── sermons/
 │   ├── community/
-│   ├── connect/
 │   ├── news/
 │   └── contact/
 ├── components/

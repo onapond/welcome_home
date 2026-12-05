@@ -38,8 +38,8 @@ export const homeSchema = z.strictObject({
   hero: z.strictObject({
     headline: text,
     lines,
-    // 슬라이드 배경 사진. image를 비우면 「사진 준비 중」 자리표시가 나온다.
-    slides: z.array(z.strictObject({ label: text, image: optional(mediaPath) })).min(1),
+    // 슬라이드 배경 사진(label = 사진 설명). 사진이 없는 장은 두지 않는다.
+    slides: z.array(z.strictObject({ label: text, image: mediaPath })).min(1),
   }),
 });
 
@@ -101,8 +101,8 @@ export const communitySchema = z.strictObject({
       label: text,
       title: text,
       subtitle: text,
-      summary: text, // 홈 카드용 한 줄 소개
-      tag: text, // 홈 카드 우하단 배지
+      summary: optional(text), // 예전 홈 카드용 — 지금 화면에는 쓰이지 않음
+      tag: optional(text), // 예전 홈 카드용 — 지금 화면에는 쓰이지 않음
       showOnHome: z.boolean().default(true),
       description: text,
       tags: z.array(text).default([]),

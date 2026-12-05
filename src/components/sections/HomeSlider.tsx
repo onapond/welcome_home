@@ -31,14 +31,15 @@ function subscribeReducedMotion(onChange: () => void) {
  * 홈 첫 화면의 넓은 사진 슬라이더(벧엘교회 참고, 12/4 교회 선택 1번).
  * 사진 장에는 표어와 문구를 얹고, 표어 배너처럼 글귀가 그림에 들어 있는 장은 그림만 보인다.
  * 자동 전환은 마우스 올림 · 키보드 포커스에서 잠시 멈추고, 멈춤 단추로 멈추거나 다시 시작한다(WCAG 2.2.2).
- * 단추로 「다시 시작」을 고르면 포커스 · 마우스가 슬라이더 위에 있어도 넘어간다.
+ * 단추로 「다시 시작」을 고르면 포커스 · 마우스가 슬라이더 위에 있어도 넘어간다
+ * (포커스와 마우스가 모두 떠나면 다시 「올리면 잠시 멈춤」으로 돌아간다. 「멈춤」은 떠나도 유지).
  * 움직임 줄이기 설정에서는 자동으로 넘기지 않고, 그래서 멈춤 단추도 내지 않는다.
- * 사진은 본 장과 다음 장만 그린다 — 모든 장이 같은 자리라 lazy 로딩으로는 미뤄지지 않는다.
+ * 사진은 보여 준 장과 그 다음 장만 그린다 — 모든 장이 같은 자리라 lazy 로딩으로는 미뤄지지 않는다.
  */
 export default function HomeSlider({ slides, headline, lines }: HomeSliderProps) {
   const [current, setCurrent] = useState(0);
-  // 지금까지 보여 준 가장 뒤 장 — 이 장의 다음 장까지 사진을 그린다.
-  const [reached, setReached] = useState(0);
+  // 사진을 그릴 장: 보여 준 장과 그 다음 장(마지막 다음은 첫 장)
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set([0, 1 % slides.length]));
   // null = 단추를 안 누름(마우스 · 포커스에서 잠시 멈춤), true = 멈춤, false = 다시 시작(계속 넘김)
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -50,10 +51,16 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
   );
   const paused = reducedMotion || (userPaused ?? (hovered || focused));
 
-  const go = useCallback((i: number) => {
-    setCurrent(i);
-    setReached((r) => Math.max(r, i));
-  }, []);
+  const go = useCallback(
+    (i: number) => {
+      setCurrent(i);
+      setLoaded((prev) => {
+        const nextIndex = (i + 1) % slides.length;
+        return prev.has(i) && prev.has(nextIndex) ? prev : new Set([...prev, i, nextIndex]);
+      });
+    },
+    [slides.length],
+  );
   const next = useCallback(() => go((current + 1) % slides.length), [go, current, slides.length]);
 
   useEffect(() => {
@@ -68,10 +75,15 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
       aria-label="교회 사진"
       className="relative h-[clamp(280px,32vw,520px)] w-full overflow-hidden bg-dark"
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseLeave={() => {
+        setHovered(false);
+        if (!focused && userPaused === false) setUserPaused(null);
+      }}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+        if (e.currentTarget.contains(e.relatedTarget as Node | null)) return;
+        setFocused(false);
+        if (!hovered && userPaused === false) setUserPaused(null);
       }}
     >
       {/* 모든 장을 그려 두고 투명도로 바꾼다 — JS가 없어도 첫 장은 보인다 */}
@@ -82,7 +94,7 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          {i > reached + 1 && i !== current ? null : slide.artwork ? (
+          {!loaded.has(i) && i !== current ? null : slide.artwork ? (
             <>
               {/* 좁은 화면에서는 긴 배너가 잘리지 않게 그림 전체를 두고, 남는 위아래는 같은 그림을 흐리게 깐다 */}
               <Image
@@ -129,7 +141,8 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
       ))}
 
       {slides.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 md:bottom-6">
+        // 남색 바탕 위에 둔다 — 밝은 사진 · 표어 그림 위에서도 막대가 보이게(대비)
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 bg-primary/85 px-2 md:bottom-6">
           {!reducedMotion && (
             <button
               type="button"
@@ -155,7 +168,8 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
               className="flex h-7 items-center px-0.5"
             >
               <span
-                className="block h-1 w-5 transition-colors duration-300"
+                // 지금 장은 색과 함께 길이로도 구분한다
+                className={`block h-1 transition-all duration-300 ${i === current ? "w-8" : "w-5"}`}
                 style={{
                   backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)",
                 }}

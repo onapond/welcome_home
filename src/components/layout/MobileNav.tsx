@@ -40,6 +40,8 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
   const drawerRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
+  // 메뉴 항목을 골라 닫을 때는 메뉴 열기 버튼(화면 맨 위)으로 포커스를 돌리지 않는다 — 고른 곳에 머문다.
+  const skipReturnFocus = useRef(false);
   // 부모가 매 렌더마다 새 onClose를 넘겨도 아래 효과가 다시 돌지 않도록 ref로 들고 있는다.
   const onCloseRef = useRef(onClose);
   useEffect(() => {
@@ -50,8 +52,9 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
   // 닫힘: 메뉴 열기 버튼으로 포커스를 돌려준다.
   useEffect(() => {
     if (!isOpen) {
-      if (wasOpen.current) returnFocusRef.current?.focus();
+      if (wasOpen.current && !skipReturnFocus.current) returnFocusRef.current?.focus();
       wasOpen.current = false;
+      skipReturnFocus.current = false;
       return;
     }
     wasOpen.current = true;
@@ -116,6 +119,13 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
       });
     };
   }, [isOpen, returnFocusRef]);
+
+  // 주소가 바뀌면(뒤로 가기 포함) 열린 서랍을 닫는다 — 배경 막기 · 스크롤 잠금도 함께 풀린다.
+  useEffect(() => {
+    if (!wasOpen.current) return;
+    skipReturnFocus.current = true;
+    onCloseRef.current();
+  }, [url]);
 
   /*
     열림/닫힘을 CSS transform 전환으로 처리한다. 항상 마운트해 두고 화면 밖으로
@@ -182,7 +192,10 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
                     <li key={child.href}>
                       <NavLink
                         href={child.href}
-                        onClick={onClose}
+                        onClick={() => {
+                          skipReturnFocus.current = true;
+                          onClose();
+                        }}
                         className="block py-2 pl-2 text-[17px] font-medium text-white/80 hover:text-white"
                       >
                         {child.label}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import NavLink from "./NavLink";
 import { CalendarCheck, MapPin, Phone } from "lucide-react";
 import { getSite } from "@/lib/content";
 import { telHref } from "@/lib/site-summary";
@@ -28,27 +28,27 @@ export default function MobileActionBar() {
         }}
       >
         <div className="flex items-stretch">
-          <Link
+          <NavLink
             href={reserve.href}
             className={itemClass}
             style={{ backgroundColor: "var(--color-primary)", color: "var(--color-white)" }}
           >
             <CalendarCheck className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             {reserve.label}
-          </Link>
+          </NavLink>
           <a href={telHref(site.phone)} className={itemClass} style={{ color: "var(--color-primary)" }}>
             <Phone className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             {call.label}
             <span className="sr-only"> {site.phone}</span>
           </a>
-          <Link
+          <NavLink
             href={directions.href}
             className={itemClass}
             style={{ color: "var(--color-primary)", borderLeft: "1px solid rgba(43,58,140,0.1)" }}
           >
             <MapPin className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             {directions.label}
-          </Link>
+          </NavLink>
         </div>
       </nav>
     </>

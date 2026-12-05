@@ -154,7 +154,15 @@ function PathBar({ sectionLabel, childLabel }: { sectionLabel?: string; childLab
   );
 
   return (
-    <nav ref={barRef} aria-label="현재 위치" className="bg-bar">
+    <nav
+      ref={barRef}
+      aria-label="현재 위치"
+      className="bg-bar"
+      // 키보드 포커스가 막대 밖으로 나가면 펼친 목록을 닫는다(그 뒤 Esc가 포커스를 되가져가지 않게).
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null);
+      }}
+    >
       <ul className="mx-auto flex max-w-[1200px] desk:px-4">
         <li className="flex-none border-x border-white/25">
           <Link href="/" aria-label="홈" className="flex h-10 w-10 items-center justify-center text-white desk:h-[50px] desk:w-[50px]">
