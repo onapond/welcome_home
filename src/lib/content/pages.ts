@@ -33,36 +33,23 @@ export const homeSchema = z.strictObject({
     .array(z.strictObject({ label: text, href: text, giving: z.boolean().optional() }))
     .min(1)
     .max(4),
-  // hero는 슬라이더의 둘째 장부터 쓰인다: slides의 사진 위에 headline · lines를 얹는다
-  // (badge · primaryCta · secondaryCta는 지금 화면에 나오지 않는다).
-  // 아래 journey · newHere · community는 예전 첫 화면(src/components/sections)의 문구다.
-  // 지금 첫 화면은 쓰지 않지만 되돌릴 때를 위해 남겨 둔다(docs/design-legacy-look.md).
+  // hero는 슬라이더의 둘째 장부터 쓰인다: slides의 사진 위에 headline · lines를 얹는다.
+  // (예전 첫 화면의 journey · newHere · community · badge · 버튼 문구는 12/5 지웠다 — 되살릴 때는 git 기록에서)
   hero: z.strictObject({
-    badge: text,
     headline: text,
     lines,
-    primaryCta: link,
-    secondaryCta: link,
-    // 슬라이드 배경 사진. image를 비우면 「사진 준비 중」 자리표시가 나온다.
-    slides: z.array(z.strictObject({ label: text, image: optional(mediaPath) })).min(1),
+    // 둘째 장부터의 배경 사진(label = 사진 설명). image를 비우면 「사진 준비 중」 자리표시가 나오고,
+    // 목록을 비우면(slides: []) 첫 장 표어 배너만 남는다.
+    // image: ""(빈 따옴표)도 비운 것으로 본다.
+    slides: z
+      .array(
+        z.strictObject({
+          label: text,
+          image: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? null : v), optional(mediaPath)),
+        }),
+      )
+      .default([]),
   }),
-  journey: z.strictObject({
-    label: text,
-    title: text,
-    // 표어(site.yaml mottos)와 연도로 짝지어진다.
-    nodes: z.array(z.strictObject({ year: z.number().int(), subtitle: text, icon })),
-  }),
-  newHere: z.strictObject({
-    label: text,
-    title: text,
-    intro: text,
-    items: z.array(iconItem),
-    cta: link,
-    image: z.strictObject({ label: text, src: optional(mediaPath) }),
-    badge: z.strictObject({ label: text, text }),
-    quote: z.strictObject({ year: z.number().int(), caption: text }),
-  }),
-  community: z.strictObject({ label: text, title: text, linkLabel: text }),
 });
 
 // ─── content/pages/location.yaml ─────────────────────────────────────────────
@@ -123,8 +110,8 @@ export const communitySchema = z.strictObject({
       label: text,
       title: text,
       subtitle: text,
-      summary: text, // 홈 카드용 한 줄 소개
-      tag: text, // 홈 카드 우하단 배지
+      summary: optional(text), // 예전 홈 카드용 — 지금 화면에는 쓰이지 않음
+      tag: optional(text), // 예전 홈 카드용 — 지금 화면에는 쓰이지 않음
       showOnHome: z.boolean().default(true),
       description: text,
       tags: z.array(text).default([]),

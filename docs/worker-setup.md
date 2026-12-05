@@ -82,7 +82,7 @@ git config user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.githu
   - 「이번 주 주보 올려줘」 + PDF 파일
   - 「이 사진들로 수련회 사진첩 만들어줘」 + 사진 여러 장
   - 「설교 올려줘 — 유튜브 주소, 제목, 본문」
-  - 「홈 첫 화면 사진 이 3장으로 바꿔줘」
+  - 「홈 슬라이더 뒤쪽 사진을 이 3장으로 바꿔줘」
   - 「보완 목록 보여줘」 — 교회가 확인해 줘야 할 임시 문구 · 사진 목록(`content/CHECKLIST.md`)을 하나씩 처리
 - 여러 파일을 한꺼번에 줘도 된다. 내용 · 사진 · 주보는 바로 반영 준비가 되고(GitHub에 병합), 화면 모양 · 기능처럼 코드가 바뀌는 일은 개발자 검토가 필요하다고 안내가 나온다.
 - 홈페이지 화면에 나타나는 것(배포)은 지금은 개발자가 한다.
@@ -122,6 +122,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
 | 교역자 | `content/staff.yaml` | `public/images/staff/` |
 | 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner` · 뒤 사진들 = `hero.slides` | `public/images/site/` |
+| 하위 페이지 머리 사진 띠 | `content/site.yaml`의 `subTopPhotos` — 주 메뉴별(about · worship · album · news · visit) `image`, 세로 위치 `y`(0 = 사진 위 끝 ~ 100 = 아래 끝). 줄을 지우면 기본 사진 | `public/images/site/` |
 | 공동체 사진 · 로고 | `content/pages/community.yaml`의 `image` · `logo` | `public/images/site/` |
 
 ## 파일 · 사진 · PDF 규칙
@@ -173,10 +174,10 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 
 | | 할 일 | 고칠 곳 |
 |---|---|---|
-| 가1 | 홈 첫 화면 큰 사진 3장(지금 1000px라 흐림, 2400px 이상) | `pages/home.yaml` |
+| 가1 | 홈 첫 장 표어 배너 그림 한 장(약 2400 × 650)과 대체 문구 | `pages/home.yaml`의 `banner.image` · `banner.alt`. 뒤쪽 사진 3장은 별도 항목 `hero.slides` |
 | 가2 | 담임목사 큰 사진(지금 185×219px) | `pages/about.yaml` |
 | 가3 | CU 로고 파일 | `pages/community.yaml` CU `logo` |
-| 가4 | 청소년부 사진 공개 여부(미성년자 얼굴) | `pages/community.yaml` |
+| 가4 | 청소년부 사진(`community-students.webp`) 공개 여부 | 비공개 시 작업자가 `pages/community.yaml` 청소년부의 `image`와 `site.yaml`의 `subTopPhotos` 세 항목(`about` · `album` · `visit`)을 다른 사진으로 바꾼다. 개발자에게 머리 띠 기본 사진(`src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK`) 교체를 요청한다. 모두 바꾼 뒤 원본 `public/images/site/community-students.webp`를 지운다(남아 있으면 주소로 직접 열린다). 배포 뒤 청소년부 본문, 세 메뉴와 `/privacy`의 머리 띠, 옛 사진 주소가 열리지 않는지 확인한다. |
 | 가5 | 새가족 질문 답(복장 · 주차 · 예배 시간 · 아이 · 헌금 · 식사) | `pages/visit.yaml` |
 | 가6 | 처음 오시면 진행 순서(안내 위원 · 새가족 등록 · 식사) | `pages/visit.yaml` |
 | 가7 | 주차 지원 문구가 사실인지 | `site.yaml` |
@@ -185,7 +186,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 가10 | 신앙고백 | `pages/about.yaml` |
 | 가11 | 공동체 소개 · 인원 · 문의 번호(청소년부 02-714-0042) | `pages/community.yaml` |
 | 가12 | 사무실 운영 시간 | `pages/contact.yaml` |
-| 가13 | 지하철 · 버스 · 주차 안내 | `pages/location.yaml` · `pages/home.yaml` |
+| 가13 | 지하철 · 버스 · 주차 안내 | `pages/location.yaml`(교통편) · `pages/visit.yaml` faq(주차) |
 | 가14 | 우편번호 | `site.yaml` |
 | 가15 | 교회 위치 좌표(지도에서 확인, 짐작 금지) | `site.yaml` |
 | 가16~18 | 개인정보처리방침: 보호책임자 · 보관 기간 · 시행일 | `pages/privacy.yaml` |
@@ -193,7 +194,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 **교회가 정하고 개발자가 할 일(나)** — 정한 내용을 `content/CHECKLIST.md` 「정한 것」 줄에 적어 두면 개발자가 이어서 한다
 
 - 나1. 도메인 연결(아래 절)
-- 나2. 지도 화면을 페이지 안에 넣을지(교회 카카오 계정으로 지도 앱 키 발급 필요)
+- 나2. 새가족 안내 · 예배시간 본문과 공통 바닥글에는 구글 지도가 있고, 두 페이지의 「오시는 길」에는 카카오맵 · 네이버 지도 길찾기 버튼도 있다. 구글 지도를 유지할지, 카카오 지도로 교체할지 정한다.
 - 나3. GitHub · Vercel을 교회 계정으로 옮기는 시점
 
 ## 도메인 인계 — `chungpa21.org`를 새 홈페이지로

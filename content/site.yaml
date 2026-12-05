@@ -37,7 +37,7 @@ email: chungpa21c@gmail.com   # 옛 사이트 바닥글의 메일 (사용자 확
 sns:
   youtube: https://www.youtube.com/channel/UC7Fk-mpsIQlgykLK4lW3t7g
   instagram: https://www.instagram.com/chungpa_united
-  # live: 주일 실시간 예배 주소(선택). 비우면 유튜브 채널 주소 뒤에 /live 를 붙인 주소로 연결한다.
+  # live: 주일 실시간 예배 주소(선택). {{sns.live}}를 쓴 링크에 반영된다. 비우면 유튜브 채널 주소 뒤에 /live 를 붙인다.
 
 # 휴대폰 화면 아래에 고정되는 버튼 세 개(방문 예약 · 전화 · 길찾기). 전화번호는 위 phone을 쓴다.
 mobileBar:
@@ -45,7 +45,7 @@ mobileBar:
   call: { label: 전화 }
   directions: { label: 길찾기, href: /visit#location }
 
-# 표어 — 홈 「표어 여정」 타임라인
+# 표어 — 최신 표어가 홈 슬라이더 뒤쪽 사진의 제목으로 나온다. 첫 장 그림과 대체 문구는 pages/home.yaml의 banner에서 관리한다.
 mottos:
   - { year: 2024, text: 우리는 한 가족입니다, keyword: 소속감 }
   - { year: 2025, text: 우리는 여행하는 사람들입니다, keyword: 순례 }
@@ -128,3 +128,15 @@ specialServices:
   - { name: 성탄절 예배, schedule: 매년 12월 25일, description: 예수님의 탄생을 기뻐하며 드리는 성탄 예배와 찬양제입니다. }
   - { name: 맥추감사절, schedule: 매년 7월 첫째 주일, description: 한 해의 첫 결실에 감사드리는 맥추감사절 예배입니다. }
   - { name: 추수감사절, schedule: 매년 11월 셋째 주일, description: 한 해의 모든 은혜에 감사드리는 추수감사절 예배입니다. }
+
+# 하위 페이지 머리 띠의 사진 — 주 메뉴마다 하나.
+#   about = 교회소개 · worship = 예배/찬양 · album = 교회앨범 · news = 교회소식 · visit = 새가족
+# y = 띠에 보일 세로 위치(0 = 사진 맨 위 · 100 = 맨 아래). 띠는 낮고 넓어서 사진의 일부만 보인다.
+# 얼굴이 크게 찍힌 사진은 잘리니, 사람이 없는 부분(건물 · 하늘)이나 사람들이 작게 한 줄로 모인 단체 사진을 쓴다.
+# 바꾼 뒤에는 휴대폰 · 넓은 화면 둘 다에서 얼굴이 잘리지 않는지 본다. 메뉴 설정이 없으면 기본 사진을 쓴다. 청소년부 사진 공개 여부와 교체 위치는 content/CHECKLIST.md 가4 참고.
+subTopPhotos:
+  about: { image: /images/site/community-students.webp, y: 0 }
+  worship: { image: /images/site/hero-journey.webp, y: 0 }
+  album: { image: /images/site/community-students.webp, y: 53 }
+  news: { image: /images/site/hero-journey.webp, y: 48 }
+  visit: { image: /images/site/community-students.webp, y: 53 }

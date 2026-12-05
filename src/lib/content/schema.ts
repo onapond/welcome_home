@@ -259,6 +259,10 @@ const verificationCode = text.regex(
   "인증 코드는 영문 · 숫자 · - · _ 만 씁니다. <meta …> 태그 전체가 아니라 content=\"…\" 안의 값만 붙여 넣어 주세요",
 );
 
+// 하위 페이지 머리 띠의 사진 하나. y = 띠에 보일 세로 위치(0 = 사진 맨 위 · 100 = 맨 아래).
+// 띠는 낮고 넓어 넓은 화면에서는 사진 높이의 15~20%만 보인다 — 얼굴이 큰 사진은 잘린다.
+const subTopPhoto = z.strictObject({ image: mediaPath, y: z.number().min(0).max(100) });
+
 export const siteSchema = z.strictObject({
   name: text,
   nameEn: text,
@@ -317,6 +321,19 @@ export const siteSchema = z.strictObject({
   specialServices: z
     .array(z.strictObject({ name: text, schedule: text, description: optText }))
     .default([]),
+  // 하위 페이지 머리 띠의 사진 — 주 메뉴마다 하나(키는 src/lib/nav.ts NAV_KEYS).
+  // 비운 메뉴는 기본 사진(교회 앞 단체 사진)을 쓴다.
+  // 다섯 줄을 다 지워 제목만 남으면 YAML 값이 null이 된다 — 빈 묶음(모두 기본 사진)으로 본다.
+  subTopPhotos: z.preprocess(
+    (v) => v ?? {},
+    z.strictObject({
+      about: optional(subTopPhoto),
+      worship: optional(subTopPhoto),
+      album: optional(subTopPhoto),
+      news: optional(subTopPhoto),
+      visit: optional(subTopPhoto),
+    }),
+  ),
 });
 
 // ─── Collections (one .md file per item; id = file name) ────────────────────

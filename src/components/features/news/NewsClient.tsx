@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { BookHeart, HandHeart, Megaphone, Newspaper, Pin, UserPlus } from "lucide-react";
@@ -18,6 +19,9 @@ export interface NewsItem {
 }
 
 const PAGE_SIZE = 15;
+/** lib/content/schema.ts NEWCOMER_CATEGORY · lib/detail-lists.ts NEWCOMER_LIST (서버 파일이라 여기서 가져오지 않는다) */
+const NEWCOMER_CATEGORY = "새가족";
+const NEWCOMER_LIST = "/news/newcomers";
 const ALL = "전체";
 
 export const CATEGORY_ICON: Record<string, { Icon: LucideIcon; color: string }> = {
@@ -35,6 +39,12 @@ export default function NewsClient({ items, categories }: { items: NewsItem[]; c
   // ?category=… picks the chip (old 새가족소개 / 중보기도 list links land here) and is kept on reload.
   // Read without an effect: the static HTML renders 「전체」, the client then reads the URL.
   const urlCat = useSyncExternalStore(noSubscribe, readCategory, () => null);
+  const router = useRouter();
+  // 새가족 소개는 따로 모은 목록으로 간다 — 예전 옛 사이트 연결(/news?category=새가족)로 들어온 사람도.
+  const toNewcomers = urlCat === NEWCOMER_CATEGORY;
+  useEffect(() => {
+    if (toNewcomers) router.replace(NEWCOMER_LIST);
+  }, [toNewcomers, router]);
   const [picked, setPicked] = useState<string | null>(null);
   const [visible, setVisible] = useState(PAGE_SIZE);
   const cat = picked ?? (urlCat && categories.includes(urlCat) ? urlCat : ALL);

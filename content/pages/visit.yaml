@@ -49,7 +49,7 @@ faq:
         처음 오시는 분들도 함께 식사하시며 교우들과 자연스럽게 교제하실 수 있습니다. 별도 비용은 없습니다.
 
 # 「처음 오시면 이렇게 진행돼요」 단계 안내 — items 순서대로 번호가 붙는다. steps를 지우면 섹션이 사라진다.
-#   icon: door-open users baby book-open utensils hand-heart map-pin clock 등 (home.yaml 위쪽 목록 + door-open · hand-heart · utensils)
+#   icon: door-open users baby book-open utensils hand-heart map-pin clock 등 (목록은 content/README.md 「아이콘 이름」)
 # TODO(교회 확인): 아래 단계는 site.yaml 예배 안내 문구(15분 전 도착 · 입구에서 연령부 안내 · 예배 후 점심)를
 #   바탕으로 쓴 임시 문구다. 안내 위원 · 새가족 등록 절차 · 식사 여부를 교회에 확인한다.
 steps:

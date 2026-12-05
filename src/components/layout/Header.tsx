@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
+import NavLink from "./NavLink";
 import Image from "next/image";
 import { Menu, Youtube } from "lucide-react";
 import MobileNav from "./MobileNav";
 import { useSite } from "./SiteProvider";
-import { NAV_ITEMS, NAV_MAX_CHILDREN } from "@/lib/nav";
+import { NAV_ITEMS, NAV_MAX_CHILDREN, type DetailLists } from "@/lib/nav";
 
 /**
  * 머리글: 흰 바탕 한 줄에 왼쪽 로고 · 오른쪽 주 메뉴(12/4 사용자 「기존 사이트의 형태도 조금은 바뀌어야」 —
@@ -15,16 +16,41 @@ import { NAV_ITEMS, NAV_MAX_CHILDREN } from "@/lib/nav";
  * 한꺼번에 내려온다 — 열림/닫힘은 CSS(globals.css의 .gnb)가 한다. 내려오는 흰 판은
  * 머리글(relative) 기준이라 화면 폭 전체에 깔린다.
  */
-export default function Header() {
+export default function Header({ detailLists }: { detailLists: DetailLists }) {
   const site = useSite();
   const [mobileOpen, setMobileOpen] = useState(false);
   // 마우스로 항목을 눌러 페이지를 옮기면, 마우스가 메뉴를 벗어날 때까지 드롭다운을 닫아 둔다.
   const [closed, setClosed] = useState(false);
+  // 마우스가 메뉴 위에 있는 동안(마우스로만 연 경우 포함) Esc를 어디서 눌러도 목록을 닫는다.
+  const [hovered, setHovered] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!hovered) return;
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setClosed(true);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [hovered]);
 
   // detail은 마우스 클릭이면 1 이상, Enter 키면 0 — 키보드 사용자의 메뉴는 닫지 않는다.
   const closeOnPointer = (e: MouseEvent) => {
     if (e.detail > 0) setClosed(true);
+  };
+
+  // Esc(포커스가 메뉴 안): 펼친 목록을 닫고 그 주 메뉴 이름으로 포커스를 옮긴다. 다음 Tab이나 메뉴 밖으로 나가면 다시 열린다.
+  const onMenuKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Escape") {
+      const top = (e.target as HTMLElement).closest(".gnb > ul > li")?.querySelector<HTMLElement>(":scope > a");
+      top?.focus();
+      setClosed(true);
+    } else if (e.key === "Tab" && closed) {
+      setClosed(false);
+    }
+  };
+  const onMenuBlur = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setClosed(false);
   };
 
   return (
@@ -59,25 +85,31 @@ export default function Header() {
             className="gnb hidden desk:block"
             aria-label="주 메뉴"
             data-closed={closed ? "" : undefined}
-            onMouseLeave={() => setClosed(false)}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => {
+              setHovered(false);
+              setClosed(false);
+            }}
+            onKeyDown={onMenuKeyDown}
+            onBlur={onMenuBlur}
             style={{ "--gnb-rows": NAV_MAX_CHILDREN } as CSSProperties}
           >
             <ul className="flex">
               {NAV_ITEMS.map((item) => (
                 <li key={item.label} className="relative w-44 text-center">
-                  <Link
+                  <NavLink
                     href={item.href}
                     onClick={closeOnPointer}
-                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary transition-colors hover:text-secondary"
+                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary"
                   >
                     {item.label}
-                  </Link>
+                  </NavLink>
                   <ul className="gnb-sub menu-box absolute left-1/2 top-full z-10 w-44">
                     {item.children.map((child) => (
                       <li key={child.href}>
-                        <Link href={child.href} onClick={closeOnPointer}>
+                        <NavLink href={child.href} onClick={closeOnPointer}>
                           {child.label}
-                        </Link>
+                        </NavLink>
                       </li>
                     ))}
                   </ul>
@@ -101,7 +133,12 @@ export default function Header() {
         </div>
       </header>
 
-      <MobileNav isOpen={mobileOpen} onClose={() => setMobileOpen(false)} returnFocusRef={menuButtonRef} />
+      <MobileNav
+        isOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        returnFocusRef={menuButtonRef}
+        detailLists={detailLists}
+      />
     </>
   );
 }

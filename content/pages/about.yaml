@@ -2,7 +2,7 @@
 #   - 연혁은 content/history.yaml, 교역자 명단은 content/staff.yaml, 담임목사 이름은 site.yaml(pastor)에서 읽는다.
 #   - 문구 안의 {{founded}} {{denomination}} {{phone}} 같은 표시는 site.yaml의 값으로 바뀐다.
 #   - meta는 검색 결과 · 공유 미리보기에 보이는 제목과 설명이다.
-#   - icon 값은 정해진 이름만(목록은 home.yaml 위쪽 설명 참고).
+#   - icon 값은 정해진 이름만(목록은 content/README.md 「아이콘 이름」).
 #
 # 비전(intro · items)은 옛 사이트 「소개 및 비전」 그림의 글을 옮겼다(2차 이전 m5, 11/28 · 「댄한신학교」 오타만 고침).
 # TODO(이전): 목사 소개 · 약력 · 신앙고백은 교회 입력 없이 쓴 임시 문구다(옛 사이트에 해당 쪽이 없음).

@@ -10,6 +10,8 @@ import { getSermons, getSite } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd, videoJsonLd } from "@/lib/jsonld";
 import { videoEmbedAllow, videoEmbedUrl, videoThumb } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
+import { FRIDAY_KIND } from "@/lib/content/schema";
+import { FRIDAY_LIST } from "@/lib/detail-lists";
 
 export const dynamicParams = false;
 
@@ -32,9 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function SermonDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const all = getSermons(); // newest first
+  const target = getSermons().find((x) => x.id === id);
+  if (!target) notFound();
+  // 이전 · 다음 설교는 같은 목록(금요예배끼리 · 그 밖끼리) 안에서만 — newest first
+  const friday = target.kind === FRIDAY_KIND;
+  const all = getSermons().filter((x) => (x.kind === FRIDAY_KIND) === friday);
   const index = all.findIndex((x) => x.id === id);
-  if (index === -1) notFound();
   const s = all[index];
   const newer = index > 0 ? all[index - 1] : undefined;
   const older = index < all.length - 1 ? all[index + 1] : undefined;
@@ -47,6 +52,9 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
     { Icon: Layers, value: s.series },
   ].filter((m): m is { Icon: typeof Calendar; value: string } => !!m.value);
 
+  // 금요기도회 설교는 금요예배 목록 소속(경로 막대 · 옆 메뉴도 같은 판정 — lib/detail-lists.ts)
+  const list = friday ? { name: "금요예배", path: FRIDAY_LIST } : { name: "설교", path: "/sermons" };
+
   const summary = [s.scripture, s.preacher, fmtDate(s.date)].filter(Boolean).join(" · ");
 
   return (
@@ -55,7 +63,7 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
         data={[
           breadcrumbJsonLd([
             { name: "홈", path: "/" },
-            { name: "설교", path: "/sermons" },
+            list,
             { name: s.title, path: `/sermons/${s.id}` },
           ]),
           ...(s.video
@@ -73,9 +81,9 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
       />
       <div className="page-wrap max-w-3xl">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/sermons" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
+          <Link href={list.path} className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            설교 목록
+            {list.name} 목록
           </Link>
           <ShareButton title={s.title} />
         </div>
