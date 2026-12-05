@@ -148,14 +148,20 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
       ))}
 
       {slides.length > 1 && (
-        // 불투명 남색 바탕 위에 둔다 — 어떤 사진 · 표어 그림 위에서도 막대 대비가 같다
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 bg-primary px-2 md:bottom-6">
+        // 아래쪽에 옅은 어둠을 깔아 밝은 사진 · 표어 그림 위에서도 막대가 보이게 한다(상자 없이)
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+        />
+      )}
+      {slides.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 md:bottom-6">
           {!reducedMotion && (
             <button
               type="button"
               onClick={() => setUserPaused(!paused)}
               aria-label={paused ? "사진 자동 넘김 다시 시작" : "사진 자동 넘김 멈추기"}
-              className="mr-1 flex h-7 w-7 items-center justify-center text-white/80 hover:text-white"
+              className="mr-1 flex h-7 w-7 items-center justify-center text-white/85 drop-shadow hover:text-white"
             >
               {paused ? (
                 <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -177,7 +183,7 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
             >
               <span
                 // 지금 장은 색과 함께 길이로도 구분한다
-                className={`block h-1 transition-all duration-300 motion-reduce:transition-none ${i === current ? "w-8" : "w-5"}`}
+                className={`block h-1 shadow-[0_0_2px_rgba(0,0,0,0.6)] transition-all duration-300 motion-reduce:transition-none ${i === current ? "w-8" : "w-5"}`}
                 style={{
                   backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)",
                 }}

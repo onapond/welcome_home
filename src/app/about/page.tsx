@@ -132,15 +132,10 @@ export default function AboutPage() {
                     className="rounded-2xl w-full"
                   />
                 )}
-                {/* Name badge */}
-                <div
-                  className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-6 py-3 rounded-xl text-center whitespace-nowrap shadow-lg"
-                  style={{ backgroundColor: "var(--color-primary)" }}
-                >
-                  <p className="font-serif text-sm font-bold text-white">{site.pastor}</p>
-                  <p className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.65)" }}>
-                    {page.pastor.roleLine}
-                  </p>
+                {/* 이름 · 직분 — 사진을 덮지 않고 아래에 둔다 */}
+                <div className="mt-4 border-t-2 border-primary pt-3 text-center">
+                  <p className="text-lg font-bold text-primary">{site.pastor}</p>
+                  <p className="mt-0.5 text-sm text-dark-soft">{page.pastor.roleLine}</p>
                 </div>
               </div>
             </div>
