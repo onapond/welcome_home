@@ -3,8 +3,8 @@
 
 Input : <out>/boards/*.json, <out>/binaries.json   (written by crawl.py)
 Output: <out>/media/original/<key stem>.<ext>       originals as downloaded (untrusted data)
-        <out>/media/out/<key>                        main webp (long edge <= 1600 px)
-        <out>/media/out/<key stem>-480.webp          thumbnail (long edge <= 480 px)
+        <out>/media/out/<key>                        main webp (long edge <= 2400 px)
+        <out>/media/out/<key stem>-480.webp          thumbnail (long edge <= 800 px; the "-480" name is kept from the first run)
         <out>/media/manifest.json                    original URL -> key, sizes, sha256, references, status
         <out>/media/state/                           resumable state (downloads, resize results, jobs)
 
@@ -598,7 +598,7 @@ def check_one(r, m):
     errs = []
     if r.get("originalSha256") != m.get("sha256"):
         errs.append("original sha256 %s != manifest %s" % (r.get("originalSha256"), m.get("sha256")))
-    for which, lim in (("main", 1600), ("thumb", 480)):
+    for which, lim in (("main", 2400), ("thumb", 800)):
         o = r[which]
         if o["format"] != "webp":
             errs.append("%s not webp" % which)

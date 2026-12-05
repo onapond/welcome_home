@@ -88,8 +88,16 @@ const isSitePath = (src: string) => src.startsWith("/") && !src.startsWith("//")
 export function mediaUrl(src: string): string {
   if (isSitePath(src) || src.startsWith("https://")) return src;
   const key = src.replace(/^\/+/, "");
-  return `${MEDIA_BASE_URL}/${key.split("/").map(encodeURIComponent).join("/")}`;
+  return `${MEDIA_BASE_URL}/${key.split("/").map(encodeURIComponent).join("/")}?v=${MEDIA_VERSION}`;
 }
+
+/**
+ * Bumped when the photos in the store are rebuilt under the same keys, so
+ * browsers and the CDN fetch the new files instead of a cached copy
+ * (store objects are cached for 7 days). 2 = 2026-12-05 sharper rebuild
+ * (2400 / 800 px, q85 — scripts/migrate/resize.mjs).
+ */
+const MEDIA_VERSION = 2;
 
 /**
  * URL for an image destination inside a Markdown body. Bodies reach the

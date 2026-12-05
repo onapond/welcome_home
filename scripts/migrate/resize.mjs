@@ -4,7 +4,8 @@
 //     jobs: [{id, in, main, thumb}] -> results: {id: {ok, srcSha256, width, height, bytes, thumbWidth, thumbHeight, thumbBytes} | {ok:false, error}}
 //     srcSha256 = sha256 of the exact bytes the outputs were made from (photos.py ties resume to it).
 //     On failure both outputs are removed, so a half pair never stays in out/.
-//     main  = long edge <= 1600 px, webp q80; thumb = long edge <= 480 px, webp q80.
+//     main  = long edge <= 2400 px, webp q85; thumb = long edge <= 800 px, webp q85
+//     (2026-12-05: was 1600 / 480 / q80 — too soft on retina screens; keys keep the "-480" name).
 //     EXIF orientation is applied first (rotate()), then all metadata is dropped (sharp's default:
 //     no withMetadata/keepMetadata -> EXIF, XMP, IPTC, ICC are not written; colours converted to sRGB).
 //     Never upscales (withoutEnlargement). Animated GIFs: first frame only.
@@ -20,9 +21,9 @@ import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 
-const MAIN = 1600;
-const THUMB = 480;
-const QUALITY = 80;
+const MAIN = 2400;
+const THUMB = 800;
+const QUALITY = 85;
 
 function loadSharp() {
   const bases = [import.meta.url];
