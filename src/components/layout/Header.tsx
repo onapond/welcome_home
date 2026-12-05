@@ -100,7 +100,7 @@ export default function Header({ detailLists }: { detailLists: DetailLists }) {
                   <NavLink
                     href={item.href}
                     onClick={closeOnPointer}
-                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary"
+                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary transition-colors hover:text-secondary"
                   >
                     {item.label}
                   </NavLink>

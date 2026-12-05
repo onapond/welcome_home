@@ -316,12 +316,10 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
   color: var(--color-white);
 }
 
-/* 목록 안에 있는 동안에도 그 메뉴 이름에 밑줄을 둔다(글자는 남색 그대로 — 흰 바탕에 하늘색은 대비가 모자람). */
+/* 목록 안에 있는 동안에도 그 메뉴 이름을 올라간 색(하늘색)으로 둔다 — 옛 사이트 모양(12/5 사용자 「처음대로」). */
 .gnb > ul > li:hover > a,
 .gnb > ul > li:focus-within > a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  color: var(--color-secondary);
 }
 
 .gnb::after,
