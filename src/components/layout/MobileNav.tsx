@@ -42,6 +42,9 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
   const wasOpen = useRef(false);
   // 메뉴 항목을 골라 닫을 때는 메뉴 열기 버튼(화면 맨 위)으로 포커스를 돌리지 않는다 — 고른 곳에 머문다.
   const skipReturnFocus = useRef(false);
+  // 같은 페이지 책갈피(/about → #staff)를 고르면, 서랍이 닫히고 스크롤 잠금이 풀린 뒤 그 자리로 옮긴다
+  // (잠긴 동안 브라우저의 책갈피 이동은 스크롤되지 않을 수 있다).
+  const pendingAnchor = useRef<string | null>(null);
   // 부모가 매 렌더마다 새 onClose를 넘겨도 아래 효과가 다시 돌지 않도록 ref로 들고 있는다.
   const onCloseRef = useRef(onClose);
   useEffect(() => {
@@ -55,6 +58,14 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
       if (wasOpen.current && !skipReturnFocus.current) returnFocusRef.current?.focus();
       wasOpen.current = false;
       skipReturnFocus.current = false;
+      const anchor = pendingAnchor.current && document.getElementById(pendingAnchor.current);
+      pendingAnchor.current = null;
+      if (anchor) {
+        anchor.scrollIntoView();
+        // 다음 Tab이 그 구역에서 시작하도록 포커스도 옮긴다(화면은 움직이지 않게)
+        if (!anchor.hasAttribute("tabindex")) anchor.setAttribute("tabindex", "-1");
+        anchor.focus({ preventScroll: true });
+      }
       return;
     }
     wasOpen.current = true;
@@ -192,7 +203,11 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
                     <li key={child.href}>
                       <NavLink
                         href={child.href}
-                        onClick={() => {
+                        onClick={(e) => {
+                          // 새 탭 · 새 창으로 여는 조작이면 이 탭의 서랍은 그대로 둔다
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          const [path, id] = child.href.split("#");
+                          if (id && path === pathname) pendingAnchor.current = id;
                           skipReturnFocus.current = true;
                           onClose();
                         }}

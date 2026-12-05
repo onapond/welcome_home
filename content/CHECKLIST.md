@@ -25,6 +25,7 @@
   비공개로 정하면 다음 위치의 `community-students.webp`를 모두 교체합니다.
   - 작업자는 `content/pages/community.yaml` 청소년부(`id: students`)의 `image`와 `content/site.yaml`의 `subTopPhotos` 세 항목(`about` 교회소개 · `album` 교회앨범 · `visit` 새가족)의 `image`를 공개 가능한 사진으로 바꿉니다.
   - 머리 띠 기본 사진도 같은 파일입니다. 개발자에게 `src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK` 교체를 요청합니다.
+  - 그다음 원본 파일 `public/images/site/community-students.webp`를 지웁니다(지우기 전에 위 사용처가 모두 바뀌었는지 `grep -rn community-students content src`로 확인합니다). 파일이 남아 있으면 주소를 직접 열어 볼 수 있습니다.
   - 반영 뒤 청소년부 본문(`/community#students`), 세 메뉴의 머리 띠, 기본 사진을 쓰는 개인정보 처리방침(`/privacy`)의 머리 띠에서 확인합니다.
 
 ### 새가족 · 예배 안내

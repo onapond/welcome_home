@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Pause, Play } from "lucide-react";
+import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 
 export interface HomeSlide {
-  /** 이미 mediaUrl()로 풀어 쓴 주소 */
-  imageUrl: string;
+  /** 이미 mediaUrl()로 풀어 쓴 주소. null이면 「사진 준비 중」 자리표시(alt를 이름으로 보인다) */
+  imageUrl: string | null;
   alt: string;
   /** 글귀가 그림 안에 들어 있는 장(표어 배너) — 위에 표어 글을 얹지 않고 그림 전체가 보이게 둔다 */
   artwork?: boolean;
@@ -89,12 +90,12 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
       {/* 모든 장을 그려 두고 투명도로 바꾼다 — JS가 없어도 첫 장은 보인다 */}
       {slides.map((slide, i) => (
         <div
-          key={`${slide.imageUrl}-${i}`}
+          key={`${slide.imageUrl ?? "empty"}-${i}`}
           className="absolute inset-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none"
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          {!loaded.has(i) && i !== current ? null : slide.artwork ? (
+          {!loaded.has(i) && i !== current ? null : slide.artwork && slide.imageUrl ? (
             <>
               {/* 좁은 화면에서는 긴 배너가 잘리지 않게 그림 전체를 두고, 남는 위아래는 같은 그림을 흐리게 깐다 */}
               <Image
@@ -116,14 +117,21 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
             </>
           ) : (
             <>
-              <Image
-                src={slide.imageUrl}
-                alt={slide.alt}
-                fill
-                sizes="100vw"
-                priority={i === 0}
-                className="object-cover"
-              />
+              {slide.imageUrl ? (
+                <Image
+                  src={slide.imageUrl}
+                  alt={slide.alt}
+                  fill
+                  sizes="100vw"
+                  priority={i === 0}
+                  className="object-cover"
+                />
+              ) : (
+                <ImagePlaceholder
+                  label={`${slide.alt} — 사진 준비 중`}
+                  className="absolute inset-0 aspect-auto rounded-none"
+                />
+              )}
               <div className="absolute inset-0 bg-black/45" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
                 <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight">{headline}</p>
@@ -141,8 +149,8 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
       ))}
 
       {slides.length > 1 && (
-        // 남색 바탕 위에 둔다 — 밝은 사진 · 표어 그림 위에서도 막대가 보이게(대비)
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 bg-primary/85 px-2 md:bottom-6">
+        // 불투명 남색 바탕 위에 둔다 — 어떤 사진 · 표어 그림 위에서도 막대 대비가 같다
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 bg-primary px-2 md:bottom-6">
           {!reducedMotion && (
             <button
               type="button"
@@ -160,16 +168,17 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
           {slides.map((slide, i) => (
             // 누르는 칸은 넉넉하게, 보이는 막대는 작게(벧엘 식 짧은 막대)
             <button
-              key={`${slide.imageUrl}-${i}`}
+              key={`${slide.imageUrl ?? "empty"}-${i}`}
               type="button"
               onClick={() => go(i)}
               aria-label={`${i + 1}번째 사진 보기`}
               aria-current={i === current ? "true" : undefined}
-              className="flex h-7 items-center px-0.5"
+              // 단추 폭은 고정 — 지금 장의 막대가 길어져도 다른 단추가 움직이지 않는다
+              className="flex h-7 w-9 items-center justify-center"
             >
               <span
                 // 지금 장은 색과 함께 길이로도 구분한다
-                className={`block h-1 transition-all duration-300 ${i === current ? "w-8" : "w-5"}`}
+                className={`block h-1 transition-all duration-300 motion-reduce:transition-none ${i === current ? "w-8" : "w-5"}`}
                 style={{
                   backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)",
                 }}

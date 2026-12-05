@@ -47,7 +47,10 @@ function checkPagesFolder(): void {
  */
 function publicFileExists(src: string): boolean {
   const gitDir = process.env.CHECK_PUBLIC_GIT_DIR;
-  if (!gitDir) return fs.existsSync(path.join(process.cwd(), "public", src));
+  if (!gitDir) {
+    const file = path.join(process.cwd(), "public", src);
+    return fs.existsSync(file) && fs.statSync(file).isFile();
+  }
   try {
     execFileSync("git", ["-C", gitDir, "cat-file", "-e", `:public${src}`], { stdio: "ignore" });
     return true;

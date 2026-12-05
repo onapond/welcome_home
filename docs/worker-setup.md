@@ -177,7 +177,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 가1 | 홈 첫 장 표어 배너 그림 한 장(약 2400 × 650)과 대체 문구 | `pages/home.yaml`의 `banner.image` · `banner.alt`. 뒤쪽 사진 3장은 별도 항목 `hero.slides` |
 | 가2 | 담임목사 큰 사진(지금 185×219px) | `pages/about.yaml` |
 | 가3 | CU 로고 파일 | `pages/community.yaml` CU `logo` |
-| 가4 | 청소년부 사진(`community-students.webp`) 공개 여부 | 비공개 시 작업자가 `pages/community.yaml` 청소년부의 `image`와 `site.yaml`의 `subTopPhotos` 세 항목(`about` · `album` · `visit`)을 다른 사진으로 바꾼다. 개발자에게 머리 띠 기본 사진(`src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK`) 교체를 요청한다. 반영 뒤 청소년부 본문, 세 메뉴와 `/privacy`의 머리 띠를 확인한다. |
+| 가4 | 청소년부 사진(`community-students.webp`) 공개 여부 | 비공개 시 작업자가 `pages/community.yaml` 청소년부의 `image`와 `site.yaml`의 `subTopPhotos` 세 항목(`about` · `album` · `visit`)을 다른 사진으로 바꾼다. 개발자에게 머리 띠 기본 사진(`src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK`) 교체를 요청한다. 모두 바꾼 뒤 원본 `public/images/site/community-students.webp`를 지운다(남아 있으면 주소로 직접 열린다). 배포 뒤 청소년부 본문, 세 메뉴와 `/privacy`의 머리 띠, 옛 사진 주소가 열리지 않는지 확인한다. |
 | 가5 | 새가족 질문 답(복장 · 주차 · 예배 시간 · 아이 · 헌금 · 식사) | `pages/visit.yaml` |
 | 가6 | 처음 오시면 진행 순서(안내 위원 · 새가족 등록 · 식사) | `pages/visit.yaml` |
 | 가7 | 주차 지원 문구가 사실인지 | `site.yaml` |

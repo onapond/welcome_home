@@ -38,8 +38,9 @@ export const homeSchema = z.strictObject({
   hero: z.strictObject({
     headline: text,
     lines,
-    // 슬라이드 배경 사진(label = 사진 설명). 사진이 없는 장은 두지 않는다.
-    slides: z.array(z.strictObject({ label: text, image: mediaPath })).min(1),
+    // 둘째 장부터의 배경 사진(label = 사진 설명). image를 비우면 「사진 준비 중」 자리표시가 나오고,
+    // 목록을 비우면(slides: []) 첫 장 표어 배너만 남는다.
+    slides: z.array(z.strictObject({ label: text, image: optional(mediaPath) })).default([]),
   }),
 });
 
