@@ -30,11 +30,17 @@ function subscribeReducedMotion(onChange: () => void) {
 /**
  * 홈 첫 화면의 넓은 사진 슬라이더(벧엘교회 참고, 12/4 교회 선택 1번).
  * 사진 장에는 표어와 문구를 얹고, 표어 배너처럼 글귀가 그림에 들어 있는 장은 그림만 보인다.
- * 자동 전환은 멈춤 단추 · 마우스 올림 · 키보드 포커스 · 움직임 줄이기 설정에서 멈춘다(WCAG 2.2.2).
+ * 자동 전환은 마우스 올림 · 키보드 포커스에서 잠시 멈추고, 멈춤 단추로 멈추거나 다시 시작한다(WCAG 2.2.2).
+ * 단추로 「다시 시작」을 고르면 포커스 · 마우스가 슬라이더 위에 있어도 넘어간다.
+ * 움직임 줄이기 설정에서는 자동으로 넘기지 않고, 그래서 멈춤 단추도 내지 않는다.
+ * 사진은 본 장과 다음 장만 그린다 — 모든 장이 같은 자리라 lazy 로딩으로는 미뤄지지 않는다.
  */
 export default function HomeSlider({ slides, headline, lines }: HomeSliderProps) {
   const [current, setCurrent] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
+  // 지금까지 보여 준 가장 뒤 장 — 이 장의 다음 장까지 사진을 그린다.
+  const [reached, setReached] = useState(0);
+  // null = 단추를 안 누름(마우스 · 포커스에서 잠시 멈춤), true = 멈춤, false = 다시 시작(계속 넘김)
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useSyncExternalStore(
@@ -42,9 +48,13 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
     () => window.matchMedia(REDUCED_MOTION).matches,
     () => false,
   );
-  const paused = userPaused || hovered || focused || reducedMotion;
+  const paused = reducedMotion || (userPaused ?? (hovered || focused));
 
-  const next = useCallback(() => setCurrent((prev) => (prev + 1) % slides.length), [slides.length]);
+  const go = useCallback((i: number) => {
+    setCurrent(i);
+    setReached((r) => Math.max(r, i));
+  }, []);
+  const next = useCallback(() => go((current + 1) % slides.length), [go, current, slides.length]);
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
@@ -72,10 +82,17 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
           style={{ opacity: i === current ? 1 : 0 }}
           aria-hidden={i !== current}
         >
-          {slide.artwork ? (
+          {i > reached + 1 && i !== current ? null : slide.artwork ? (
             <>
               {/* 좁은 화면에서는 긴 배너가 잘리지 않게 그림 전체를 두고, 남는 위아래는 같은 그림을 흐리게 깐다 */}
-              <Image src={slide.imageUrl} alt="" fill sizes="100vw" className="scale-110 object-cover blur-xl md:hidden" aria-hidden />
+              <Image
+                src={slide.imageUrl}
+                alt=""
+                fill
+                sizes="100vw"
+                className="scale-110 object-cover blur-xl md:hidden"
+                aria-hidden
+              />
               <Image
                 src={slide.imageUrl}
                 alt={slide.alt}
@@ -87,7 +104,14 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
             </>
           ) : (
             <>
-              <Image src={slide.imageUrl} alt={slide.alt} fill sizes="100vw" priority={i === 0} className="object-cover" />
+              <Image
+                src={slide.imageUrl}
+                alt={slide.alt}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
               <div className="absolute inset-0 bg-black/45" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
                 <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight">{headline}</p>
@@ -106,31 +130,35 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
 
       {slides.length > 1 && (
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1.5 md:bottom-6">
-          <button
-            type="button"
-            onClick={() => setUserPaused((p) => !p)}
-            aria-label={userPaused ? "사진 자동 넘김 다시 시작" : "사진 자동 넘김 멈추기"}
-            className="mr-1 flex h-7 w-7 items-center justify-center text-white/80 hover:text-white"
-          >
-            {userPaused ? (
-              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-            ) : (
-              <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-            )}
-          </button>
+          {!reducedMotion && (
+            <button
+              type="button"
+              onClick={() => setUserPaused(!paused)}
+              aria-label={paused ? "사진 자동 넘김 다시 시작" : "사진 자동 넘김 멈추기"}
+              className="mr-1 flex h-7 w-7 items-center justify-center text-white/80 hover:text-white"
+            >
+              {paused ? (
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              )}
+            </button>
+          )}
           {slides.map((slide, i) => (
             // 누르는 칸은 넉넉하게, 보이는 막대는 작게(벧엘 식 짧은 막대)
             <button
               key={`${slide.imageUrl}-${i}`}
               type="button"
-              onClick={() => setCurrent(i)}
+              onClick={() => go(i)}
               aria-label={`${i + 1}번째 사진 보기`}
               aria-current={i === current ? "true" : undefined}
               className="flex h-7 items-center px-0.5"
             >
               <span
                 className="block h-1 w-5 transition-colors duration-300"
-                style={{ backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)" }}
+                style={{
+                  backgroundColor: i === current ? "var(--color-secondary)" : "rgba(255,255,255,0.75)",
+                }}
               />
             </button>
           ))}

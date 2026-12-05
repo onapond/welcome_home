@@ -8,6 +8,8 @@
 import type { Site } from "@/lib/content/schema";
 import { fullAddress, latestMotto } from "@/lib/content/site-format";
 import { googleMapEmbedUrl } from "@/lib/directions";
+import { mediaUrl } from "@/lib/media";
+import type { NavKey } from "@/lib/nav";
 
 export { fullAddress, latestMotto };
 
@@ -26,6 +28,8 @@ export interface SiteSummary {
   instagram?: string;
   /** 바닥글 지도(구글 지도 퍼가기 주소, 키 없음) */
   mapEmbedUrl: string;
+  /** 하위 페이지 머리 띠의 사진(주소는 풀어 둠) — 주 메뉴 키마다. 없는 메뉴는 SubFrame의 기본 사진 */
+  subTopPhotos: Partial<Record<NavKey, { src: string; y: number }>>;
 }
 
 /** "02-714-0041~3" → "tel:027140041" (대표번호의 첫 번호만 사용) */
@@ -49,5 +53,10 @@ export function buildSiteSummary(site: Site): SiteSummary {
     youtube: site.sns.youtube,
     instagram: site.sns.instagram,
     mapEmbedUrl: googleMapEmbedUrl(site),
+    subTopPhotos: Object.fromEntries(
+      Object.entries(site.subTopPhotos).flatMap(([key, photo]) =>
+        photo ? [[key, { src: mediaUrl(photo.image), y: photo.y }]] : [],
+      ),
+    ),
   };
 }

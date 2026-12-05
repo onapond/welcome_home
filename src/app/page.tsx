@@ -68,7 +68,7 @@ export default function Home() {
           {albums.length > 0 && (
             <section className="min-w-0 bg-white p-5">
               <h2 className="mb-3 text-[26px] font-semibold leading-tight">
-                <Link href="/news/gallery" className="text-primary hover:text-secondary">
+                <Link href="/news/gallery" className="text-primary underline-offset-4 hover:underline">
                   교회앨범
                 </Link>
               </h2>
@@ -79,7 +79,7 @@ export default function Home() {
           {bulletins.length > 0 && (
             <section className="min-w-0 bg-white p-5">
               <h2 className="mb-1 text-[26px] font-semibold leading-tight">
-                <Link href="/news/bulletin" className="text-primary hover:text-secondary">
+                <Link href="/news/bulletin" className="text-primary underline-offset-4 hover:underline">
                   교회주보
                 </Link>
               </h2>

@@ -6,35 +6,27 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Home } from "lucide-react";
 import { useSite } from "./SiteProvider";
-import { NAV_ITEMS, navLocate, type NavChild } from "@/lib/nav";
+import { NAV_ITEMS, navLocate, type DetailLists, type NavChild } from "@/lib/nav";
+import { useLocationHash } from "@/lib/use-location-hash";
 
-/**
- * 하위 페이지 머리 띠의 교회 사진 — 주 메뉴마다 하나(없으면 SUB_TOP_FALLBACK). y = 띠에 보일 세로 위치.
- * 띠는 낮고 넓어 넓은 화면에서는 사진 높이의 15~20%만 보인다. 그래서 얼굴이 큰 사진은 쓰지 않고(12/4 사용자 「사람 얼굴이 잘려서 이상해」),
- * 사람이 없는 부분(건물 벽 · 하늘)이나 얼굴이 작게 한 줄로 모인 단체 사진만 쓴다. 바꿀 때는 폭 390 · 1199 · 1920에서 얼굴이 잘리지 않는지 본다.
- */
-const SUB_TOP_PHOTOS: Record<string, { src: string; y: string }> = {
-  교회소개: { src: "/images/site/community-students.webp", y: "0%" },
-  "예배/찬양": { src: "/images/site/hero-journey.webp", y: "0%" },
-  교회앨범: { src: "/images/site/community-students.webp", y: "53%" },
-  교회소식: { src: "/images/site/hero-journey.webp", y: "48%" },
-  새가족: { src: "/images/site/community-students.webp", y: "53%" },
-};
-const SUB_TOP_FALLBACK = SUB_TOP_PHOTOS["교회앨범"];
+/** 머리 띠의 기본 사진 — content/site.yaml subTopPhotos에 그 메뉴가 없을 때(메뉴 밖 페이지 포함). */
+const SUB_TOP_FALLBACK = { src: "/images/site/community-students.webp", y: 53 };
 
 /**
  * 홈을 뺀 모든 페이지의 공통 틀:
  * 사진 띠(주 메뉴 이름 · 지금 메뉴) → 남색 경로 막대(홈 · 주 메뉴 고르기 · 하위 메뉴 고르기) → 본문.
  * 사진 띠는 12/4 사용자 「기존 사이트의 형태도 조금은 바뀌어야」로 옛 사이트의 구름 띠를 바꾼 것 —
- * 교회 사진을 남색으로 어둡게 깔고 제목을 왼쪽에 둔다.
+ * 교회 사진(content/site.yaml subTopPhotos)을 남색으로 어둡게 깔고 제목을 왼쪽에 둔다.
+ * 「지금 메뉴」는 주소 · 책갈피(#) · detailLists(금요예배 설교 · 새가족소개 글)로 정한다(nav.ts navLocate).
  * 1200px 이상에서는 본문 왼쪽에 옆 메뉴(네모 칸, 지금 페이지는 남색 채움)가 붙는다.
  * 그보다 좁으면 옆 메뉴 대신 경로 막대의 고르기 칸으로 옮겨 다닌다.
  */
-export default function SubFrame({ children }: { children: ReactNode }) {
+export default function SubFrame({ children, detailLists }: { children: ReactNode; detailLists: DetailLists }) {
   const site = useSite();
   const pathname = usePathname();
-  const here = navLocate(pathname);
-  const photo = SUB_TOP_PHOTOS[here?.section.label ?? ""] ?? SUB_TOP_FALLBACK;
+  const hash = useLocationHash();
+  const here = navLocate(pathname, { hash, detailLists });
+  const photo = (here && site.subTopPhotos[here.section.key]) ?? SUB_TOP_FALLBACK;
 
   // 페이지가 자기 <main>을 그리므로 여기서는 div — <main>을 겹치지 않는다.
   if (pathname === "/") {
@@ -54,7 +46,7 @@ export default function SubFrame({ children }: { children: ReactNode }) {
           fill
           sizes="100vw"
           className="object-cover"
-          style={{ objectPosition: `50% ${photo.y}` }}
+          style={{ objectPosition: `50% ${photo.y}%` }}
         />
         <div className="sub-top-shade absolute inset-0" />
         <div className="relative mx-auto flex h-full max-w-[1200px] flex-col justify-center px-4">
@@ -74,7 +66,7 @@ export default function SubFrame({ children }: { children: ReactNode }) {
             <ul className="mt-4 space-y-2">
               {here.section.children.map((child) => (
                 <li key={child.href}>
-                  <Link href={child.href} className="box-link" aria-current={currentOf(child, here.child, pathname)}>
+                  <Link href={child.href} className="box-link" aria-current={currentOf(child, here.child, pathname + hash)}>
                     {child.label}
                   </Link>
                 </li>
@@ -94,10 +86,10 @@ export default function SubFrame({ children }: { children: ReactNode }) {
   );
 }
 
-/** 지금 페이지면 "page", 그 목록의 상세 페이지면 "true"(둘 다 남색 채움). */
-function currentOf(child: NavChild, current: NavChild, pathname: string): "page" | "true" | undefined {
+/** 지금 페이지면 "page", 그 목록의 상세 페이지면 "true"(둘 다 남색 채움). url = 경로 + 책갈피 */
+function currentOf(child: NavChild, current: NavChild, url: string): "page" | "true" | undefined {
   if (child.href !== current.href) return undefined;
-  return child.href === pathname ? "page" : "true";
+  return child.href === url || child.href === url.split("#")[0] ? "page" : "true";
 }
 
 type Picker = "section" | "child";
@@ -106,16 +98,20 @@ type Picker = "section" | "child";
 function PathBar({ sectionLabel, childLabel }: { sectionLabel?: string; childLabel?: string }) {
   const [open, setOpen] = useState<Picker | null>(null);
   const barRef = useRef<HTMLElement>(null);
+  // Esc로 닫을 때 포커스를 돌려줄, 목록을 연 버튼
+  const buttonRefs = useRef<Partial<Record<Picker, HTMLButtonElement | null>>>({});
   const section = NAV_ITEMS.find((item) => item.label === sectionLabel);
 
-  // 펼친 목록은 바깥을 누르거나 Esc로 닫는다.
+  // 펼친 목록은 바깥을 누르거나 Esc로 닫는다. Esc면 목록을 연 버튼으로 포커스를 돌려준다.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
       if (e.target instanceof Node && !barRef.current?.contains(e.target)) setOpen(null);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
+      if (e.key !== "Escape") return;
+      buttonRefs.current[open]?.focus();
+      setOpen(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -128,6 +124,9 @@ function PathBar({ sectionLabel, childLabel }: { sectionLabel?: string; childLab
   const picker = (which: Picker, label: string, items: readonly NavChild[], current?: string) => (
     <li className="relative min-w-0 flex-1 border-r border-white/25 desk:w-[220px] desk:flex-none">
       <button
+        ref={(el) => {
+          buttonRefs.current[which] = el;
+        }}
         type="button"
         aria-expanded={open === which}
         aria-controls={`path-bar-${which}`}

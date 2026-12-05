@@ -128,3 +128,15 @@ specialServices:
   - { name: 성탄절 예배, schedule: 매년 12월 25일, description: 예수님의 탄생을 기뻐하며 드리는 성탄 예배와 찬양제입니다. }
   - { name: 맥추감사절, schedule: 매년 7월 첫째 주일, description: 한 해의 첫 결실에 감사드리는 맥추감사절 예배입니다. }
   - { name: 추수감사절, schedule: 매년 11월 셋째 주일, description: 한 해의 모든 은혜에 감사드리는 추수감사절 예배입니다. }
+
+# 하위 페이지 머리 띠의 사진 — 주 메뉴마다 하나.
+#   about = 교회소개 · worship = 예배/찬양 · album = 교회앨범 · news = 교회소식 · visit = 새가족
+# y = 띠에 보일 세로 위치(0 = 사진 맨 위 · 100 = 맨 아래). 띠는 낮고 넓어서 사진의 일부만 보인다.
+# 얼굴이 크게 찍힌 사진은 잘리니, 사람이 없는 부분(건물 · 하늘)이나 사람들이 작게 한 줄로 모인 단체 사진을 쓴다.
+# 바꾼 뒤에는 휴대폰 · 넓은 화면 둘 다에서 얼굴이 잘리지 않는지 본다. 지운 메뉴는 기본 사진(교회 앞 단체 사진)이 나온다.
+subTopPhotos:
+  about: { image: /images/site/community-students.webp, y: 0 }
+  worship: { image: /images/site/hero-journey.webp, y: 0 }
+  album: { image: /images/site/community-students.webp, y: 53 }
+  news: { image: /images/site/hero-journey.webp, y: 48 }
+  visit: { image: /images/site/community-students.webp, y: 53 }

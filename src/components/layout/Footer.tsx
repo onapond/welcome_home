@@ -39,12 +39,12 @@ export default function Footer({ buildYear }: { buildYear: number }) {
           <address className="mt-4 space-y-0.5 text-sm not-italic leading-relaxed text-white/85">
             <p>{site.address}</p>
             <p>
-              TEL : <a href={site.phoneHref}>{site.phone}</a>
+              전화 <a href={site.phoneHref}>{site.phone}</a>
             </p>
-            {site.fax && <p>FAX : {site.fax}</p>}
+            {site.fax && <p>팩스 {site.fax}</p>}
             {site.email && (
               <p>
-                E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
+                이메일 <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             )}
           </address>

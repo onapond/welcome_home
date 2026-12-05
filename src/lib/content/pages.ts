@@ -33,36 +33,14 @@ export const homeSchema = z.strictObject({
     .array(z.strictObject({ label: text, href: text, giving: z.boolean().optional() }))
     .min(1)
     .max(4),
-  // hero는 슬라이더의 둘째 장부터 쓰인다: slides의 사진 위에 headline · lines를 얹는다
-  // (badge · primaryCta · secondaryCta는 지금 화면에 나오지 않는다).
-  // 아래 journey · newHere · community는 예전 첫 화면(src/components/sections)의 문구다.
-  // 지금 첫 화면은 쓰지 않지만 되돌릴 때를 위해 남겨 둔다(docs/design-legacy-look.md).
+  // hero는 슬라이더의 둘째 장부터 쓰인다: slides의 사진 위에 headline · lines를 얹는다.
+  // (예전 첫 화면의 journey · newHere · community · badge · 버튼 문구는 12/5 지웠다 — 되살릴 때는 git 기록에서)
   hero: z.strictObject({
-    badge: text,
     headline: text,
     lines,
-    primaryCta: link,
-    secondaryCta: link,
     // 슬라이드 배경 사진. image를 비우면 「사진 준비 중」 자리표시가 나온다.
     slides: z.array(z.strictObject({ label: text, image: optional(mediaPath) })).min(1),
   }),
-  journey: z.strictObject({
-    label: text,
-    title: text,
-    // 표어(site.yaml mottos)와 연도로 짝지어진다.
-    nodes: z.array(z.strictObject({ year: z.number().int(), subtitle: text, icon })),
-  }),
-  newHere: z.strictObject({
-    label: text,
-    title: text,
-    intro: text,
-    items: z.array(iconItem),
-    cta: link,
-    image: z.strictObject({ label: text, src: optional(mediaPath) }),
-    badge: z.strictObject({ label: text, text }),
-    quote: z.strictObject({ year: z.number().int(), caption: text }),
-  }),
-  community: z.strictObject({ label: text, title: text, linkLabel: text }),
 });
 
 // ─── content/pages/location.yaml ─────────────────────────────────────────────

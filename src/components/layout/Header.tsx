@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type MouseEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, Youtube } from "lucide-react";
@@ -25,6 +25,20 @@ export default function Header() {
   // detail은 마우스 클릭이면 1 이상, Enter 키면 0 — 키보드 사용자의 메뉴는 닫지 않는다.
   const closeOnPointer = (e: MouseEvent) => {
     if (e.detail > 0) setClosed(true);
+  };
+
+  // Esc: 펼친 목록을 닫고 그 주 메뉴 이름으로 포커스를 옮긴다. 다음 Tab이나 메뉴 밖으로 나가면 다시 열린다.
+  const onMenuKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "Escape") {
+      const top = (e.target as HTMLElement).closest(".gnb > ul > li")?.querySelector<HTMLElement>(":scope > a");
+      top?.focus();
+      setClosed(true);
+    } else if (e.key === "Tab" && closed) {
+      setClosed(false);
+    }
+  };
+  const onMenuBlur = (e: FocusEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setClosed(false);
   };
 
   return (
@@ -60,6 +74,8 @@ export default function Header() {
             aria-label="주 메뉴"
             data-closed={closed ? "" : undefined}
             onMouseLeave={() => setClosed(false)}
+            onKeyDown={onMenuKeyDown}
+            onBlur={onMenuBlur}
             style={{ "--gnb-rows": NAV_MAX_CHILDREN } as CSSProperties}
           >
             <ul className="flex">
@@ -68,7 +84,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     onClick={closeOnPointer}
-                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary transition-colors hover:text-secondary"
+                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary"
                   >
                     {item.label}
                   </Link>

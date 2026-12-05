@@ -17,6 +17,7 @@ import { getSite } from "@/lib/content";
 import { JsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { rssAlternate } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
+import { getDetailLists } from "@/lib/detail-lists";
 import { buildSiteSummary } from "@/lib/site-summary";
 
 export function generateMetadata(): Metadata {
@@ -81,7 +82,7 @@ export default function RootLayout({
         <SiteProvider site={buildSiteSummary(getSite())}>
           <Header />
           {/* 하위 페이지의 구름 띠 · 경로 막대 · 옆 메뉴. 본문 바로가기의 도착점(#main-content)도 여기서 그린다. */}
-          <SubFrame>{children}</SubFrame>
+          <SubFrame detailLists={getDetailLists()}>{children}</SubFrame>
           {/* 빌드한 해를 넘겨 서버 HTML과 첫 클라이언트 렌더의 연도를 맞춘다 */}
           <Footer buildYear={new Date().getFullYear()} />
           <MobileActionBar />

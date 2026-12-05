@@ -35,7 +35,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  // 열림: 포커스를 서랍 안으로 옮기고, Tab을 서랍 안에 가두고, Esc로 닫고, 배경 스크롤을 막는다.
+  // 열림: 포커스를 서랍 안으로 옮기고, Tab을 서랍 안에 가두고, Esc로 닫고, 배경 스크롤 · 배경 화면을 막는다.
   // 닫힘: 메뉴 열기 버튼으로 포커스를 돌려준다.
   useEffect(() => {
     if (!isOpen) {
@@ -50,6 +50,18 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
     document.body.style.overflow = "hidden";
     // 열린 동안 휴대폰 아래 고정 버튼을 감춘다 (globals.css)
     document.documentElement.setAttribute("data-mobile-nav-open", "");
+    // 서랍 뒤 화면(머리글 밖의 본문 · 바닥글 등)은 키보드 · 스크린리더가 닿지 않게 막는다.
+    const drawer = drawerRef.current;
+    const background = Array.from(document.body.children).filter(
+      (el): el is HTMLElement =>
+        el instanceof HTMLElement &&
+        !el.inert &&
+        !el.hasAttribute("data-mobile-nav-backdrop") && // 눌러서 닫는 판은 살려 둔다
+        !(drawer && el.contains(drawer)),
+    );
+    background.forEach((el) => {
+      el.inert = true;
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -58,7 +70,10 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
         return;
       }
       if (e.key !== "Tab" || !drawerRef.current) return;
-      const items = Array.from(drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      // 접힌 하위 목록(hidden) 안의 링크는 Tab이 가지 않으므로 순환 대상에서 뺀다.
+      const items = Array.from(drawerRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => !el.closest("[hidden]"),
+      );
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -85,6 +100,9 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
       desktop.removeEventListener("change", onViewport);
       document.body.style.overflow = previousOverflow;
       document.documentElement.removeAttribute("data-mobile-nav-open");
+      background.forEach((el) => {
+        el.inert = false;
+      });
     };
   }, [isOpen, returnFocusRef]);
 
@@ -104,6 +122,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef }: MobileNav
         }}
         onClick={onClose}
         aria-hidden="true"
+        data-mobile-nav-backdrop=""
       />
 
       {/* Drawer */}
