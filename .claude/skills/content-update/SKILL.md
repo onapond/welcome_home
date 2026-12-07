@@ -1,47 +1,78 @@
 ---
 name: content-update
-description: 교회 작업자가 홈페이지 내용을 바꿀 때 — 주보 PDF · 설교 · 소식/공지 · 일정 · 사진첩 · 영상 · 찬양 · 페이지 문구 · 홈 첫 화면 사진 올리기, 여러 파일 한꺼번에 올리기. 브랜치 → PR → 범위 검사 통과하면 바로 병합(코드 변경은 개발자 검토).
+description: 교회 작업자가 홈페이지 내용을 바꿀 때 — 주보 PDF · 설교 · 소식/공지 · 일정 · 사진첩 · 영상 · 찬양 · 페이지 문구 · 홈 첫 화면 사진 올리기, 여러 파일 한꺼번에 올리기, 「보완 목록 보여줘」. 브랜치 → 검사 → PR → 검사 통과하면 병합까지 Claude가 한다(코드 변경은 개발자 검토).
 ---
 
 # 홈페이지 내용 바꾸기 (교회 작업자용)
 
-작업자는 개발자가 아니다. 쉬운 한국어로 말하고, 명령어 · 파일 경로는 꼭 필요할 때만 보여 준다.
+작업자는 개발자가 아니다. 쉬운 한국어로, 단계마다 한 줄로 말하고 진행한다. 명령어 · 파일 경로는 꼭 필요할 때만 보여 준다. 작업자에게 묻는 것은 **내용**(날짜 · 제목 · 어느 사진인지)뿐이고, git · 검사 · PR은 Claude가 끝까지 한다.
 
 ## 범위
 
 - 고칠 수 있는 곳: `content/` · `public/images/` · `public/bulletins/` 만.
-- `src/` · 설정 파일 · `scripts/` 등은 고치지 않는다. 요청이 화면 모양 · 기능 변경이면 「개발자에게 요청할 일」이라고 말하고 멈춘다.
-- 작성 규칙(파일 이름 · 날짜 · 사진 경로 · 항목)은 `content/README.md`와 각 폴더의 `_template.md`가 원본이다. 먼저 읽는다.
-- 이 규칙은 사람용 인계 문서 `docs/worker-setup.md` 2부에도 옮겨 두었다. 규칙을 바꾸면 두 곳을 같이 고친다.
+- `src/` · 설정 파일 · `scripts/` · `.github/` · `.claude/`는 고치지 않는다. 요청이 화면 모양 · 기능 변경이면 「개발자에게 요청할 일」이라고 말하고 멈춘다.
+- 작성 규칙(파일 이름 · 날짜 · 사진 경로 · 항목)은 `content/README.md`와 각 폴더의 `_template.md`가 원본이다. 처음 다루는 종류면 먼저 읽는다.
+- 사람용 인계서 `docs/worker-setup.md` 2부가 이 규칙을 옮겨 둔 것이다. 규칙을 바꾸면 두 곳을 같이 고친다.
 
-## 흐름 — 요청 하나(여러 파일이어도) = PR 하나, 검사 통과하면 바로 병합
+## 시작 점검 — 세션에서 첫 작업 전에 한 번
 
-main에는 PR로만 들어간다. PR마다 GitHub 「범위 검사」(scope)가 돌아 `content/` · `public/images/` · `public/bulletins/`만 바뀌었으면 통과하고, 통과한 PR은 작업자가 바로 병합한다. 코드 파일이 섞이면 검사가 실패해 개발자(onapond)만 병합할 수 있다.
+1. `gh auth status` — 로그인이 풀렸으면 작업자에게 **별도 터미널 창**에서 `gh auth login --hostname github.com --git-protocol https --web`을 하게 한다(코드 입력은 작업자가).
+2. `git status` — 고치지 않은 변경이 있으면 무엇인지 보여 주고 작업자에게 먼저 묻는다(지우지 않는다).
+3. `git switch main && git pull`
+4. `node_modules`가 없거나 `package-lock.json`이 바뀌었으면 `npm ci`.
 
-1. **준비**: `git switch main && git pull`. 처음이면 `npm ci`(커밋 전 검사가 켜짐). 고치지 않은 변경이 남아 있으면 작업자에게 먼저 묻는다.
-2. **브랜치**: `content/날짜-짧은-영문-설명` (예: `content/2026-11-30-bulletin`). main에서 바로 고치지 않는다.
-3. **파일 받기**: 작업자가 여러 파일(PDF · 사진 · 글)을 한꺼번에 주면 종류별로 나눠 아래 표대로 한 번에 처리한다. 무엇이 어디에 들어갈지 애매하면(어느 소식 사진인지, 날짜가 무엇인지) 한 번에 모아서 묻는다.
-4. **고치기**: 아래 표.
-5. **검사**: `npm run check:content` 통과. 틀리면 고쳐서 다시.
-6. **올리기**: 커밋 메시지 `[content] 무엇을 바꿈` → `git push -u origin 브랜치` → `gh pr create`(제목 · 바뀐 것 목록을 한국어로) → `gh pr merge --squash --auto --delete-branch`(범위 검사가 통과하면 자동 병합).
-7. **확인**: `gh pr checks --watch`로 검사를 기다린다. 병합되면 `git switch main && git pull`. 검사가 실패하면(범위 밖 파일) 작업자에게 「코드가 바뀌어 개발자 검토가 필요합니다」라고 PR 주소와 함께 알린다.
-8. **알리기**: 「올렸습니다. 홈페이지 반영(배포)은 개발자가 합니다.」 — 배포는 아직 개발자 계정에서만 한다.
+## 흐름 — 요청 하나(여러 파일이어도) = PR 하나
+
+main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **`scope`**(세 폴더만 바뀌었나, 10초) · **`check`**(타입 · 빌드 · 콘텐츠 형식, 1~2분). 둘 다 통과하면 Claude가 병합한다. 코드 파일이 섞이면 `scope`가 실패해 개발자(onapond)만 병합할 수 있다.
+
+1. **브랜치**: `git switch -c content/날짜-짧은-영문-설명` (예: `content/2026-12-14-bulletin`). main에서 바로 고치지 않는다.
+2. **파일 받기**: 작업자가 여러 파일(PDF · 사진 · 글)을 한꺼번에 주면 종류별로 나눠 아래 표대로 한 번에 처리한다. 애매한 것(어느 소식 사진인지, 날짜, 제목)은 **한 번에 모아서** 묻는다. 답을 짐작해 채우지 않는다.
+3. **고치기**: 아래 「종류별」 · 「사진」.
+4. **검사**: `npm run check:content` → 「콘텐츠 검사 통과」. 틀리면 한국어 오류가 가리키는 파일 · 항목을 고쳐 다시.
+5. **올리기**: `git add` (세 폴더만) → 커밋 `[content] 무엇을 바꿈` → `git push -u origin <브랜치>` → `gh pr create --base main --title "[content] …" --body "<바뀐 것 목록, 한국어>"`.
+6. **검사 기다리기**: `gh pr checks <PR 번호> --watch` (시간 제한 10분으로). 막 만든 PR은 「no checks reported」가 나올 수 있다 — 20초쯤 뒤 다시.
+7. **병합**: 두 검사 모두 통과하면 `gh pr merge <PR 번호> --squash --delete-branch` → `git switch main && git pull`.
+8. **알리기**: 「올렸습니다(PR 주소).」 + 아래 「반영」 줄.
+
+**반영(배포)**: 지금은 **개발자가 배포**한다(Vercel 자동 반영 꺼짐 · 2026-12-07). 병합 뒤 작업자에게 「홈페이지에 나타나려면 개발자에게 반영을 요청해 주세요 — PR 주소」라고 알린다. 자동 반영이 켜지면 이 줄을 「병합 뒤 몇 분 안에 https://www.chungpa21.org 에 나타난다 — 해당 페이지를 열어 확인」으로 바꾼다.
+
+## 막힐 때
+
+| 증상 | 할 일 |
+|---|---|
+| `check:content` 실패 | 오류 문구의 파일 · 항목을 고치고 다시. 커밋 전 훅도 같은 검사라 통과 전에는 커밋이 안 된다 |
+| `scope` 실패 | `gh pr view <번호> --json files`로 범위 밖 파일을 본다. 실수로 들어간 것이면 그 파일을 브랜치에서 되돌려(`git restore --source=origin/main -- <경로>` 또는 새 파일이면 `git rm --cached`) 커밋 · push → 다시 검사. 코드가 정말 바뀌어야 하는 일이면 작업자에게 「개발자 검토가 필요합니다」 + PR 주소 |
+| `check` 실패 | `gh run view <실행 번호> --log-failed`의 마지막 줄들을 읽고 콘텐츠 문제면 고쳐 push. 콘텐츠와 무관하면(코드 · GitHub 장애) 병합하지 말고 개발자에게 PR 주소와 함께 알린다 |
+| push가 거부됨 · 권한 없음 | `gh auth status` 확인 → 로그인 다시(위 시작 점검 1). 그래도 안 되면 초대 수락 여부(`gh api repos/onapond/welcome_home --jq .permissions.push`) — `false`면 개발자에게 초대 요청 |
+| PR이 충돌(conflict) | `git pull origin main`으로 받아 내용 파일의 충돌을 풀고 `check:content` → 커밋 · push |
+| HEIC 사진(Windows) | 휴대폰에서 JPG로 보내 달라고 한다(Mac은 `npm run photos`가 바꿔 줌) |
 
 ## 종류별
 
 | 할 일 | 파일 | 사진 · PDF 놓는 곳 |
 |---|---|---|
 | 주보 | `content/bulletins/YYYY-MM-DD.md` (주일 날짜), `pdf: /bulletins/YYYY-MM-DD.pdf` | `public/bulletins/YYYY-MM-DD.pdf` |
-| 설교 | `content/sermons/YYYY-MM-DD.md` — 유튜브 주소, 본문, 설교자 | 없음 |
-| 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/파일이름/` |
-| 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` | `public/images/albums/파일이름/` |
-| 일정 | `content/events/` | `public/images/events/` |
-| 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/파일이름/` |
+| 설교 | `content/sermons/YYYY-MM-DD.md` — 유튜브 주소 · 본문 · 설교자 | 없음 |
+| 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/폴더이름/` |
+| 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` | `public/images/albums/폴더이름/` |
+| 일정 | `content/events/` | `public/images/events/폴더이름/` |
+| 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/폴더이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
-| 홈 첫 화면 슬라이더 | 가1은 `content/pages/home.yaml`의 첫 장 표어 그림(`banner.image`)과 대체 문구(`banner.alt`). 뒤쪽 사진은 `hero.slides` | `public/images/site/` |
+| 교역자 | `content/staff.yaml` | `public/images/staff/` |
+| 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner.image` · `banner.alt`, 뒤쪽 사진 = `hero.slides` | `public/images/site/` |
 | 하위 페이지 머리 사진 띠 | `content/site.yaml`의 `subTopPhotos` — 주 메뉴별(about · worship · album · news · visit) `image`, 세로 위치 `y`(0 = 사진 위 끝 ~ 100 = 아래 끝). 줄을 지우면 기본 사진 | `public/images/site/` |
+| 공동체 사진 · 로고 | `content/pages/community.yaml`의 `image` · `logo` | `public/images/site/` |
 
-- 사진 경로는 `/images/...`(앞에 `/`)로 적는다. 보관소 경로(`albums/...`처럼 `/` 없는 것)는 R2에 올려야 해서 작업자 컴퓨터에서는 쓰지 않는다.
+## 사진 · PDF
+
+- **사진은 늘 이 명령으로**: `npm run photos -- public/images/<종류>/<폴더이름> <사진 파일이나 폴더...>`
+  - 사진마다 `NNN.webp`(긴 변 2400px) · `NNN-480.webp`(목록용 800px)를 만들고, 위치(GPS) 등 사진 정보를 지우고, 세로 사진 방향을 바로잡는다. 폴더에 이미 있는 번호 다음부터 붙인다. Mac은 아이폰 HEIC도 바꾼다.
+  - 끝에 출력되는 「붙여 넣을 줄」(src · thumb · width · height)을 사진첩 `photos:` 아래에 그대로 쓴다. 소식 · 영상 `images`는 `- { src: …, thumb: …, alt: 사진 설명 }` 한 줄 모양으로 옮긴다(`content/README.md`).
+  - 「원본 긴 변이 2400px보다 작은 사진」 안내가 나오면, 홈 첫 화면에 쓸 사진일 때만 작업자에게 더 큰 원본을 받는다. 사진을 AI로 키우거나 만들지 않는다.
+- 사진 경로는 `/images/...`(앞에 `/`)로 적는다. `/` 없는 경로(`albums/...`)는 옛 사진 보관소(R2) 주소라 작업자 컴퓨터에서는 새로 쓰지 않는다.
+- 파일 · 폴더 이름: 영문 소문자 · 숫자 · 하이픈. 공백 · 한글 금지. 날짜는 `YYYY-MM-DD`.
+- **로고**: 받은 파일 그대로(투명 배경 PNG · SVG). 새로 그리거나 고쳐 그리지 않는다.
+- **PDF**: 그대로 넣되 10MB가 넘으면 작업자에게 알리고 줄인 판을 받는다.
 
 ## 보완 목록 — 「보완 목록 보여줘」 · 「남은 거 뭐야」
 
@@ -53,16 +84,11 @@ main에는 PR로만 들어간다. PR마다 GitHub 「범위 검사」(scope)가 
 - 「나」 항목은 고치지 않는다. 교회가 정한 내용을 「정한 것」 줄에만 적어 PR로 올리고 「개발자에게 알려 주세요」라고 말한다.
 - 계정 비밀번호 · 인증 정보는 목록에도 어디에도 적지 않는다.
 
-## 사진 · PDF 규칙
-
-- **사진은 줄여서 webp로**: 긴 변 1600px(홈 첫 화면은 2400px), 품질 80 정도, 위치(GPS) 등 정보는 지운다. 목록에 나오는 사진은 긴 변 480px 작은 사진(`-480.webp`)도 만들어 `thumb`에 적는다. 원본(수 MB)을 그대로 커밋하지 않는다.
-- 원본이 너무 작으면(홈 첫 화면에 2400px 미만) 흐리게 보인다고 작업자에게 알린다. 사진을 AI로 키우거나 만들지 않는다.
-- 파일 이름: 영문 소문자 · 숫자 · 하이픈. 공백 금지.
-- **PDF**: 그대로 넣되 10MB가 넘으면 작업자에게 알리고 줄인 판을 받는다.
-
 ## 하지 않는 것
 
-- main에 바로 push · 강제 push · `--no-verify` (main은 GitHub 규칙으로도 막혀 있다). 범위 검사를 우회하려고 파일을 옮기거나 `.github/`를 고치지 않는다.
+- main에 바로 push · 강제 push · `--no-verify`. 범위 검사를 피하려고 파일을 옮기거나 `.github/`를 고치지 않는다.
+- 검사가 끝나기 전 · 실패한 채로 병합하기.
 - 배포(`vercel`) — 개발자가 한다.
-- 교인 개인 연락처 · 주소를 동의 없이 넣기. 미성년자 얼굴이 크게 나오는 사진은 작업자에게 한 번 확인한다.
-- 범위 밖 파일 지우기 · 옮기기.
+- 교인 개인 연락처 · 주소를 본인 동의 없이 넣기. 미성년자 얼굴이 크게 나오는 사진은 작업자에게 한 번 확인한다.
+- 범위 밖 파일 지우기 · 옮기기. 작업자의 다른 폴더 · 파일 건드리기(받은 사진 원본은 그대로 둔다).
+- 비밀번호 · 인증 코드 · 키를 파일 · 커밋 · PR에 적기.

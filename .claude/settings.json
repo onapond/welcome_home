@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git switch:*)",
+      "Bash(git pull:*)",
+      "Bash(git fetch:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push -u origin content/:*)",
+      "Bash(git push origin content/:*)",
+      "Bash(npm ci)",
+      "Bash(npm run check:content)",
+      "Bash(npm run photos:*)",
+      "Bash(gh auth status:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr checks:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh run view:*)",
+      "Edit(content/**)",
+      "Edit(public/images/**)",
+      "Edit(public/bulletins/**)"
+    ]
+  }
+}
