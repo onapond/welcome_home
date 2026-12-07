@@ -40,18 +40,42 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       || fail "원격 브랜치의 커밋을 덮어쓰는 push(강제 push)는 하지 않습니다 — git fetch origin 뒤 다시 확인해 주세요."
   fi
 
-  # 이번 push로 새로 공개될 커밋을 하나씩 본다. 중간 커밋에 넣었다 지운 파일도 이력에 남아 공개된다.
-  # 합치기 커밋(main 받아 합치기)은 -c 로 「모든 부모와 다른 파일」만 본다 — main 쪽 변경은 작업자 변경이 아니다.
-  commits=$(git rev-list "$local_sha" --not --remotes=origin) \
+  report() { # $1 = 무엇, $2 = 범위 밖 파일 목록
+    echo "작업자 브랜치(${remote_ref#refs/heads/})의 $1에 콘텐츠 범위 밖 변경이 있습니다:" >&2
+    printf '%s\n' "$2" | sed 's/^/  - /' >&2
+    fail "content/ · public/images/ · public/bulletins/ 밖의 변경은 개발자 검토가 필요합니다 — 이 브랜치는 올리지 않습니다. (main이 최근에 바뀌었다면 git fetch origin 뒤 다시 push 해 보세요.)"
+  }
+
+  # ① PR 전체 차이 — GitHub 범위 검사(scope)가 보는 것과 같다(main과 갈라진 곳 → 올릴 커밋).
+  base=$(git merge-base origin/main "$local_sha") \
+    || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
+  files=$(git -c core.quotePath=false diff --name-only --no-renames "$base" "$local_sha") \
+    || fail "올릴 변경을 읽지 못했습니다 (git diff 실패)."
+  outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
+  [ -z "$outside" ] || report "PR 전체 차이" "$outside"
+
+  # ② main에도, 원격 같은 브랜치에도 없는 커밋을 하나씩 본다(다른 개발 브랜치에서 가져온 커밋 포함).
+  # 중간 커밋에 넣었다 지운 파일도 이력에 남아 공개된다.
+  exclude=(origin/main)
+  [[ "$remote_sha" =~ $zero ]] || exclude+=("$remote_sha")
+  commits=$(git rev-list "$local_sha" --not "${exclude[@]}") \
     || fail "올릴 커밋 목록을 읽지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
   for c in $commits; do
-    files=$(git -c core.quotePath=false diff-tree -r -c --root --no-commit-id --name-only --no-renames "$c") \
-      || fail "커밋 $c 의 변경을 읽지 못했습니다 (git diff-tree 실패)."
-    outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
-    if [ -n "$outside" ]; then
-      echo "작업자 브랜치(${remote_ref#refs/heads/})의 커밋 $(git log -1 --format='%h %s' "$c")에 콘텐츠 범위 밖 변경이 있습니다:" >&2
-      printf '%s\n' "$outside" | sed 's/^/  - /' >&2
-      fail "content/ · public/images/ · public/bulletins/ 밖의 변경은 개발자 검토가 필요합니다 — 이 브랜치는 올리지 않습니다. (main이 최근에 바뀌었다면 git fetch origin 뒤 다시 push 해 보세요.)"
+    read -r -a parents <<<"$(git rev-list --parents -n 1 "$c")"
+    against=""
+    if [ "${#parents[@]}" -gt 2 ]; then
+      # 합치기 커밋: main 쪽 부모와 비교한다 — main 변경은 빼고, 작업자 쪽에 남긴 옛 코드는 잡는다.
+      for p in "${parents[@]:1}"; do
+        if git merge-base --is-ancestor "$p" origin/main; then against=$p; break; fi
+      done
     fi
+    if [ -n "$against" ]; then
+      files=$(git -c core.quotePath=false diff --name-only --no-renames "$against" "$c")
+    else
+      # 보통 커밋은 부모와, main 쪽 부모가 없는 합치기는 「모든 부모와 다른 파일」(-c)을 본다.
+      files=$(git -c core.quotePath=false diff-tree -r -c --root --no-commit-id --name-only --no-renames "$c")
+    fi || fail "커밋 $c 의 변경을 읽지 못했습니다 (git diff 실패)."
+    outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
+    [ -z "$outside" ] || report "커밋 $(git log -1 --format='%h %s' "$c")" "$outside"
   done
 done

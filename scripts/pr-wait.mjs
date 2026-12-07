@@ -72,6 +72,7 @@ for (;;) {
   }
   // Same head before and after reading the checks = the results belong to it.
   if (now.every(([, s]) => s === "통과") && headSha() === sha) {
+    if (Date.now() > deadline) timeUp(); // the last gh call may have ended right at the deadline
     console.log(`두 검사 모두 통과 (SHA ${sha}).`);
     console.log(`병합: gh pr merge ${pr} --squash --delete-branch --match-head-commit ${sha}`);
     process.exit(0);
