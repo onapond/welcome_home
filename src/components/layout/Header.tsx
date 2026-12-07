@@ -96,11 +96,13 @@ export default function Header({ detailLists }: { detailLists: DetailLists }) {
           >
             <ul className="flex">
               {NAV_ITEMS.map((item) => (
-                <li key={item.label} className="group relative w-44 text-center">
+                <li key={item.label} className="relative w-44 text-center">
+                  {/* li:hover > a, not group-hover: Tailwind puts hover variants inside @media (hover:hover),
+                      but the sub-list opens on plain li:hover (wide touch screens too) — keep the name sky there. */}
                   <NavLink
                     href={item.href}
                     onClick={closeOnPointer}
-                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary transition-colors hover:text-secondary group-hover:text-secondary group-focus-within:text-secondary"
+                    className="flex h-[92px] items-center justify-center pt-1 text-[19px] font-semibold text-primary transition-colors [li:focus-within>&]:text-secondary [li:hover>&]:text-secondary"
                   >
                     {item.label}
                   </NavLink>

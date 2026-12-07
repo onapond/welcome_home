@@ -221,7 +221,7 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 
 /*
   레이어 안에 둔다(검토규칙 ⑫) — Tailwind 유틸리티(px-10 등)가 이 기본 모양을 덮어쓸 수 있게.
-  주 메뉴 이름의 「목록 안에서도 하늘색」은 Header.tsx의 group-hover 유틸리티가 맡는다.
+  주 메뉴 이름의 「목록 안에서도 하늘색」은 Header.tsx의 `[li:hover>&]:text-secondary` 유틸리티가 맡는다(group-hover는 마우스 장치에서만 켜져 터치 화면에서 어긋남).
 */
 @layer components {
   /* ── 남색 네모 (사이트 공통 모양) ─────────────────────────────── */
