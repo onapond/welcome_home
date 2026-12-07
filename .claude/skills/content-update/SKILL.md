@@ -30,15 +30,18 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 2. **파일 받기**: 작업자가 여러 파일(PDF · 사진 · 글)을 한꺼번에 주면 종류별로 나눠 아래 표대로 한 번에 처리한다. 애매한 것(어느 소식 사진인지, 날짜, 제목)은 **한 번에 모아서** 묻는다. 답을 짐작해 채우지 않는다.
 3. **고치기**: 아래 「종류별」 · 「사진」.
 4. **검사**: `npm run check:content` → 「콘텐츠 검사 통과」. 틀리면 한국어 오류가 가리키는 파일 · 항목을 고쳐 다시.
-5. **커밋(아직 올리지 않음)**: `git add <바꾼 경로>` (세 폴더 안만) → `git commit -m "[content] 무엇을 바꿈"`. 커밋한 그대로를 보여 주고 그 커밋만 올려야 확인한 것과 올리는 것이 같다.
+5. **커밋(아직 올리지 않음)**: `git add <바꾼 경로>` (세 폴더 안만) → 커밋. 커밋한 그대로를 보여 주고 그 커밋만 올려야 확인한 것과 올리는 것이 같다.
+   - 올리지 않은 이 작업의 커밋이 없으면 새 커밋: `git commit -m "[content] 무엇을 바꿈"`.
+   - **이미 커밋했지만 아직 올리지 않았으면 그 커밋에 합친다**: `git commit --amend --no-edit`(설명이 달라졌으면 `--amend -m "[content] …"`). 새 커밋을 쌓으면 앞 버전(예: 빼기로 한 사진)도 같이 올라가 공개 저장소 기록에 남는다.
+   - 올렸는지는 `git log --oneline origin/<브랜치>..HEAD`로 본다: 「unknown revision」 오류 = 한 번도 올리지 않은 브랜치(합친다) · 줄이 나옴 = 그 커밋이 올리지 않은 것(합친다) · 빈 출력 = 모두 올린 것(새 커밋).
 6. **화면 확인** — 6에 들어올 때마다(처음 · 고친 뒤 · 충돌 푼 뒤 · 이어서 하기) 먼저 `git status`가 깨끗한지 본다. 커밋 안 한 변경이 있으면 1처럼 확인하고 4 → 5부터. 깨끗하면 `git log -1 --format=%H`의 **전체 SHA를 보여 줄 버전으로 적는다**(이전에 적은 값은 버린다).
-   - `npm run dev`를 백그라운드로 띄운다. 출력의 주소(보통 `http://localhost:3000`)가 나오면 `npm run preview:check -- <바뀐 경로들>`로 200이 나오는지 먼저 본다(주소가 3000이 아니면 `--base http://localhost:<번호>`). 그다음 작업자에게 주소를 주며 「브라우저로 열어 확인해 주세요」라고 한다.
+   - `npm run dev`를 백그라운드로 띄운다. 출력의 주소(보통 `http://localhost:3000`)가 나오면 `npm run preview:check -- <바뀐 경로들>`로 200이 나오는지 먼저 본다. 넣는 것은 파일 경로가 아니라 아래의 **페이지 주소 경로**다(예: `npm run preview:check -- /news/bulletin /news/bulletin/2026-12-06 /bulletins/2026-12-06.pdf`, 주소가 3000이 아니면 `--base http://localhost:<번호>`). 그다음 작업자에게 주소를 주며 「브라우저로 열어 확인해 주세요」라고 한다.
    - 주보: `/news/bulletin`에서 새 주보가 맨 위에 있는지 + 상세 `/news/bulletin/<날짜>`에서 PDF(`/bulletins/<날짜>.pdf`)가 맞는 파일로 열리는지.
    - 사진첩 `/news/gallery/<파일 이름>` · 소식 `/news/<파일 이름>` · 설교 `/sermons/<파일 이름>` · 홈 `/` · 바꾼 페이지.
-   - 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 고칠 것이 있으면 고친 뒤 4부터 다시(새 커밋 = 새 버전).
+   - 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 고칠 것이 있으면 미리보기를 멈추고 고친 뒤 4 → 5(아직 올리지 않았으면 같은 커밋에 합침) → 6(커밋이 바뀌었으니 새 버전).
    - 끝나면 띄운 것을 멈추고, `next-env.d.ts`가 바뀌었으면 1과 같이 확인해 되돌린다. 그다음 `git status`가 깨끗하고 `git log -1 --format=%H`가 적어 둔 보여 줄 버전과 같은지 본다. 다르면 6부터 다시.
    - 작업자가 「이상 없음」이라고 답하면 적어 둔 SHA가 **확인한 버전**이다. **확인한 버전만 올리고 병합한다.**
-   - 볼 수 없거나 답이 없으면 7에서 보여 줄 버전을 올리고 PR 본문에 「화면 확인 못 함」으로 적은 뒤 **거기서 끝낸다** — 8 · 9로 가지 않는다. 작업자에게 「확인하실 때 이 PR을 말해 주세요」라고 한다(아래 「이어서 하기」).
+   - 볼 수 없거나 답이 없으면 7에서 보여 줄 버전을 올리고 「화면 확인 못 함 · 올린 버전 SHA 앞 7자리」를 남긴 뒤(새 PR이면 본문, 이미 PR이 있으면 `gh pr comment`) **거기서 끝낸다** — 8 · 9로 가지 않는다. 작업자에게 「확인하실 때 이 PR을 말해 주세요」라고 한다(아래 「이어서 하기」).
 7. **올리기 — 적어 둔 버전 그대로**: `git push origin <전체 SHA>:refs/heads/<브랜치>` (그 버전까지만 올라간다 — 그사이 생긴 커밋은 올라가지 않는다. 지금 브랜치에 있는 버전만 받도록 push 전 훅이 본다). 새 PR이면 `gh pr create --base main --head <브랜치> --title "[content] …" --body "<바뀐 것 목록 · 화면 확인 결과(누가 · 어느 페이지 · 확인한 버전 SHA 앞 7자리) 또는 「화면 확인 못 함」, 한국어>"`. 이미 PR이 있으면(이어서 하기) push(올릴 것이 있을 때) 뒤 `gh pr comment <번호> --body "<화면 확인 결과 · 확인한 버전>"`.
 8. **검사 기다리기**: `npm run pr:wait -- <PR 번호>` (시간 제한 11분으로). `scope` · `check` 두 검사가 모두 나와 끝날 때까지 10초마다 보고, 최대 10분 기다린다.
    - 「두 검사 모두 통과 (SHA …)」가 나오고 **그 SHA가 확인한 버전과 같으면** 9로. 다르면 병합하지 않는다 — 「이어서 하기」로 PR의 지금 버전을 받아 6부터.
@@ -46,12 +49,14 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 9. **병합**: 8이 출력한 명령 그대로 — `gh pr merge <번호> --squash --delete-branch --match-head-commit <SHA>` (검사하고 확인한 그 버전만 병합된다) → `git switch main` → `git pull --ff-only`. SHA가 안 맞는다고 나오면(그사이 새 커밋) 병합하지 않고 「이어서 하기」.
 10. **알리기**: 「올렸습니다(PR 주소).」 + 아래 「반영」 줄.
 
-확인한 뒤에 무엇이든 다시 고쳤으면(`check` 실패 고치기 · 충돌 풀기 · 작업자 추가 요청) 새 커밋 = 확인받지 않은 버전이다. 늘 6(화면 확인)부터 다시 한다.
+확인한 뒤에 무엇이든 다시 고쳤으면(`check` 실패 고치기 · 충돌 풀기 · 작업자 추가 요청) 커밋이 바뀐 것(새 커밋이든 합친 커밋이든) = 확인받지 않은 버전이다. 늘 6(화면 확인)부터 다시 한다.
 
 **이어서 하기 — 이미 PR이 있는 작업**(화면 확인 못 함 · 검사 실패 · 충돌 · 추가 요청 · SHA 다름):
 
 1. **맞는 PR인지 먼저**: 번호를 모르면 `gh pr list --state open`에서 `content/…` 것을 보여 주고 고르게 한다. `gh pr view <번호> --json state,baseRefName,headRefName,headRefOid,isCrossRepository,title,url`로 `OPEN` · 기준 `main` · 브랜치 `content/…` · 같은 저장소(`isCrossRepository` = false)인지 본다. 하나라도 아니면 멈춘다. 맞으면 제목 · 주소를 작업자에게 보여 주고 「이 작업이 맞나요?」라고 확인받는다.
-2. **PR의 지금 버전으로**: 1(새 브랜치)처럼 남은 변경을 확인 → `git fetch origin` → `git switch <headRefName>` → `git merge --ff-only origin/<headRefName>` → `git log -1 --format=%H`가 `headRefOid`와 같은지 본다. 다르거나 합치기가 실패하면 멈추고 개발자에게 PR 주소와 함께 알린다.
+2. **PR의 지금 버전으로**: 1(새 브랜치)처럼 남은 변경을 확인 → `git fetch origin` → `git switch <headRefName>` → `git merge --ff-only origin/<headRefName>`. 합치기가 실패하면 이 컴퓨터와 PR이 갈라진 것이다 — 멈추고 개발자에게 PR 주소와 함께 알린다. 먼저 `git log -1 --format=%H origin/<headRefName>`이 `headRefOid`와 같은지 본다(다르면 그사이 PR이 바뀐 것 — 1부터 다시).
+   - `git log -1 --format=%H`(이 컴퓨터의 지금 버전)도 `headRefOid`와 같으면 3으로.
+   - 다르면 지난번에 커밋하고 올리기 전에 끊긴 것이다: `git log --oneline origin/<headRefName>..HEAD`(올리지 않은 커밋) · `git diff --stat origin/<headRefName> HEAD`(바뀐 파일)를 보여 주고 「지난번에 고치던 것이 맞나요?」라고 묻는다. 맞으면 6부터(화면 확인 → 7에서 올림 · 그 뒤 다시 고치면 5대로 그 커밋에 합침). 아니면 멈추고 개발자에게 PR 주소와 함께 알린다.
 3. 그다음:
    - 확인만 남았으면: 새 커밋 없이 6 → 7(push할 것 없음 · `gh pr comment`) → 8 → 9 → 10.
    - 고칠 것이 있으면(`check` 실패 · 추가 요청): 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10.
@@ -71,6 +76,7 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 | push가 「범위 밖 변경」으로 멈춤 | 이 브랜치의 커밋에 범위 밖 파일이 들어간 것이다. 먼저 `git fetch origin` 뒤 한 번 더 push해 본다(main이 바뀐 경우). 그래도 멈추면 올리지 말고 작업자에게 「개발자에게 연락해 주세요」 + 브랜치 이름 |
 | push가 「지금 브랜치만」 · 「강제 push」로 멈춤 | 다른 브랜치나 지금 브랜치에 없는 버전을 올리려 했거나 원격 커밋을 덮어쓰려 한 것이다. 7의 명령(`git push origin <적어 둔 전체 SHA>:refs/heads/<지금 브랜치>`)만 쓴다. 원격이 앞서 있으면(다른 곳에서 올림) 작업자에게 묻고 개발자에게 알린다 |
 | PR이 충돌(conflict) | 「이어서 하기」의 「충돌이면」 |
+| 이미 올린 버전에 공개하면 안 될 사진 · 글이 있었음 | 새 커밋으로 빼도 공개 저장소의 PR 기록에 남는다. 병합하지 말고 작업자에게 알린 뒤 개발자에게 PR 주소와 함께 「기록에서 지워야 합니다」라고 요청한다 |
 | 미리보기에 옛 사진이 안 나옴 | `.env.local`에 `NEXT_PUBLIC_MEDIA_BASE_URL=https://media.chungpa21.org`가 있는지 본다(없으면 인계서 1부 7). 미리보기를 다시 띄운다 |
 | HEIC 사진(Windows) | 휴대폰에서 JPG로 보내 달라고 한다(Mac은 `npm run photos`가 바꿔 줌). 도구는 아무것도 만들지 않고 멈추니, JPG를 받아 같은 명령을 다시 |
 | `npm run photos` 실패 | 「저장한 파일은 없습니다」면 오류에 적힌 사진을 빼거나 다시 받아 같은 명령을 다시. 「지우지 못한 파일」 목록이 나오면 그 파일들만 지운 뒤(작업자에게 목록을 보여 주고 승인을 받아) 다시 |
@@ -82,7 +88,7 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 | 주보 | `content/bulletins/YYYY-MM-DD.md` (주일 날짜 — 받은 날짜가 일요일이 아니면 어느 주일 주보인지 먼저 묻는다), `pdf: /bulletins/YYYY-MM-DD.pdf`. 제목은 기존 주보와 같은 모양(최근 파일을 보고 맞춤) | `public/bulletins/YYYY-MM-DD.pdf` |
 | 설교 | `content/sermons/YYYY-MM-DD.md` — 유튜브 주소 · 본문 · 설교자 | 보통 없음(유튜브 표지가 나옴). 표지 사진을 따로 주면 `public/images/sermons/YYYY-MM-DD/` + `thumbnail: { src: …, thumb: … }` |
 | 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/폴더이름/` |
-| 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` | `public/images/albums/폴더이름/` |
+| 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` — 분류 `category`(예배 · 행사 · 수련회 · 선교 · 교육 · 기타)를 작업자가 말하지 않았으면 2에서 함께 묻는다(「행사로 할까요?」처럼 제안해도 된다) | `public/images/albums/폴더이름/` |
 | 일정 | `content/events/` | `public/images/events/폴더이름/` |
 | 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/폴더이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
