@@ -1,7 +1,6 @@
 # 예배 안내(/visit/service-times) 문구 — 머리글 · 섹션 제목 · 하단 방문 안내.
 #   예배 이름 · 시간 · 장소 · 설명 · 특별 예배 목록 자체는 site.yaml(services · specialServices)을 고친다.
 #
-# TODO(이전): 옛 사이트 확인 전 — 머리글 · 하단 안내 문구는 교회 입력 없이 쓴 임시 문구다.
 
 meta:
   title: 예배 안내
@@ -26,7 +25,7 @@ special:
 cta:
   title: 처음 방문하시나요?
   lines:
-    - 미리 방문 신청을 해주시면 담당 사역자가
-    - 편안하게 안내해 드립니다.
+    - 미리 방문 신청을 해 주시면
+    - 교회에서 연락드립니다.
   primary: { label: 방문 신청하기, href: /visit#reservation }
   secondary: { label: 새가족 안내 보기, href: /visit }

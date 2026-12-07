@@ -5,12 +5,12 @@
 #   - icon 값은 정해진 이름만(목록은 content/README.md 「아이콘 이름」).
 #
 # 비전(intro · items)은 옛 사이트 「소개 및 비전」 그림의 글을 옮겼다(2차 이전 m5, 11/28 · 「댄한신학교」 오타만 고침).
-# TODO(이전): 목사 소개 · 약력 · 신앙고백은 교회 입력 없이 쓴 임시 문구다(옛 사이트에 해당 쪽이 없음).
-#   교회 확인 뒤 교체한다.
+# 목사 소개 글(bio) · 인사말(quote) · 신앙고백(beliefs)은 교회가 준 문구가 없어 비워 두었다(12/7 임시 문구 뺌).
+#   교회가 문구를 주면 pastor.bio · pastor.quote({ text, by }) · beliefs({ label, title, intro, items })를 적는다.
 
 meta:
   title: 교회소개
-  description: "{{founded}}년 서울 용산구에서 설립된 {{name}}를 소개합니다. 담임목사 소개, 교회 역사, 비전, 신앙고백을 확인하세요."
+  description: "{{founded}}년 서울 용산구에서 설립된 {{name}}를 소개합니다. 비전, 담임목사, 교회 역사, 교역자를 소개합니다."
   ogDescription: "{{founded}}년 설립의 {{name}}. {{vision}} {{denomination}} 교회입니다."
 
 hero:
@@ -47,43 +47,15 @@ pastor:
   roleLine: 담임목사 · 당회장
   photo: /images/site/pastor.webp   # 옛 사이트 「섬기는 분」 사진(185×219, 작음 — 큰 사진을 받으면 교체)
   bioLabel: 목사 소개
-  bio: >-
-    {{pastor}}님은 하나님의 말씀으로 성도들을 세우고,
-    공동체가 함께 그리스도의 형상을 닮아가도록 이끄시는 담임목사님입니다.
-    “{{vision}}”라는 비전 아래 청파중앙교회를 섬기고 계십니다.
   career:
-    - { label: 학력, value: 신학대학원 졸업 (M.Div.) }
-    - { label: 약력, value: 청파중앙교회 담임목사 }
+    - { label: 부임, value: 2006년 · 5대 담임목사 }
     - { label: 교단, value: "{{denomination}}" }
     - { label: 연락처, value: "{{phone}}" }
-  quote:
-    text: 일어나 함께가자 — 우리는 혼자가 아닙니다. 하나님이 부르신 길 위에서 함께 걸어가는 공동체가 청파중앙교회입니다.
-    by: "{{pastor}}"
 
 history:
   label: 교회 역사
   title: "{{founded}}년부터 지금까지"
   allLabel: 연혁 전체
-
-beliefs:
-  label: 신앙고백
-  title: 우리가 믿는 것
-  intro: >-
-    청파중앙교회는 대한예수교 장로회 신앙고백을 따르며
-    성경의 권위 위에 세워진 교회입니다.
-  items:
-    - title: 성경
-      text: 신구약 66권 성경은 하나님의 말씀으로서 신앙과 행위의 유일한 표준입니다.
-    - title: 삼위일체 하나님
-      text: 하나님은 성부·성자·성령 삼위일체이시며, 영원하시고 전능하신 창조주이십니다.
-    - title: 예수 그리스도
-      text: 예수 그리스도는 하나님의 독생자이시며, 동정녀에게서 나시고 죽으시고 부활하셔서 우리의 구원자가 되셨습니다.
-    - title: 성령
-      text: 성령은 신자 안에 내주하시며 성화의 사역을 이루시고 교회를 세우시는 하나님이십니다.
-    - title: 구원
-      text: 구원은 오직 믿음으로 말미암아 은혜로 받는 것이며, 행위로 얻을 수 없습니다 (엡 2:8-9).
-    - title: 교회와 성례
-      text: 교회는 그리스도의 몸이며, 세례와 성찬은 그리스도께서 제정하신 두 가지 성례입니다.
 
 staff:
   label: 교역자

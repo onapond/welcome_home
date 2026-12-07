@@ -78,22 +78,26 @@ export const aboutSchema = z.strictObject({
     label: text,
     roleLine: text,
     photo: optional(mediaPath),
+    // 소개 글 · 인사말(선택) — 교회가 준 문구만 적는다. 비우면 그 칸이 나오지 않는다.
     bioLabel: text,
-    bio: text,
-    career: z.array(z.strictObject({ label: text, value: text })),
-    quote: z.strictObject({ text, by: text }),
+    bio: optional(text),
+    career: z.array(z.strictObject({ label: text, value: text })).default([]),
+    quote: optional(z.strictObject({ text, by: text })),
   }),
   history: z.strictObject({
     label: text,
     title: text,
     allLabel: text,
   }),
-  beliefs: z.strictObject({
-    label: text,
-    title: text,
-    intro: text,
-    items: z.array(z.strictObject({ title: text, text })),
-  }),
+  // 신앙고백(선택) — 교회가 쓰는 문구를 받으면 적는다. 없으면 섹션이 나오지 않는다.
+  beliefs: optional(
+    z.strictObject({
+      label: text,
+      title: text,
+      intro: text,
+      items: z.array(z.strictObject({ title: text, text })).min(1),
+    }),
+  ),
   staff: sectionLabel,
 });
 
@@ -183,7 +187,7 @@ export const contactSchema = z.strictObject({
     label: text,
     title: text,
     officeHoursLabel: text,
-    officeHours: text,
+    officeHours: optional(text), // 사무실 운영 시간(선택) — 교회 확인 전에는 비워 둔다
   }),
   // 온라인 헌금 안내(선택) — 옛 사이트 「온라인헌금」 쪽. 없으면 칸을 그리지 않는다.
   giving: optional(

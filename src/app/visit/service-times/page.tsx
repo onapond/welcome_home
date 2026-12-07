@@ -63,17 +63,6 @@ function ServiceCard({ service }: { service: Service }) {
           >
             {label}
           </h3>
-          {highlight && (
-            <span
-              className="inline-block mt-0.5 text-xs font-semibold px-2 py-0.5"
-              style={{
-                backgroundColor: "var(--color-accent)",
-                color: "var(--color-dark)",
-              }}
-            >
-              주요 예배
-            </span>
-          )}
         </div>
       </div>
 
@@ -272,7 +261,7 @@ export default function ServiceTimesPage() {
             <Link
               href={page.cta.primary.href}
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:brightness-110 active:scale-95"
-              style={{ backgroundColor: "var(--color-accent)", color: "var(--color-dark)" }}
+              style={{ backgroundColor: "var(--color-white)", color: "var(--color-primary)" }}
             >
               {page.cta.primary.label}
               <ChevronRight className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
