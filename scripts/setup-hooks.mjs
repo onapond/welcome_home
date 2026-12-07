@@ -1,5 +1,5 @@
 // npm "prepare" (runs on npm ci / npm install): turn on the pre-commit content
-// check (.githooks/pre-commit) by pointing core.hooksPath at .githooks — but
+// check and the pre-push scope check (.githooks/) by pointing core.hooksPath at .githooks — but
 // only on a clean setup: core.hooksPath not set yet AND the hooks folder git
 // uses now (normally .git/hooks) is missing or holds nothing but *.sample
 // files. Any other existing hooks setup (or a folder that cannot be read) is
@@ -17,7 +17,7 @@ function git(args) {
 
 function notOnNotice(reason) {
   console.log(
-    `[훅] ${reason} 설정을 바꾸지 않았습니다 — 커밋 전 콘텐츠 검사가 꺼져 있습니다. 이 저장소에서 켜려면(기존 훅 대신 이 저장소의 .githooks 를 씀): git config core.hooksPath .githooks`,
+    `[훅] ${reason} 설정을 바꾸지 않았습니다 — 커밋 · push 전 검사가 꺼져 있습니다. 이 저장소에서 켜려면(기존 훅 대신 이 저장소의 .githooks 를 씀): git config core.hooksPath .githooks`,
   );
 }
 

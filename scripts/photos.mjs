@@ -177,7 +177,14 @@ try {
     return { ...c, name };
   });
 } catch (e) {
-  for (const f of written) fs.rmSync(f, { force: true });
+  const left = [];
+  for (const f of written) {
+    try {
+      fs.rmSync(f, { force: true });
+    } catch {
+      left.push(path.relative(repo, f));
+    }
+  }
   // Remove folders this run created, innermost first, only while empty.
   if (createdFrom) {
     for (let d = outDir; d.length >= createdFrom.length; d = path.dirname(d)) {
@@ -189,7 +196,12 @@ try {
     }
   }
   console.error(e instanceof UserError ? e.message : `사진 변환에 실패했습니다: ${e.message}`);
-  console.error("이번 실행으로 저장한 파일은 없습니다. 문제를 고친 뒤 같은 명령을 다시 실행하세요.");
+  if (left.length === 0) {
+    console.error("이번 실행으로 저장한 파일은 없습니다. 문제를 고친 뒤 같은 명령을 다시 실행하세요.");
+  } else {
+    console.error("이번 실행으로 저장했다가 지우지 못한 파일이 있습니다 — 지운 뒤 다시 실행하세요:");
+    for (const f of left) console.error(`  - ${f}`);
+  }
   process.exitCode = 1;
 } finally {
   fs.rmSync(work, { recursive: true, force: true });

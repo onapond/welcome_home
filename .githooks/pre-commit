@@ -15,16 +15,29 @@ fail() {
 }
 
 # 작업자 브랜치(content/…)에서는 GitHub 범위 검사(scope)와 같은 규칙을 커밋 전에 본다.
-# push 하면 범위 밖 파일도 바로 공개되므로 그 전에 막는다. origin/main 에서 갈라진 뒤의
-# 변경 전체(이번 스테이징 포함)를 보므로, 범위 밖 파일을 원래대로 되돌리는 커밋은 통과한다.
-# 이름 변경은 옛 경로 · 새 경로를 모두 본다(scope.yml 과 같음).
-branch=$(git symbolic-ref --quiet --short HEAD || true)
+# push 하면 범위 밖 파일도 바로 공개되므로 그 전에 막는다(push 직전에도 pre-push 가 한 번 더 본다).
+# origin/main 에서 갈라진 뒤의 변경 전체(이번 스테이징 포함)를 보므로, 범위 밖 파일을 원래대로
+# 되돌리는 커밋은 통과한다. 이름 변경은 옛 경로 · 새 경로를 모두 본다(scope.yml 과 같음).
+. "$(dirname "$0")/scope-check.sh"
+branch=""
+if ref=$(git symbolic-ref --quiet HEAD); then
+  branch=${ref#refs/heads/}
+elif [ $? -ne 1 ]; then # 1 = 브랜치 위가 아님(detached HEAD). 그 밖의 실패는 멈춘다.
+  fail "지금 브랜치를 읽지 못했습니다 (git symbolic-ref 실패)."
+fi
 if [[ "$branch" == content/* ]]; then
-  base=$(git merge-base HEAD origin/main) \
-    || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 커밋해 주세요."
+  # main 을 받아 합치는 중(충돌 풀기)이면, 합친 뒤의 커밋과 main 사이의 갈라진 곳을 기준으로 한다.
+  # (main 쪽에서 들어온 코드 변경은 작업자 변경이 아니다.)
+  if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+    base=$(git merge-base origin/main HEAD MERGE_HEAD) \
+      || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 커밋해 주세요."
+  else
+    base=$(git merge-base origin/main HEAD) \
+      || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 커밋해 주세요."
+  fi
   files=$(git -c core.quotePath=false diff --cached --name-only --no-renames "$base") \
     || fail "스테이징한 변경을 읽지 못했습니다 (git diff 실패)."
-  outside=$(printf '%s\n' "$files" | grep -vE '^(content/|public/images/|public/bulletins/|$)' || true)
+  outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
   if [ -n "$outside" ]; then
     echo "작업자 브랜치($branch)에 콘텐츠 범위 밖 변경이 있습니다:" >&2
     printf '%s\n' "$outside" | sed 's/^/  - /' >&2

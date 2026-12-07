@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# push 직전에 작업자 브랜치(content/…)의 범위를 한 번 더 본다. 공개 저장소라 push 하면 바로 보인다.
+# 커밋 전 훅을 거치지 않은 커밋, 다른 이름으로 올리기(예: content/x:main)도 여기서 막는다.
+# 입력은 한 줄에 「로컬 ref · 로컬 sha · 원격 ref · 원격 sha」(git 문서 githooks 「pre-push」).
+set -euo pipefail
+
+fail() {
+  echo "$1" >&2
+  echo "push를 멈췄습니다." >&2
+  exit 1
+}
+
+. "$(dirname "$0")/scope-check.sh"
+
+while read -r local_ref local_sha remote_ref _remote_sha; do
+  [[ "$local_ref" == refs/heads/content/* || "$remote_ref" == refs/heads/content/* ]] || continue
+  [[ "$local_sha" =~ ^0+$ ]] && continue # 원격 브랜치 지우기
+  [ "$local_ref" = "$remote_ref" ] \
+    || fail "작업자 브랜치는 같은 이름으로만 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
+  base=$(git merge-base origin/main "$local_sha") \
+    || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
+  files=$(git -c core.quotePath=false diff --name-only --no-renames "$base" "$local_sha") \
+    || fail "올릴 변경을 읽지 못했습니다 (git diff 실패)."
+  outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
+  if [ -n "$outside" ]; then
+    echo "작업자 브랜치(${local_ref#refs/heads/})에 콘텐츠 범위 밖 변경이 있습니다:" >&2
+    printf '%s\n' "$outside" | sed 's/^/  - /' >&2
+    fail "content/ · public/images/ · public/bulletins/ 밖의 변경은 개발자 검토가 필요합니다 — 이 브랜치는 올리지 않습니다."
+  fi
+done

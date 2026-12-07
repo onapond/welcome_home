@@ -17,24 +17,28 @@ description: 교회 작업자가 홈페이지 내용을 바꿀 때 — 주보 PD
 ## 시작 점검 — 세션에서 첫 작업 전에 한 번
 
 1. `gh auth status` — 로그인이 풀렸으면 작업자에게 **별도 터미널 창**에서 `gh auth login --hostname github.com --git-protocol https --web`을 하게 한다(코드 입력은 작업자가).
-2. `git config core.hooksPath`가 `.githooks`인지 — 아니면 커밋 전 검사(범위 · 형식)가 꺼진 것이다. 작업하지 말고 `docs/worker-setup.md` 1부 7대로 켠다.
+2. `git config core.hooksPath`가 `.githooks`인지 — 커밋 · push 전 검사(범위 · 형식)가 켜졌다는 뜻이다. 다른 폴더면 개발자가 연결해 둔 경우인지 본다: 그 폴더의 `pre-commit` · `pre-push`가 이 저장소의 `.githooks/pre-commit` · `.githooks/pre-push`를 부르면 된다. 비었거나 부르지 않으면 작업하지 말고 `docs/worker-setup.md` 1부 7대로 한다.
 3. `npm run check:content` — 「Cannot find module」 같은 설치 오류면 `npm ci` 뒤 다시. npm의 `allow-scripts` 경고는 무시한다(`npm approve-scripts`는 하지 않는다 — `package.json`이 바뀐다).
 
 ## 흐름 — 요청 하나(여러 파일이어도) = PR 하나
 
-main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **`scope`**(세 폴더만 바뀌었나, 10초) · **`check`**(타입 · 빌드 · 콘텐츠 형식, 1~2분). 둘 다 통과하면 Claude가 병합한다. 코드 파일이 섞이면 `scope`가 실패해 개발자(onapond)만 병합할 수 있다. 작업자 브랜치(`content/…`)에서는 커밋 전 훅이 같은 범위 규칙을 먼저 본다(push하면 바로 공개되므로).
+main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **`scope`**(세 폴더만 바뀌었나, 10초) · **`check`**(타입 · 빌드 · 콘텐츠 형식, 1~2분). 둘 다 통과하면 Claude가 병합한다. 코드 파일이 섞이면 `scope`가 실패해 개발자(onapond)만 병합할 수 있다. 작업자 브랜치(`content/…`)에서는 커밋 전 · push 전 훅이 같은 범위 규칙을 먼저 본다(push하면 바로 공개되므로).
 
-1. **새 브랜치 — 요청마다**: `git status`로 남은 변경을 본다. 있으면 무엇인지 보여 주고 작업자에게 먼저 묻는다(지우지 않는다). 깨끗하면 `git fetch origin` → `git switch --no-track -c content/날짜-짧은-영문-설명 origin/main` (예: `content/2026-12-14-bulletin`). 지난 PR이 개발자 검토를 기다리는 중이어도 늘 최신 `origin/main`에서 새로 갈라진다. main에서 바로 고치지 않는다.
+1. **새 브랜치 — 요청마다**: `git status`로 남은 변경을 본다. `next-env.d.ts` 한 파일만 바뀌었으면 미리보기가 저절로 바꾼 것이라 `git restore -- next-env.d.ts`로 되돌린다. 그 밖의 변경이 있으면 무엇인지 보여 주고 작업자에게 먼저 묻는다(지우지 않는다). 깨끗하면 `git fetch origin` → `git switch --no-track -c content/날짜-짧은-영문-설명 origin/main` (예: `content/2026-12-14-bulletin`). 지난 PR이 개발자 검토를 기다리는 중이어도 늘 최신 `origin/main`에서 새로 갈라진다. main에서 바로 고치지 않는다.
 2. **파일 받기**: 작업자가 여러 파일(PDF · 사진 · 글)을 한꺼번에 주면 종류별로 나눠 아래 표대로 한 번에 처리한다. 애매한 것(어느 소식 사진인지, 날짜, 제목)은 **한 번에 모아서** 묻는다. 답을 짐작해 채우지 않는다.
 3. **고치기**: 아래 「종류별」 · 「사진」.
 4. **검사**: `npm run check:content` → 「콘텐츠 검사 통과」. 틀리면 한국어 오류가 가리키는 파일 · 항목을 고쳐 다시.
-5. **화면 확인**: `npm run dev`를 백그라운드로 띄우고, 출력의 주소(보통 `http://localhost:3000`)에 바뀐 페이지 경로를 붙여 작업자에게 「이 주소를 브라우저로 열어 확인해 주세요」라고 한다(예: 주보 `/news/bulletin`, 사진첩 `/news/gallery/<파일 이름>`, 홈 `/`). 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 작업자 답(이상 없음 / 고칠 것)을 받고, 고칠 것이 있으면 고쳐 다시 보여 준다. 끝나면 띄운 것을 멈춘다. 작업자가 볼 수 없으면 PR 본문에 「화면 확인 못 함」으로 적는다.
+5. **화면 확인**: `npm run dev`를 백그라운드로 띄우고, 출력의 주소(보통 `http://localhost:3000`)에 바뀐 페이지 경로를 붙여 작업자에게 「이 주소를 브라우저로 열어 확인해 주세요」라고 한다.
+   - 주보: `/news/bulletin`에서 새 주보가 맨 위에 있는지 + 상세 `/news/bulletin/<날짜>`에서 PDF가 맞는 파일로 열리는지.
+   - 사진첩 `/news/gallery/<파일 이름>` · 소식 `/news/<파일 이름>` · 설교 `/sermons/<파일 이름>` · 홈 `/` · 바꾼 페이지.
+   - 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 고칠 것이 있으면 고쳐 다시 보여 준다.
+   - 끝나면 띄운 것을 멈추고, `next-env.d.ts`가 바뀌었으면 `git restore -- next-env.d.ts`.
+   - **작업자가 「이상 없음」이라고 답해야 병합까지 간다.** 볼 수 없거나 답이 없으면 PR만 만들고(본문에 「화면 확인 못 함」) 병합하지 않는다. 작업자에게 「확인한 뒤 병합해 달라고 말해 주세요」라고 한다.
 6. **올리기**: `git add <바꾼 경로>` (세 폴더 안만) → 커밋 `[content] 무엇을 바꿈` → `git push -u origin <브랜치>` → `gh pr create --base main --title "[content] …" --body "<바뀐 것 목록 · 화면 확인 결과(누가 · 어느 페이지), 한국어>"`.
-7. **검사 기다리기**:
-   - `gh pr view <번호> --json headRefOid -q .headRefOid` → 이 값(SHA)을 적어 둔다.
-   - `gh pr checks <번호> --watch --interval 10` (시간 제한 10분으로). 「no checks reported」면 잠시 뒤 다시.
-   - `gh pr checks <번호> --json name,bucket` — **`scope`와 `check` 두 이름이 모두 있고 둘 다 `pass`** 여야 한다. 하나가 아직 목록에 없으면 위 `--watch`를 다시 한다(세 번 넘게 없으면 병합하지 않고 개발자에게).
-8. **병합**: `gh pr merge <번호> --squash --delete-branch --match-head-commit <SHA>` → `git switch main && git pull --ff-only`. SHA가 안 맞는다고 나오면(그사이 새 커밋) 7부터 다시.
+7. **검사 기다리기**: `npm run pr:wait -- <PR 번호>` (시간 제한 11분으로). `scope` · `check` 두 검사가 모두 나와 끝날 때까지 10초마다 보고, 최대 10분 기다린다.
+   - 「두 검사 모두 통과」 + 병합 명령(SHA 포함)이 나오면 8로.
+   - 「검사 실패」면 아래 「막힐 때」. 「10분 안에 … 끝나지 않았습니다」면 병합하지 않고 개발자에게 PR 주소와 함께 알린다.
+8. **병합**: 7이 출력한 명령 그대로 — `gh pr merge <번호> --squash --delete-branch --match-head-commit <SHA>` (검사한 그 버전만 병합된다) → `git switch main && git pull --ff-only`. SHA가 안 맞는다고 나오면(그사이 새 커밋) 7부터 다시.
 9. **알리기**: 「올렸습니다(PR 주소).」 + 아래 「반영」 줄.
 
 **반영(배포)**: 지금은 **개발자가 배포**한다(Vercel 자동 반영 꺼짐 · 2026-12-07). 병합 뒤 작업자에게 「홈페이지에 나타나려면 개발자에게 반영을 요청해 주세요 — PR 주소」라고 알린다. 자동 반영이 켜지면 이 줄을 「병합 뒤 몇 분 안에 https://www.chungpa21.org 에 나타난다 — 해당 페이지를 열어 확인」으로 바꾼다.
@@ -48,7 +52,9 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 | `scope` 실패 | 커밋 전 훅이 같은 것을 막으므로 보통 생기지 않는다. 생기면 `gh pr view <번호> --json files`로 파일을 보여 주고, 병합하지 말고 작업자에게 「개발자 검토가 필요합니다」 + PR 주소 |
 | `check` 실패 | `gh run view <실행 번호> --log-failed`의 마지막 줄들을 읽고 콘텐츠 문제면 고쳐 push. 콘텐츠와 무관하면(코드 · GitHub 장애) 병합하지 말고 개발자에게 PR 주소와 함께 알린다 |
 | push가 거부됨 · 권한 없음 | `gh auth status` 확인 → 로그인 다시(위 시작 점검 1). 그래도 안 되면 초대 수락 여부(`gh api repos/onapond/welcome_home --jq .permissions.push`) — `false`면 개발자에게 초대 요청 |
-| PR이 충돌(conflict) | `git pull origin main`으로 받아 내용 파일의 충돌을 풀고 `check:content` → 커밋 · push |
+| push가 「범위 밖 변경」으로 멈춤 | 이 브랜치의 커밋에 범위 밖 파일이 들어간 것이다. 올리지 말고 작업자에게 「개발자에게 연락해 주세요」 + 브랜치 이름 |
+| PR이 충돌(conflict) | `git fetch origin` → `git merge origin/main` → 내용 파일의 충돌을 풀고 `check:content` → 커밋 · push → 7부터 |
+| 미리보기에 옛 사진이 안 나옴 | `.env.local`에 `NEXT_PUBLIC_MEDIA_BASE_URL=https://media.chungpa21.org`가 있는지 본다(없으면 인계서 1부 7). 미리보기를 다시 띄운다 |
 | HEIC 사진(Windows) | 휴대폰에서 JPG로 보내 달라고 한다(Mac은 `npm run photos`가 바꿔 줌). 도구는 아무것도 만들지 않고 멈추니, JPG를 받아 같은 명령을 다시 |
 | `npm run photos` 실패 | 이번 실행으로 저장한 파일은 없다. 오류에 적힌 사진을 빼거나 다시 받아 같은 명령을 다시 |
 
@@ -92,7 +98,7 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 ## 하지 않는 것
 
 - main에 바로 push · 강제 push · `--no-verify`. 범위 검사를 피하려고 파일을 옮기거나 `.github/`를 고치지 않는다.
-- 검사가 끝나기 전 · 실패한 채로 병합하기.
+- 검사가 끝나기 전 · 실패한 채로 · 작업자 화면 확인 없이 병합하기.
 - 배포(`vercel`) — 개발자가 한다.
 - 교인 개인 연락처 · 주소를 본인 동의 없이 넣기. 미성년자 얼굴이 크게 나오는 사진은 작업자에게 한 번 확인한다.
 - 범위 밖 파일 지우기 · 옮기기. 작업자의 다른 폴더 · 파일 건드리기(받은 사진 원본은 그대로 둔다).
