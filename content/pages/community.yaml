@@ -134,7 +134,7 @@ groups:
       - { label: 문의, value: "{{phone}}" }
 
   - id: groups
-    image: /images/site/community-groups.webp   # 구역장 · 권찰 야유회 단체 사진 (옛 사이트 앨범 2018 「9월 3일 구역장 권찰 야유회」)
+    image: /images/site/community-groups.webp   # 탁자에 둘러앉아 나누는 모습 (옛 사이트 앨범 2019 「2월 리더모임」)
     label: 소그룹
     title: 소그룹 / 구역
     subtitle: 함께 나누는 삶
