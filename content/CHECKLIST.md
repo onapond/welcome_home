@@ -22,11 +22,7 @@
 - [ ] **가3. CU 로고** — 로고 파일(투명 배경 PNG나 SVG)을 받아 넣습니다. 로고는 그대로 쓰고 새로 그리지 않습니다.
   고칠 곳: 파일 `public/images/site/cu-logo.png` → `content/pages/community.yaml` CU 항목(`id: cu`)에 `logo: /images/site/cu-logo.png`
 - [ ] **가4. 청소년부 사진 공개 여부** — 지금은 2026 CU 수련회 단체 사진을 씁니다. 미성년자 얼굴이 나와도 되는지 운영진이 정합니다.
-  비공개로 정하면 다음 위치의 `community-students.webp`를 모두 교체합니다.
-  - 작업자는 `content/pages/community.yaml` 청소년부(`id: students`)의 `image`와 `content/site.yaml`의 `subTopPhotos` 세 항목(`about` 교회소개 · `album` 교회앨범 · `visit` 새가족)의 `image`를 공개 가능한 사진으로 바꿉니다.
-  - 머리 띠 기본 사진도 같은 파일입니다. 개발자에게 `src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK` 교체를 요청합니다.
-  - 그다음 원본 파일 `public/images/site/community-students.webp`를 지웁니다(지우기 전에 위 사용처가 모두 바뀌었는지 `grep -rn community-students content src`로 확인합니다). 파일이 남아 있으면 주소를 직접 열어 볼 수 있습니다.
-  - 반영 뒤 청소년부 본문(`/community#students`), 세 메뉴의 머리 띠, 기본 사진을 쓰는 개인정보 처리방침(`/privacy`)의 머리 띠에서 확인합니다.
+  비공개로 정하면 `content/pages/community.yaml` 청소년부(`id: students`)의 `image`를 공개 가능한 사진으로 바꾸고, 원본 `public/images/site/community-students.webp`를 지웁니다(지우기 전에 `grep -rn community-students content src`로 다른 사용처가 없는지 확인). 머리 띠 사진은 12/7에 어른 사진으로 바꿔 이 파일을 더 쓰지 않습니다.
 
 ### 새가족 · 예배 안내
 

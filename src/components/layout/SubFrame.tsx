@@ -11,7 +11,7 @@ import { NAV_ITEMS, navLocate, type DetailLists, type NavChild } from "@/lib/nav
 import { useLocationHash } from "@/lib/use-location-hash";
 
 /** 머리 띠의 기본 사진 — content/site.yaml subTopPhotos에 그 메뉴가 없을 때(메뉴 밖 페이지 포함). */
-const SUB_TOP_FALLBACK = { src: "/images/site/community-students.webp", y: 53 };
+const SUB_TOP_FALLBACK = { src: "/images/site/band-outing.webp", y: 68 };
 
 /**
  * 홈을 뺀 모든 페이지의 공통 틀:
