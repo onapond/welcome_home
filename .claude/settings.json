@@ -2,6 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(git status:*)",
+      "Bash(git config core.hooksPath)",
+      "Bash(git config --get core.hooksPath)",
+      "Bash(git rev-parse --git-path hooks)",
       "Bash(git switch:*)",
       "Bash(git pull:*)",
       "Bash(git fetch:*)",
@@ -20,7 +23,9 @@
       "Bash(npm run photos:*)",
       "Bash(npm run dev)",
       "Bash(npm run pr:wait:*)",
+      "Bash(npm run preview:check:*)",
       "Bash(gh auth status:*)",
+      "Bash(gh api repos/onapond/welcome_home --jq .permissions.push)",
       "Bash(gh pr create:*)",
       "Bash(gh pr view:*)",
       "Bash(gh pr list:*)",

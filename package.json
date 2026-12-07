@@ -10,6 +10,7 @@
     "check:content": "node scripts/check-content.mjs",
     "photos": "node scripts/photos.mjs",
     "pr:wait": "node scripts/pr-wait.mjs",
+    "preview:check": "node scripts/preview-check.mjs",
     "prepare": "node scripts/setup-hooks.mjs"
   },
   "dependencies": {
