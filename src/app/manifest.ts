@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "ko",
     start_url: "/",
     display: "browser",
-    theme_color: "#2B3A8C",
+    theme_color: "#283891", // globals.css --color-primary
     background_color: "#FFFFFF",
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png", purpose: "any" },

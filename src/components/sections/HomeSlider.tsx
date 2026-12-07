@@ -72,7 +72,7 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
 
   return (
     <section
-      aria-roledescription="carousel"
+      aria-roledescription="넘김 사진"
       aria-label="교회 사진"
       className="relative h-[clamp(280px,32vw,520px)] w-full overflow-hidden bg-dark"
       onMouseEnter={() => setHovered(true)}

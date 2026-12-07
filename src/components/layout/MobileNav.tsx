@@ -189,7 +189,7 @@ export default function MobileNav({ isOpen, onClose, returnFocusRef, detailLists
                   aria-expanded={open}
                   aria-controls={panelId}
                   onClick={() => setPicked(open ? null : item.label)}
-                  className="flex w-full items-center justify-between pb-3 pt-4 text-left text-[22px] font-semibold text-[#eeeeee]"
+                  className="flex w-full items-center justify-between pb-3 pt-4 text-left text-[22px] font-semibold text-bg-warm"
                 >
                   {item.label}
                   <ChevronDown

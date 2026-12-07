@@ -11,8 +11,8 @@ import { bodyImageUrls, imageUrlKey } from "@/lib/content/body";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { mediaUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
-import { NEWCOMER_CATEGORY } from "@/lib/content/schema";
-import { NEWCOMER_LIST } from "@/lib/detail-lists";
+import { getDetailLists } from "@/lib/detail-lists";
+import { navLocate } from "@/lib/nav";
 
 export const dynamicParams = false;
 
@@ -46,9 +46,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
     (img) => !drawn.has(imageUrlKey(img.src)) && !(img.thumb && drawn.has(imageUrlKey(img.thumb))),
   );
 
-  // 새가족소개 글은 새가족소개 목록 소속(경로 막대 · 옆 메뉴도 같은 판정 — lib/detail-lists.ts)
-  const list =
-    n.category === NEWCOMER_CATEGORY ? { name: "새가족소개", path: NEWCOMER_LIST } : { name: "소식", path: "/news" };
+  // 소속 목록(소식 · 새가족소개)과 그 이름은 경로 막대 · 옆 메뉴와 같은 판정으로 — lib/nav.ts navLocate
+  const here = navLocate(`/news/${n.id}`, { detailLists: getDetailLists() });
+  const list = here ? { name: here.child.label, path: here.child.href } : { name: "소식", path: "/news" };
 
   return (
     <main>

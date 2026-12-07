@@ -138,8 +138,11 @@ def main() -> None:
         "   One file per weight and unicode-range slice: browsers fetch only the slices a page uses. */",
     ]
     for weight, number, range_text in rules:
+        # 제목(굵게 700)은 대체 글꼴로 먼저 보였다가 크기가 바뀌지 않게 block, 본문(500)은 바로 보이게 swap
+        # (11/28 「제목 글꼴만 font-display:block」을 한 글꼴에 옮긴 것).
+        display = "block" if weight == 700 else "swap"
         css.append(
-            f'@font-face{{font-family:"{FAMILY}";font-style:normal;font-weight:{weight};font-display:swap;'
+            f'@font-face{{font-family:"{FAMILY}";font-style:normal;font-weight:{weight};font-display:{display};'
             f'src:url({base}/chungpa-sans-{weight}-{number}.woff2) format("woff2");unicode-range:{range_text}}}'
         )
     CSS_FILE.write_text("\n".join(css) + "\n", encoding="utf-8")

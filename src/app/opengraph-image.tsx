@@ -18,8 +18,8 @@ export const contentType = "image/png";
 
 const ASSET_DIR = path.join(process.cwd(), "src", "assets", "og");
 
-const NAVY = "#2B3A8C";
-const SKY = "#6EC6E6";
+const NAVY = "#283891"; // globals.css --color-primary (next/og cannot read CSS variables)
+const SKY = "#57B7DF"; // --color-secondary
 const SKY_LIGHT = "#8FD7EF";
 const GOLD = "#D4A843";
 

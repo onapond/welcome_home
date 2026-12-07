@@ -33,7 +33,7 @@ export function chipStyle(active: boolean): CSSProperties {
     cursor: "pointer",
     backgroundColor: active ? "var(--color-primary)" : "var(--color-white)",
     color: active ? "var(--color-white)" : "var(--color-dark)",
-    border: `1px solid ${active ? "var(--color-primary)" : "#cccccc"}`,
+    border: `1px solid ${active ? "var(--color-primary)" : "var(--color-line-strong)"}`,
   };
 }
 
