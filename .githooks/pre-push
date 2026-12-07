@@ -23,7 +23,16 @@ zero='^0+$'
 while read -r local_ref local_sha remote_ref remote_sha; do
   if [[ "$cur" == content/* ]]; then
     # 작업자 브랜치에서는 지금 브랜치 하나만, 같은 이름으로 올린다(다른 브랜치 · 태그 · 지우기는 함께 올리지 않음).
-    [ "$local_ref" = "refs/heads/$cur" ] && [ "$remote_ref" = "refs/heads/$cur" ] \
+    # 작업자가 확인한 버전을 그대로 올리는 `git push origin <SHA>:refs/heads/<지금 브랜치>`도 받는다
+    # (그때 로컬 ref 자리에 SHA가 온다) — 지금 브랜치에 들어 있는 버전일 때만.
+    if [ "$local_ref" = "$local_sha" ] && ! [[ "$local_sha" =~ $zero ]]; then
+      git merge-base --is-ancestor "$local_sha" HEAD 2>/dev/null \
+        || fail "작업자 브랜치에서는 지금 브랜치($cur)에 있는 버전만 올립니다: ${local_sha:0:7}"
+    else
+      [ "$local_ref" = "refs/heads/$cur" ] \
+        || fail "작업자 브랜치에서는 지금 브랜치($cur)만 같은 이름으로 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
+    fi
+    [ "$remote_ref" = "refs/heads/$cur" ] \
       || fail "작업자 브랜치에서는 지금 브랜치($cur)만 같은 이름으로 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
   elif [[ "$local_ref" != refs/heads/content/* && "$remote_ref" != refs/heads/content/* ]]; then
     continue
@@ -62,18 +71,15 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     || fail "올릴 커밋 목록을 읽지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
   for c in $commits; do
     read -r -a parents <<<"$(git rev-list --parents -n 1 "$c")"
-    against=""
     if [ "${#parents[@]}" -gt 2 ]; then
-      # 합치기 커밋: main 쪽 부모와 비교한다 — main 변경은 빼고, 작업자 쪽에 남긴 옛 코드는 잡는다.
-      for p in "${parents[@]:1}"; do
-        if git merge-base --is-ancestor "$p" origin/main; then against=$p; break; fi
-      done
-    fi
-    if [ -n "$against" ]; then
+      # 합치기 커밋: 이 커밋과 main이 갈라진 곳(이 커밋에 들어 있는 가장 새 main)에 대조한다.
+      # 합쳐 들어온 main 변경은 빠지고, 어느 부모에서 왔든 옛 코드 · 다른 브랜치 코드는 잡힌다.
+      against=$(git merge-base "$c" origin/main) \
+        || fail "커밋 $c 와 origin/main 이 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
       files=$(git -c core.quotePath=false diff --name-only --no-renames "$against" "$c")
     else
-      # 보통 커밋은 부모와, main 쪽 부모가 없는 합치기는 「모든 부모와 다른 파일」(-c)을 본다.
-      files=$(git -c core.quotePath=false diff-tree -r -c --root --no-commit-id --name-only --no-renames "$c")
+      # 보통 커밋은 부모와 비교한다(중간에 넣었다 지운 파일도 잡힌다).
+      files=$(git -c core.quotePath=false diff-tree -r --root --no-commit-id --name-only --no-renames "$c")
     fi || fail "커밋 $c 의 변경을 읽지 못했습니다 (git diff 실패)."
     outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
     [ -z "$outside" ] || report "커밋 $(git log -1 --format='%h %s' "$c")" "$outside"
