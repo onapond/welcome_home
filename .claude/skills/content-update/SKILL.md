@@ -30,15 +30,16 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 2. **파일 받기**: 작업자가 여러 파일(PDF · 사진 · 글)을 한꺼번에 주면 종류별로 나눠 아래 표대로 한 번에 처리한다. 애매한 것(어느 소식 사진인지, 날짜, 제목)은 **한 번에 모아서** 묻는다. 답을 짐작해 채우지 않는다.
 3. **고치기**: 아래 「종류별」 · 「사진」.
 4. **검사**: `npm run check:content` → 「콘텐츠 검사 통과」. 틀리면 한국어 오류가 가리키는 파일 · 항목을 고쳐 다시.
-5. **커밋(아직 올리지 않음)**: `git add <바꾼 경로>` (세 폴더 안만) → 커밋. 커밋한 그대로를 보여 주고 그 커밋만 올려야 확인한 것과 올리는 것이 같다.
-   - 올리지 않은 이 작업의 커밋이 없으면 새 커밋: `git commit -m "[content] 무엇을 바꿈"`.
-   - **이미 커밋했지만 아직 올리지 않았으면 그 커밋에 합친다**: `git commit --amend --no-edit`(설명이 달라졌으면 `--amend -m "[content] …"`). 새 커밋을 쌓으면 앞 버전(예: 빼기로 한 사진)도 같이 올라가 공개 저장소 기록에 남는다.
-   - 올렸는지는 `git log --oneline origin/<브랜치>..HEAD`로 본다: 「unknown revision」 오류 = 한 번도 올리지 않은 브랜치(합친다) · 줄이 나옴 = 그 커밋이 올리지 않은 것(합친다) · 빈 출력 = 모두 올린 것(새 커밋).
+5. **커밋(아직 올리지 않음)**: `git add <바꾼 경로>` (세 폴더 안만) → 커밋. 커밋한 그대로를 보여 주고 그 커밋만 올려야 확인한 것과 올리는 것이 같다. **올리지 않은 이 작업의 커밋은 늘 하나로 둔다** — 쌓아 두면 앞 버전(예: 빼기로 한 사진)도 같이 올라가 공개 저장소 기록에 남는다.
+   - 먼저 올리지 않은 커밋을 센다. 이 브랜치를 올린 적이 있으면(`git log -1 --format=%H origin/<브랜치>`가 SHA를 냄) `git log --oneline origin/<브랜치>..HEAD`, 올린 적이 없으면(같은 명령이 「unknown revision」 오류) `git log --oneline origin/main..HEAD`. 나온 줄 수가 올리지 않은 커밋 수다.
+   - **0줄** → 새 커밋: `git commit -m "[content] 무엇을 바꿈"`.
+   - **1줄** → 그 커밋에 합친다: `git commit --amend --no-edit`(설명이 달라졌으면 `git commit --amend -m "[content] …"`).
+   - **2줄 이상** → 한 커밋으로 모은다: 올린 적이 있으면 `git reset --soft origin/<브랜치>`, 없으면 `git reset --soft HEAD~<줄 수>` → `git commit -m "[content] …"`(파일 내용은 그대로, 커밋만 하나로). 그 줄 중에 합치기 커밋(`Merge …`)이 있으면 모으지 말고 멈추고 개발자에게 브랜치 이름과 함께 알린다.
 6. **화면 확인** — 6에 들어올 때마다(처음 · 고친 뒤 · 충돌 푼 뒤 · 이어서 하기) 먼저 `git status`가 깨끗한지 본다. 커밋 안 한 변경이 있으면 1처럼 확인하고 4 → 5부터. 깨끗하면 `git log -1 --format=%H`의 **전체 SHA를 보여 줄 버전으로 적는다**(이전에 적은 값은 버린다).
    - `npm run dev`를 백그라운드로 띄운다. 출력의 주소(보통 `http://localhost:3000`)가 나오면 `npm run preview:check -- <바뀐 경로들>`로 200이 나오는지 먼저 본다. 넣는 것은 파일 경로가 아니라 아래의 **페이지 주소 경로**다(예: `npm run preview:check -- /news/bulletin /news/bulletin/2026-12-06 /bulletins/2026-12-06.pdf`, 주소가 3000이 아니면 `--base http://localhost:<번호>`). 그다음 작업자에게 주소를 주며 「브라우저로 열어 확인해 주세요」라고 한다.
    - 주보: `/news/bulletin`에서 새 주보가 맨 위에 있는지 + 상세 `/news/bulletin/<날짜>`에서 PDF(`/bulletins/<날짜>.pdf`)가 맞는 파일로 열리는지.
    - 사진첩 `/news/gallery/<파일 이름>` · 소식 `/news/<파일 이름>` · 설교 `/sermons/<파일 이름>` · 홈 `/` · 바꾼 페이지.
-   - 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 고칠 것이 있으면 미리보기를 멈추고 고친 뒤 4 → 5(아직 올리지 않았으면 같은 커밋에 합침) → 6(커밋이 바뀌었으니 새 버전).
+   - 사진은 방향 · 잘림 · 어느 사진인지, 글은 오타 · 줄바꿈을 본다. 고칠 것이 있으면 미리보기를 멈추고 고친 뒤 4 → 5(올리지 않은 커밋이 있으면 거기에 합침) → 6(커밋이 바뀌었으니 새 버전).
    - 끝나면 띄운 것을 멈추고, `next-env.d.ts`가 바뀌었으면 1과 같이 확인해 되돌린다. 그다음 `git status`가 깨끗하고 `git log -1 --format=%H`가 적어 둔 보여 줄 버전과 같은지 본다. 다르면 6부터 다시.
    - 작업자가 「이상 없음」이라고 답하면 적어 둔 SHA가 **확인한 버전**이다. **확인한 버전만 올리고 병합한다.**
    - 볼 수 없거나 답이 없으면 7에서 보여 줄 버전을 올리고 「화면 확인 못 함 · 올린 버전 SHA 앞 7자리」를 남긴 뒤(새 PR이면 본문, 이미 PR이 있으면 `gh pr comment`) **거기서 끝낸다** — 8 · 9로 가지 않는다. 작업자에게 「확인하실 때 이 PR을 말해 주세요」라고 한다(아래 「이어서 하기」).
@@ -54,9 +55,9 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 **이어서 하기 — 이미 PR이 있는 작업**(화면 확인 못 함 · 검사 실패 · 충돌 · 추가 요청 · SHA 다름):
 
 1. **맞는 PR인지 먼저**: 번호를 모르면 `gh pr list --state open`에서 `content/…` 것을 보여 주고 고르게 한다. `gh pr view <번호> --json state,baseRefName,headRefName,headRefOid,isCrossRepository,title,url`로 `OPEN` · 기준 `main` · 브랜치 `content/…` · 같은 저장소(`isCrossRepository` = false)인지 본다. 하나라도 아니면 멈춘다. 맞으면 제목 · 주소를 작업자에게 보여 주고 「이 작업이 맞나요?」라고 확인받는다.
-2. **PR의 지금 버전으로**: 1(새 브랜치)처럼 남은 변경을 확인 → `git fetch origin` → `git switch <headRefName>` → `git merge --ff-only origin/<headRefName>`. 합치기가 실패하면 이 컴퓨터와 PR이 갈라진 것이다 — 멈추고 개발자에게 PR 주소와 함께 알린다. 먼저 `git log -1 --format=%H origin/<headRefName>`이 `headRefOid`와 같은지 본다(다르면 그사이 PR이 바뀐 것 — 1부터 다시).
+2. **PR의 지금 버전으로**: 1(새 브랜치)처럼 남은 변경을 확인 → `git fetch origin` → `git log -1 --format=%H origin/<headRefName>`이 `headRefOid`와 같은지 본다(다르면 그사이 PR이 바뀐 것 — 1부터 다시) → `git switch <headRefName>` → `git merge --ff-only origin/<headRefName>`. 이 합치기가 실패하면 이 컴퓨터와 PR이 갈라진 것이다 — 멈추고 개발자에게 PR 주소와 함께 알린다.
    - `git log -1 --format=%H`(이 컴퓨터의 지금 버전)도 `headRefOid`와 같으면 3으로.
-   - 다르면 지난번에 커밋하고 올리기 전에 끊긴 것이다: `git log --oneline origin/<headRefName>..HEAD`(올리지 않은 커밋) · `git diff --stat origin/<headRefName> HEAD`(바뀐 파일)를 보여 주고 「지난번에 고치던 것이 맞나요?」라고 묻는다. 맞으면 6부터(화면 확인 → 7에서 올림 · 그 뒤 다시 고치면 5대로 그 커밋에 합침). 아니면 멈추고 개발자에게 PR 주소와 함께 알린다.
+   - 다르면 지난번에 커밋하고 올리기 전에 끊긴 것이다: `git log --oneline origin/<headRefName>..HEAD`(올리지 않은 커밋) · `git diff --stat origin/<headRefName> HEAD`(바뀐 파일)를 보여 주고 「지난번에 고치던 것이 맞나요?」라고 묻는다. 아니면 멈추고 개발자에게 PR 주소와 함께 알린다. 맞으면 올리지 않은 커밋이 하나면 6부터, 둘 이상이면 5의 「2줄 이상」대로 하나로 모은 뒤 6부터(그 뒤 다시 고치면 5대로).
 3. 그다음:
    - 확인만 남았으면: 새 커밋 없이 6 → 7(push할 것 없음 · `gh pr comment`) → 8 → 9 → 10.
    - 고칠 것이 있으면(`check` 실패 · 추가 요청): 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10.
