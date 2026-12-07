@@ -9,12 +9,14 @@
       "Bash(git log:*)",
       "Bash(git branch:*)",
       "Bash(git add:*)",
+      "Bash(git restore --staged:*)",
       "Bash(git commit:*)",
-      "Bash(git push -u origin content/:*)",
-      "Bash(git push origin content/:*)",
+      "Bash(git push -u origin content/*)",
+      "Bash(git push origin content/*)",
       "Bash(npm ci)",
       "Bash(npm run check:content)",
       "Bash(npm run photos:*)",
+      "Bash(npm run dev)",
       "Bash(gh auth status:*)",
       "Bash(gh pr create:*)",
       "Bash(gh pr view:*)",
@@ -25,6 +27,12 @@
       "Edit(content/**)",
       "Edit(public/images/**)",
       "Edit(public/bulletins/**)"
+    ],
+    "deny": [
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n*)",
+      "Bash(git commit * -n*)",
+      "Bash(git push *--no-verify*)"
     ]
   }
 }

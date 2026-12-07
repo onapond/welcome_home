@@ -33,9 +33,12 @@ Claude가 나머지를 한다. 파일 정리, 사진 줄이기, 검사, GitHub�
 - 이 문서 밖의 프로그램은 설치하지 않는다. 작업자의 다른 폴더 · 설정은 건드리지 않는다.
 - 끝나면 8의 마무리 안내를 그대로 전한다.
 
-## 1. 운영체제 확인
+## 1. 운영체제 · 셸 확인
 
-`uname -s`로 확인한다(Mac = `Darwin`). 실패하면 Windows(PowerShell)로 보고, 아래에서 맞는 명령을 쓴다.
+`uname -s`로 확인한다.
+- `Darwin` = Mac.
+- `MINGW…` · `MSYS…` · `CYGWIN…` = Windows의 Git Bash(Windows Claude Code의 기본 셸). 명령은 bash 문법, 경로는 `~/Documents`.
+- 명령이 없다고 나오면 = Windows PowerShell. 경로는 `$HOME\Documents`.
 
 ## 2. 프로그램 설치 — git · Node.js 24 · GitHub CLI(gh)
 
@@ -69,7 +72,7 @@ Claude가 나머지를 한다. 파일 정리, 사진 줄이기, 검사, GitHub�
 
 ## 5. 저장소 받기
 
-- 위치는 작업자 문서 폴더 아래 `welcome_home`이다(Mac `~/Documents/welcome_home`, Windows `%USERPROFILE%\Documents\welcome_home`). 이미 있으면 그 폴더에서 `git pull`만 한다.
+- 위치는 작업자 문서 폴더 아래 `welcome_home`이다(Mac · Git Bash `~/Documents/welcome_home`, PowerShell `$HOME\Documents\welcome_home`). 이미 있으면 그 폴더에서 `git pull`만 한다.
 - `gh repo clone onapond/welcome_home <위치>`
 
 ## 6. 커밋 이름 — 개인 메일을 드러내지 않게
@@ -84,7 +87,11 @@ git config user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.githu
 
 ## 7. 준비 · 확인
 
-- `npm ci` — 설치와 함께 커밋 전 콘텐츠 검사가 켜지고, 사진 변환 도구(sharp)도 깔린다. 「검사가 꺼져 있다」는 안내가 나오면 `git config core.hooksPath .githooks`.
+- `npm ci` — 설치와 함께 커밋 전 검사(범위 · 콘텐츠 형식)가 켜지고, 사진 변환 도구(sharp)도 깔린다. npm이 `allow-scripts` 경고를 내도 괜찮다(`npm approve-scripts`는 하지 않는다 — `package.json`이 바뀐다).
+- `git config core.hooksPath` → `.githooks`면 검사가 켜진 것이다. 비어 있고 `npm ci`가 「검사가 꺼져 있습니다」라고 했으면, 이 컴퓨터에 원래 있던 훅을 끄지 않게 먼저 본다.
+  - `git config --show-origin --get-all core.hooksPath`와 지금 훅 폴더(`git rev-parse --git-path hooks`)의 파일을 확인한다.
+  - 설정이 없고 훅 폴더가 비었거나 `*.sample`뿐이면 `git config core.hooksPath .githooks`.
+  - 다른 훅이 있으면 바꾸지 말고 멈춘다. 작업자에게 「개발자에게 연락해 주세요 — 이 컴퓨터에 다른 커밋 훅이 있습니다」라고 전한다. 검사가 꺼진 채로는 작업하지 않는다.
 - `npm run check:content` → 「콘텐츠 검사 통과」
 - `npm run photos` → 사용법 안내가 나오면 사진 도구 준비 끝(사진 없이 실행하면 안내만 나온다).
 
@@ -95,8 +102,10 @@ git config user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.githu
 - **매번 Claude Code를 `welcome_home` 폴더에서 연다.**
   - 데스크톱 앱: 새 대화에서 폴더 선택 → 문서 → `welcome_home`.
   - 터미널: Mac `cd ~/Documents/welcome_home && claude`, Windows `cd $HOME\Documents\welcome_home; claude`.
+- **처음 열 때 「이 폴더를 신뢰하시겠습니까(Trust)」가 나오면 「예」.** 신뢰하지 않으면 아래 미리 허용한 명령도 하나하나 다시 묻는다.
 - 그다음 말로 시킨다(맨 위 예시). 여러 파일을 한꺼번에 줘도 된다.
-- 허용 질문: 콘텐츠 작업에 쓰는 명령(검사 · 사진 변환 · GitHub 올리기)은 미리 허용해 두었다(`.claude/settings.json`). 그 밖의 것(파일 복사 등)은 처음에 허용을 물을 수 있다. 내용을 읽어 보고 「허용」하면 된다.
+- 허용 질문: 콘텐츠 작업에 쓰는 명령(검사 · 사진 변환 · 미리보기 · GitHub 올리기)은 미리 허용해 두었다(`.claude/settings.json`). 받은 파일(주보 PDF · 로고)을 홈페이지 폴더로 복사할 때는 매번 묻는다. 복사할 곳이 `public/bulletins/` 또는 `public/images/` 인지 보고 「이번만 허용」을 누른다. 「다시 묻지 않기」는 고르지 않는다(다른 폴더로 복사하는 것까지 허용된다).
+- 올리기 전에 Claude가 `http://localhost:3000/...` 주소를 주며 확인을 부탁한다. 이 주소는 이 컴퓨터에서만 열리는 미리보기다. 브라우저로 열어 사진 · 글이 맞는지 보고 「이상 없음」 또는 고칠 점을 말한다.
 - 화면 모양 · 기능을 바꾸는 일은 Claude가 「개발자에게 요청할 일」이라고 알려 준다.
 - 홈페이지 화면에 나타나는 것(배포)은 지금은 개발자가 한다. 3부 「반영」 참고.
 
@@ -114,27 +123,29 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 파일 이름 짓기 · 제자리에 놓기 | 여러 사진 중 어느 것이 어느 글 것인지 |
 | 사진 줄이기(webp) · 위치 정보 지우기 | 홈 첫 화면에 쓸 사진이 작을 때 더 큰 원본 |
 | 검사 · 고치기 · GitHub에 올리기(PR) | 미성년자 얼굴이 크게 나온 사진을 올려도 되는지 |
+| 미리보기 띄우기 | 미리보기 주소를 열어 사진 · 글이 맞는지 |
 | 검사 통과 확인 뒤 병합 | 이미 고쳐 둔 다른 변경이 남아 있을 때 처리 |
 
 ## 올리는 순서 — 요청 하나 = PR 하나
 
-1. **시작 점검**(세션 첫 작업 때): GitHub 로그인 확인 → 남은 변경 확인 → `main` 최신으로 받기 → 필요하면 `npm ci`.
-2. **브랜치** — `content/날짜-짧은-영문-설명` (예: `content/2026-12-14-bulletin`). `main`에서 바로 고치지 않는다.
+1. **시작 점검**(세션 첫 작업 때): GitHub 로그인 · 커밋 전 검사가 켜졌는지(`core.hooksPath` = `.githooks`) · `npm run check:content`가 도는지(설치 오류면 `npm ci`).
+2. **새 브랜치 — 요청마다**: 남은 변경이 있으면 작업자에게 먼저 묻는다. 깨끗하면 최신 `origin/main`에서 `content/날짜-짧은-영문-설명`(예: `content/2026-12-14-bulletin`)을 만든다. 지난 PR이 개발자 검토를 기다려도 새 요청은 따로 갈라진다. `main`에서 바로 고치지 않는다.
 3. **고치기** — 여러 파일(PDF · 사진 · 글)을 한꺼번에 줘도 종류별로 나눠 한 번에 처리한다.
-4. **검사** — `npm run check:content` 통과. 커밋할 때도 같은 검사가 자동으로 돈다.
-5. **올리기** — 커밋 `[content] 무엇을 바꿈` → 브랜치 push → PR.
-6. **GitHub 검사 두 개**를 기다린다.
+4. **검사** — `npm run check:content` 통과. 커밋할 때도 같은 검사가 자동으로 돌고, 작업자 브랜치에서는 세 폴더 밖 변경도 커밋 전에 막는다(push하면 바로 공개되므로).
+5. **화면 확인** — 미리보기(`npm run dev`)를 띄워 작업자가 바뀐 페이지를 브라우저로 본다. 결과(누가 · 어느 페이지)를 PR 본문에 적는다. 볼 수 없으면 「화면 확인 못 함」으로 적는다.
+6. **올리기** — 커밋 `[content] 무엇을 바꿈` → 브랜치 push → PR.
+7. **GitHub 검사 두 개**를 기다린다. 두 이름이 모두 나오고 둘 다 통과해야 한다.
    - `scope`(10초): 세 폴더만 바뀌었는지 본다. 코드가 섞이면 실패하고, 개발자만 병합할 수 있다.
    - `check`(1~2분): 빌드 · 형식을 본다.
-7. **병합** — 둘 다 통과하면 Claude가 병합한다(`--squash`, 브랜치 자동 삭제).
-8. **반영** — 3부 「반영」.
+8. **병합** — Claude가 병합한다(`--squash`, 브랜치 자동 삭제). 검사한 그 버전만 병합되게 `--match-head-commit`으로 확인한다.
+9. **반영** — 3부 「반영」.
 
 ## 종류별 파일 위치
 
 | 할 일 | 글 파일 | 사진 · PDF 놓는 곳 |
 |---|---|---|
 | 주보 | `content/bulletins/YYYY-MM-DD.md` (주일 날짜), 안에 `pdf: /bulletins/YYYY-MM-DD.pdf` | `public/bulletins/YYYY-MM-DD.pdf` |
-| 설교 | `content/sermons/YYYY-MM-DD.md` — 유튜브 주소 · 본문 · 설교자 | 없음 |
+| 설교 | `content/sermons/YYYY-MM-DD.md` — 유튜브 주소 · 본문 · 설교자 | 보통 없음(유튜브 표지가 나옴). 표지 사진을 따로 주면 `public/images/sermons/YYYY-MM-DD/` + `thumbnail: { src: …, thumb: … }` |
 | 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/폴더이름/` |
 | 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` | `public/images/albums/폴더이름/` |
 | 일정 | `content/events/` | `public/images/events/폴더이름/` |
@@ -165,7 +176,9 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 증상 | 처리 |
 |---|---|
 | 콘텐츠 검사 실패 | 한국어 오류가 가리키는 파일 · 항목을 고쳐 다시 검사 |
-| `scope` 실패 | 실수로 들어간 범위 밖 파일이면 빼고 다시 올림. 코드가 바뀌어야 하는 일이면 「개발자 검토 필요」 + PR 주소 |
+| 커밋이 「범위 밖 변경」으로 멈춤 | 그 파일을 커밋에서 뺀다(내용은 그대로). 실수로 바꾼 것이면 작업자에게 묻고 되돌린다. 코드가 바뀌어야 하는 일이면 개발자에게 |
+| `scope` 실패 | 커밋 전 검사가 막으므로 보통 생기지 않는다. 생기면 병합하지 않고 「개발자 검토 필요」 + PR 주소 |
+| 사진 변환 실패 | 저장된 것은 없다. 오류에 적힌 사진을 빼거나 다시 받아 같은 명령을 다시 |
 | `check` 실패 | 실패 기록을 읽고 콘텐츠 문제면 고쳐 다시 올림. 콘텐츠와 무관하면 병합하지 않고 개발자에게 알림 |
 | push 거부 · 권한 없음 | GitHub 다시 로그인(1부 3) → 그래도 안 되면 초대 확인(1부 4) |
 | PR 충돌 | 최신 `main`을 받아 글 파일의 충돌을 풀고 다시 검사 · 올림 |
