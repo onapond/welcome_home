@@ -51,7 +51,9 @@ export default function ContactClient({
     ...(fax ? [{ Icon: Mail, label: "팩스", value: fax }] : []),
     ...(email ? [{ Icon: Mail, label: "이메일", value: email, href: `mailto:${email}` }] : []),
     { Icon: MapPin, label: "주소", value: address, href: mapUrl },
-    { Icon: Clock, label: page.info.officeHoursLabel, value: page.info.officeHours },
+    ...(page.info.officeHours
+      ? [{ Icon: Clock, label: page.info.officeHoursLabel, value: page.info.officeHours }]
+      : []),
   ];
 
   const [form, setForm] = useState(EMPTY_CONTACT_FORM);

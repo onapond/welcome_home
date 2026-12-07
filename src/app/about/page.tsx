@@ -43,6 +43,7 @@ export default function AboutPage() {
     .filter((e) => e.highlight)
     .sort((a, b) => a.date.localeCompare(b.date));
   const decades = groupHistoryByDecade(history);
+  const beliefs = page.beliefs;
 
   return (
     <main>
@@ -142,6 +143,7 @@ export default function AboutPage() {
 
             {/* Bio */}
             <div className="flex flex-col gap-5 pt-6 lg:pt-0">
+              {page.pastor.bio && (
               <div>
                 <p
                   className="text-xs font-semibold mb-3"
@@ -153,8 +155,10 @@ export default function AboutPage() {
                   {page.pastor.bio}
                 </p>
               </div>
+              )}
 
               {/* Career */}
+              {page.pastor.career.length > 0 && (
               <ul className="flex flex-col gap-3">
                 {page.pastor.career.map(({ label, value }) => (
                   <li key={label} className="flex items-start gap-3">
@@ -170,7 +174,9 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
+              )}
 
+              {page.pastor.quote && (
               <blockquote
                 className="border-l-4 pl-4 italic"
                 style={{
@@ -185,6 +191,7 @@ export default function AboutPage() {
                   — {page.pastor.quote.by}
                 </footer>
               </blockquote>
+              )}
             </div>
           </div>
         </div>
@@ -228,21 +235,12 @@ export default function AboutPage() {
 
                   {/* Right: content */}
                   <div className="pb-8 flex-1">
-                    <div className="flex items-baseline gap-3 mb-1.5">
+                    <div className="mb-1.5">
                       <span
                         className="text-xs font-bold tracking-wide"
                         style={{ color: "var(--color-primary)" }}
                       >
                         {formatHistoryDate(node.date)}
-                      </span>
-                      <span
-                        className="px-2 py-0.5 text-xs font-semibold"
-                        style={{
-                          backgroundColor: "var(--color-accent)",
-                          color: "var(--color-dark)",
-                        }}
-                      >
-                        주요
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed" style={{ color: "var(--color-dark-soft)" }}>
@@ -302,7 +300,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── 4. Beliefs ── */}
+      {/* ── 4. Beliefs (선택 — about.yaml beliefs가 없으면 그리지 않는다) ── */}
+      {beliefs && (
       <section className="page-band">
         <div className="page-wrap">
           {/* Header */}
@@ -311,18 +310,18 @@ export default function AboutPage() {
               className="text-xs font-semibold mb-3"
               style={{ color: "var(--color-secondary)" }}
             >
-              {page.beliefs.label}
+              {beliefs.label}
             </p>
             <h2 className="font-serif text-3xl font-bold text-white mb-4">
-              {page.beliefs.title}
+              {beliefs.title}
             </h2>
             <p className="text-sm max-w-lg mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
-              {page.beliefs.intro}
+              {beliefs.intro}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {page.beliefs.items.map(({ title, text }, i) => {
+            {beliefs.items.map(({ title, text }, i) => {
               const number = String(i + 1).padStart(2, "0");
               return (
               <div
@@ -354,6 +353,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ── 5. Staff ── */}
       <section id="staff" className="page-section">
