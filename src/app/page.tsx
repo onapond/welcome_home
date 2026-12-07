@@ -59,7 +59,7 @@ export default function Home() {
                   {sermon.title}
                 </Link>
               </h2>
-              <p className="mt-1 text-[13px] text-black/60">
+              <p className="mt-1 text-[13px] text-dark-soft">
                 {[sermon.scripture, fmtDate(sermon.date), sermon.preacher].filter(Boolean).join(" · ")}
               </p>
             </section>
@@ -85,13 +85,13 @@ export default function Home() {
               </h2>
               <ul>
                 {bulletins.map((b) => (
-                  <li key={b.id} className="border-b border-[#cccccc] last:border-b-0">
+                  <li key={b.id} className="border-b border-line-strong last:border-b-0">
                     <Link
                       href={`/news/bulletin/${b.id}`}
                       className="flex items-baseline justify-between gap-3 pb-2.5 pt-3 text-dark hover:text-primary"
                     >
                       <span className="truncate">{b.title ?? `${fmtDate(b.date)} 주보`}</span>
-                      <span className="flex-none text-[13px] text-black/60">{fmtDate(b.date)}</span>
+                      <span className="flex-none text-[13px] text-dark-soft">{fmtDate(b.date)}</span>
                     </Link>
                   </li>
                 ))}

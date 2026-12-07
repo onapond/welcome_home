@@ -5,33 +5,15 @@ interface SectionHeaderProps {
   title: string;
   align?: "center" | "left";
   className?: string;
-  /** Set on navy/dark sections: light label and white title instead of navy. */
-  onDark?: boolean;
 }
 
-export default function SectionHeader({
-  label,
-  title,
-  align = "center",
-  className,
-  onDark = false,
-}: SectionHeaderProps) {
+export default function SectionHeader({ label, title, align = "center", className }: SectionHeaderProps) {
   const isCenter = align === "center";
 
   return (
     <div className={cn(isCenter ? "text-center" : "text-left", className)}>
-      <p
-        className="text-xs font-semibold mb-3"
-        style={{ color: onDark ? "var(--color-secondary)" : "var(--color-primary)" }}
-      >
-        {label}
-      </p>
-      <h2
-        className="font-serif text-3xl font-bold"
-        style={{ color: onDark ? "var(--color-white)" : "var(--color-primary)" }}
-      >
-        {title}
-      </h2>
+      <p className="text-xs font-semibold mb-3 text-primary">{label}</p>
+      <h2 className="font-serif text-3xl font-bold text-primary">{title}</h2>
     </div>
   );
 }

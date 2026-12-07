@@ -31,7 +31,7 @@ export default function AlbumSlider({ slides }: { slides: AlbumSlide[] }) {
                 <span className="mt-3 block truncate text-lg font-medium text-dark group-hover:text-primary">
                   {slide.title}
                 </span>
-                <span className="block text-[13px] text-black/60">{slide.date}</span>
+                <span className="block text-[13px] text-dark-soft">{slide.date}</span>
               </Link>
             </li>
           ))}
@@ -48,7 +48,7 @@ export default function AlbumSlider({ slides }: { slides: AlbumSlide[] }) {
               aria-pressed={i === index}
               className="flex h-7 w-7 items-center justify-center"
             >
-              <span className={`h-2.5 w-2.5 rounded-full ${i === index ? "bg-primary" : "bg-[#cccccc]"}`} />
+              <span className={`h-2.5 w-2.5 rounded-full ${i === index ? "bg-primary" : "bg-line-strong"}`} />
             </button>
           ))}
         </div>

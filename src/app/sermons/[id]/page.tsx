@@ -11,7 +11,8 @@ import { JsonLd, breadcrumbJsonLd, videoJsonLd } from "@/lib/jsonld";
 import { videoEmbedAllow, videoEmbedUrl, videoThumb } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { FRIDAY_KIND } from "@/lib/content/schema";
-import { FRIDAY_LIST } from "@/lib/detail-lists";
+import { getDetailLists } from "@/lib/detail-lists";
+import { navLocate } from "@/lib/nav";
 
 export const dynamicParams = false;
 
@@ -52,8 +53,9 @@ export default async function SermonDetailPage({ params }: { params: Promise<{ i
     { Icon: Layers, value: s.series },
   ].filter((m): m is { Icon: typeof Calendar; value: string } => !!m.value);
 
-  // 금요기도회 설교는 금요예배 목록 소속(경로 막대 · 옆 메뉴도 같은 판정 — lib/detail-lists.ts)
-  const list = friday ? { name: "금요예배", path: FRIDAY_LIST } : { name: "설교", path: "/sermons" };
+  // 소속 목록(주일예배 · 금요예배)과 그 이름은 경로 막대 · 옆 메뉴와 같은 판정으로 — lib/nav.ts navLocate
+  const here = navLocate(`/sermons/${s.id}`, { detailLists: getDetailLists() });
+  const list = here ? { name: here.child.label, path: here.child.href } : { name: "주일예배", path: "/sermons" };
 
   const summary = [s.scripture, s.preacher, fmtDate(s.date)].filter(Boolean).join(" · ");
 

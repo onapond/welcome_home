@@ -11,11 +11,18 @@
 
 ---
 
-## 지금 상태 — 2026-12-05 (저녁 · 새 글 · 화질 운영 반영 끝, 도메인 연결 답 대기)
+## 지금 상태 — 2026-12-07 (오후 · 검토 반영 · 도메인 연결 진행 중)
 
 **운영 = main `e2d7e43` · 배포 `dpl_82x4L3dot46dtKk1YiNhDZ4hswHn`**(https://welcomehome-seven.vercel.app). 이 브랜치 `docs/handoff-1205-b`는 인계 문서뿐(배포 불필요). 12/5 앞선 경과(Codex 검토 반영 PR #6 · 화면 처음대로 PR #7 · scope 검사 원인 = GitHub가 공개 저장소 `pull_request_target`을 막음 → 정책 id 23753) · 12/4 결정 · 11/28 끝난 것은 `HANDOFF-기록.md` 「2026-12-05」로 옮김.
 
-**12/7 작업 기록(진행 중)** — 사용자 원문 「오늘 전부할거야.」(시작 점검의 m1~m5 제안에 대한 답 · 도메인 연결 진행도 포함). 완료 조건: m1 인계 정리 PR 병합(근거 = 병합 커밋) · m2 옛 사이트 새 글(12/2 이후) 옮김 → 점검 통과 → PR 병합 → 운영 새 글 페이지 200 · m3 Vercel 프로젝트에 `chungpa21.org` · `www` 추가(근거 = `vercel domains ls` + DNS 설정값 기록 — ① Cloudflare 추가는 교회 계정 Chrome, ④ 후이즈 네임서버는 교회 관리자 몫이라 미확인으로 둠) · m4 대립 검토(근거 = `docs/reviews/2026-12-07-*.md` + 고친 커밋) · m5 작업자 `chungpa21c` 초대 수락 확인. 다음 할 일: m1.
+**12/7 작업 기록(진행 중)** — 사용자 원문 「오늘 전부할거야.」(시작 점검의 m1~m5 제안에 대한 답 · 도메인 연결 진행도 포함). 완료 조건과 결과:
+- m1 인계 정리 PR → **끝**: PR #11 병합 `90d8d7d`
+- m2 옛 사이트 새 글 → **옮길 것 없음**: 순서 ①(목록 다시 받음, 백업 `../chungpa21-crawl/boards-backup-2026-12-07`) → 게시판 12개 글 수 · 최근 날짜 12/5와 같음(주일예배 최근 11/29 · 주보 142). ③ 유튜브 새 영상 1(`1_Gh5ZycGws` 12/6 주일예배 실황, 설교만 자른 영상은 아직 없음) → 목록 파일 갱신(백업 `*.bak-1207`), `youtube_match.py` 결과 그대로. ⑥ `convert.py` → `content/` 변경 0. 교회가 12/6 글을 올리면 같은 순서로 다시
+- m3 도메인 → **Vercel 끝**: 프로젝트에 `www.chungpa21.org`(주 주소) · `chungpa21.org`(→ www 308) 추가. 넣을 DNS = 루트 `A 216.198.79.1`(2순위 `76.76.21.21`) · `www CNAME 8c39c21ea8e9dfff.vercel-dns-016.com`(Cloudflare는 프록시 끔 = DNS만). 웹처치 DNS에는 MX · TXT 없음(루트 · www A `116.125.124.67`뿐) → 네임서버를 옮겨도 메일 끊길 것 없음. 전환 뒤 Vercel 환경 변수 `NEXT_PUBLIC_SITE_URL=https://www.chungpa21.org` 넣고 다시 배포(`src/lib/site.ts`). ① Cloudflare(교회 계정 Chrome, 사용자가 로그인함) 진행 중 · ④ 후이즈 네임서버 = 교회 관리자
+- m4 대립 검토 → 결과 `docs/reviews/2026-12-07-reviewer.md`(기준 축 위반 5 · 냄새 6 / 설계서 축 10). 사용자 「화면 그대로 · 정리만」 → 브랜치 `fix/review-1207`: 색 토큰(`--color-line-strong` 추가 · 유튜브 마우스 올림 빨강 → 하늘색 · `text-black/60` → `text-dark-soft` · 그림자 `color-mix`) · 공통 모양을 `@layer components`로(「더 보기」 `px-10` 살아남, 메뉴 이름 하늘색 유지는 `group-hover`로) · 상세 페이지 목록 이름을 `navLocate`로(주일예배 · 금요예배 · 새가족소개 · 소식) · 슬라이더 화면낭독기 「넘김 사진」 · 새가족 넘김 308 → 307, 클라이언트 중복 넘김 삭제 · 공유 그림 · 앱 · 메일 색 새 남색 · 굵은 글꼴만 `font-display:block` · 안 쓰는 명조 웹글꼴(6.2MB) · `onDark` 삭제 · 검토규칙 ⑥ 예외(TEL/FAX/E-mail/Copyright/step) · ⑫ 문구. 점검 통과, 로컬 3010에서 운영과 계산값 비교(옆 메뉴 · 주 메뉴 · 하위 메뉴 같음). 남긴 것(화면이 바뀌거나 큰 정리): 지도 두 번 · 홈 슬라이더 768~1440px 잘림 · 다음 예배 · 실시간 예배 표시 · 목록 소속 판정 다섯 곳 · 옛 남색 rgba 45곳 · 테스트 도구 · 스키마 안 쓰는 칸 · 공유 그림 글꼴(명조)
+- m5 작업자 → `chungpa21c` 11/28 초대가 수락 없이 만료 → 사용자 「다시 보내기」로 12/7 재초대(12/14까지 수락). `fluent44`는 수락(12/4), 둘 다 PR은 아직 없음
+
+다음 할 일: m4 Codex 재판정 → PR · 병합 · 운영 배포 → m3 ① Cloudflare.
 
 **12/5 옛 사이트 새 글 · 사진 화질 → 운영** — 사용자 「지난 주에 교회 업데이트 된게 있어」 · 「새 글 다 옮겨서 반영해」 · 「이미지들이 왜 다 저화질이야」 → 「해」. 새 글 다시 가져오는 순서(다음에도 이대로): ① `crawl.py crawl --refresh-lists` → 백업 `boards-backup-*`과 비교 ② `crawl.py binaries` ③ 유튜브 목록 새로 받기(`channel-durations.tsv` 덮어쓰기 · 새 id만 `channel-dates.tsv`에 덧붙임 — yt-dlp가 가끔 빈 줄을 내니 다시 시도) → `youtube_match.py`(설교만 자른 영상 연결) ④ `photos.py plan download resize manifest verify` ⑤ `aws s3 sync … media/out`(명령은 `docs/migration-plan.md` m4) ⑥ `convert.py --out content`(`--replace` 없이) → `git diff`로 기존 파일 변화 확인. 이번 새 글 7: 주일예배 11/29(설교 클립 `V79ZfAAN3C0`) · 찬양 3 · 앨범 「2026 김장」(13장) · 특별영상 추모 영상 · 주보 11월 5주. 화질: 작은 사진 480→800px · 큰 사진 1600→2400px · q80→85(원본에서 다시 만듦, 키 이름 그대로 `-480` 유지) → R2 8,416개 621MB, `mediaUrl`에 `?v=2`(사진을 같은 키로 다시 만들면 `MEDIA_VERSION`을 올릴 것). 원본 가운데 값이 1000px이라 그 이상은 못 높임. 홈 슬라이더 · 공동체(1000px) · 담임목사(185px)는 교회 원본 필요. 백업: `../chungpa21-crawl/media/out-backup-2026-12-05-1600` · `manifest-backup-*` · `state-backup-*`. **PR #10 병합 `e2d7e43` → 운영 배포 `dpl_82x4L3dot46dtKk1YiNhDZ4hswHn`**(새 글 페이지 · 주보 PDF 200, 운영 사진 주소 `?v=2`).
 
@@ -24,10 +31,10 @@
 2. 교회 계정 이전(나3): GitHub 조직 · Vercel 교회 계정 + Git 연동 배포 — 도메인과 함께 권함
 3. 작업자(`chungpa21c`) 초대 수락 확인 → 첫 작업 PR이 `scope` 통과 · 바로 병합되는지 확인
 4. 지도 등록(나4 · `docs/map-listings.md`) — 구글 지도 웹사이트가 `phcoder.rf.gd`(PayPal 후원 단추) → 교회 확인 대기
-5. 대립 검토가 7일 넘음(마지막 11/27) — 다음 코드 작업 때 `/harness:review`
+5. 대립 검토 12/7 했음(`docs/reviews/2026-12-07-reviewer.md`) — 남긴 지적은 위 m4
 
 **막힌 것 · 담당자 답 대기**
-- 사용자: 도메인 연결 진행 여부(위 1) · 지도 화면 유지 여부(나2) · 계정 이전 시점(나3)
+- 사용자: 지도 화면 유지 여부(나2) · 계정 이전 시점(나3)
 - 교회: 홈 슬라이더 · 공동체 사진 큰 원본(지금 1000px) · 담임목사 큰 사진(185px) · CU 로고 · 표어 배너 원본 여부 · 청소년부 사진(미성년자) 공개 여부 · 보완 목록 「가」 답 · 구글 지도 `phcoder.rf.gd` 페이지
 - 로컬: 사진 서버(4100)는 켜 둔 채. 시안 사본 `../welcome_home-design`은 반영 끝나 더 쓰지 않음
 
@@ -43,7 +50,7 @@
 - git: origin `onapond/welcome_home`(공개) main, push 완료. 배포는 CLI뿐 `vercel --prod --yes --archive=tgz --scope onaponds-projects < /dev/null`(Git 연동 없음, push ≠ 배포, `< /dev/null` 없으면 입력 대기로 멈춤)
 - 옛 사이트 자료: 저장소 밖 `../chungpa21-crawl/`(게시판 JSON · 사진 `media/out` · `manifest.json` · 변환 보고서) — 원본은 고치지 않는다
 - `.env.local` 없음. 로컬 확인 = 사진 서버 `python3 -m http.server 4100 --directory ../chungpa21-crawl/media/out` + `NEXT_PUBLIC_MEDIA_BASE_URL=http://127.0.0.1:4100 npm run build` + `npx next start -p 3000`
-- 하네스: CHECK = `npx tsc --noEmit && npm run lint && npm run build`(12/5 저녁 통과), 검토 규칙 21개. **마지막 대립 검토 = 2026-11-27**(`docs/reviews/2026-11-27-refactor-reviewer.md`)
+- 하네스: CHECK = `npx tsc --noEmit && npm run lint && npm run build`(12/5 저녁 통과), 검토 규칙 21개. **마지막 대립 검토 = 2026-12-07**(`docs/reviews/2026-12-07-reviewer.md`)
 
 **로드맵**: P0 정리 ✅ → P1 콘텐츠 `content/` + Sanity 제거 ✅ → P2 폼 저장 → P3 실제 콘텐츠 · 빠진 페이지 → P4 관리자 작업 환경(안내 문서 · 명령 · 범위 제한 · 자동 점검 · Git 연동 배포) → P5 계정 이전 · 직원 초대 → P6 QA · `chungpa21.org` 전환
 

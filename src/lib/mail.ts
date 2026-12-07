@@ -100,7 +100,7 @@ export function notificationHtml(
     .map(
       ({ label, value }) => `
         <tr>
-          <td style="padding:10px 14px;background:#F4F6FA;border:1px solid #E2E6F0;font-weight:600;color:#2B3A8C;white-space:nowrap;vertical-align:top;">${label}</td>
+          <td style="padding:10px 14px;background:#F4F6FA;border:1px solid #E2E6F0;font-weight:600;color:#283891;white-space:nowrap;vertical-align:top;">${label}</td>
           <td style="padding:10px 14px;border:1px solid #E2E6F0;color:#1A1E2C;white-space:pre-wrap;">${value || "-"}</td>
         </tr>`
     )
@@ -112,7 +112,7 @@ export function notificationHtml(
     <table role="presentation" style="max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:12px;padding:28px;border-collapse:separate;">
       <tr>
         <td>
-          <h1 style="margin:0 0 6px;font-size:18px;color:#2B3A8C;">${heading}</h1>
+          <h1 style="margin:0 0 6px;font-size:18px;color:#283891;">${heading}</h1>
           <p style="margin:0 0 20px;font-size:13px;color:#4A5568;">홈페이지 폼을 통해 접수된 내용입니다.</p>
           <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
             ${cells}

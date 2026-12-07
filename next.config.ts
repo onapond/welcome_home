@@ -28,12 +28,13 @@ const nextConfig: NextConfig = {
         source: "/news",
         has: [{ type: "query", key: "category", value: "새가족" }],
         destination: "/news/newcomers",
-        permanent: true,
+        // 임시(307) — 브라우저가 영구 저장하지 않게. 주소 정책이 굳으면 permanent로.
+        permanent: false,
       },
     ];
   },
   // Font files in /public/fonts live in a content-versioned folder
-  // (scripts/fonts/fetch-noto-serif-kr.mjs): a changed file gets a new URL,
+  // (scripts/fonts/fetch-pretendard.mjs · build-chungpa-sans.py): a changed file gets a new URL,
   // so the old URL can be cached for a year without revalidation.
   async headers() {
     return [
