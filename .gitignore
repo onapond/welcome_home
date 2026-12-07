@@ -25,8 +25,9 @@ Thumbs.db
 .vercel
 .env.local.example.bak
 
-# ─── Claude Code 작업 트리 ───
+# ─── Claude Code 작업 트리 · 개인 설정 ───
 .claude/worktrees/
+.claude/settings.local.json
 
 # Python
 __pycache__/

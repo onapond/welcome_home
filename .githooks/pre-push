@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# push 직전에 작업자 브랜치(content/…)의 범위를 한 번 더 본다. 공개 저장소라 push 하면 바로 보인다.
+# 커밋 전 훅을 거치지 않은 커밋, 다른 이름으로 올리기(예: content/x:main)도 여기서 막는다.
+# 입력은 한 줄에 「로컬 ref · 로컬 sha · 원격 ref · 원격 sha」(git 문서 githooks 「pre-push」).
+set -euo pipefail
+
+fail() {
+  echo "$1" >&2
+  echo "push를 멈췄습니다." >&2
+  exit 1
+}
+
+. "$(dirname "$0")/scope-check.sh"
+
+cur=""
+if ref=$(git symbolic-ref --quiet HEAD); then
+  cur=${ref#refs/heads/}
+elif [ $? -ne 1 ]; then # 1 = 브랜치 위가 아님(detached HEAD). 그 밖의 실패는 멈춘다.
+  fail "지금 브랜치를 읽지 못했습니다 (git symbolic-ref 실패)."
+fi
+
+zero='^0+$'
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [[ "$cur" == content/* ]]; then
+    # 작업자 브랜치에서는 지금 브랜치 하나만, 같은 이름으로 올린다(다른 브랜치 · 태그 · 지우기는 함께 올리지 않음).
+    # 작업자가 확인한 버전을 그대로 올리는 `git push origin <SHA>:refs/heads/<지금 브랜치>`도 받는다
+    # (그때 로컬 ref 자리에 SHA가 온다) — 지금 브랜치에 들어 있는 버전일 때만.
+    if [ "$local_ref" = "$local_sha" ] && ! [[ "$local_sha" =~ $zero ]]; then
+      git merge-base --is-ancestor "$local_sha" HEAD 2>/dev/null \
+        || fail "작업자 브랜치에서는 지금 브랜치($cur)에 있는 버전만 올립니다: ${local_sha:0:7}"
+    else
+      [ "$local_ref" = "refs/heads/$cur" ] \
+        || fail "작업자 브랜치에서는 지금 브랜치($cur)만 같은 이름으로 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
+    fi
+    [ "$remote_ref" = "refs/heads/$cur" ] \
+      || fail "작업자 브랜치에서는 지금 브랜치($cur)만 같은 이름으로 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
+  elif [[ "$local_ref" != refs/heads/content/* && "$remote_ref" != refs/heads/content/* ]]; then
+    continue
+  elif [[ "$local_sha" =~ $zero ]]; then
+    continue # 개발자가 다른 브랜치에서 원격 작업자 브랜치를 지움
+  else
+    [ "$local_ref" = "$remote_ref" ] \
+      || fail "작업자 브랜치는 같은 이름으로만 올립니다: ${local_ref#refs/heads/} → ${remote_ref#refs/heads/}"
+  fi
+
+  # 원격에 이미 있는 커밋을 덮어쓰지 않는다(강제 push 금지 — 이어 붙이기만).
+  if ! [[ "$remote_sha" =~ $zero ]]; then
+    git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null \
+      || fail "원격 브랜치의 커밋을 덮어쓰는 push(강제 push)는 하지 않습니다 — git fetch origin 뒤 다시 확인해 주세요."
+  fi
+
+  report() { # $1 = 무엇, $2 = 범위 밖 파일 목록
+    echo "작업자 브랜치(${remote_ref#refs/heads/})의 $1에 콘텐츠 범위 밖 변경이 있습니다:" >&2
+    printf '%s\n' "$2" | sed 's/^/  - /' >&2
+    fail "content/ · public/images/ · public/bulletins/ 밖의 변경은 개발자 검토가 필요합니다 — 이 브랜치는 올리지 않습니다. (main이 최근에 바뀌었다면 git fetch origin 뒤 다시 push 해 보세요.)"
+  }
+
+  # ① PR 전체 차이 — GitHub 범위 검사(scope)가 보는 것과 같다(main과 갈라진 곳 → 올릴 커밋).
+  base=$(git merge-base origin/main "$local_sha") \
+    || fail "origin/main 과 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
+  files=$(git -c core.quotePath=false diff --name-only --no-renames "$base" "$local_sha") \
+    || fail "올릴 변경을 읽지 못했습니다 (git diff 실패)."
+  outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
+  [ -z "$outside" ] || report "PR 전체 차이" "$outside"
+
+  # ② main에도, 원격 같은 브랜치에도 없는 커밋을 하나씩 본다(다른 개발 브랜치에서 가져온 커밋 포함).
+  # 중간 커밋에 넣었다 지운 파일도 이력에 남아 공개된다.
+  exclude=(origin/main)
+  [[ "$remote_sha" =~ $zero ]] || exclude+=("$remote_sha")
+  commits=$(git rev-list "$local_sha" --not "${exclude[@]}") \
+    || fail "올릴 커밋 목록을 읽지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
+  for c in $commits; do
+    read -r -a parents <<<"$(git rev-list --parents -n 1 "$c")"
+    if [ "${#parents[@]}" -gt 2 ]; then
+      # 합치기 커밋: 이 커밋과 main이 갈라진 곳(이 커밋에 들어 있는 가장 새 main)에 대조한다.
+      # 합쳐 들어온 main 변경은 빠지고, 어느 부모에서 왔든 옛 코드 · 다른 브랜치 코드는 잡힌다.
+      against=$(git merge-base "$c" origin/main) \
+        || fail "커밋 $c 와 origin/main 이 갈라진 곳을 찾지 못했습니다 — git fetch origin 뒤 다시 push 해 주세요."
+      files=$(git -c core.quotePath=false diff --name-only --no-renames "$against" "$c")
+    else
+      # 보통 커밋은 부모와 비교한다(중간에 넣었다 지운 파일도 잡힌다).
+      files=$(git -c core.quotePath=false diff-tree -r --root --no-commit-id --name-only --no-renames "$c")
+    fi || fail "커밋 $c 의 변경을 읽지 못했습니다 (git diff 실패)."
+    outside=$(scope_outside "$files") || fail "범위 검사 중 오류가 났습니다 (grep 실패)."
+    [ -z "$outside" ] || report "커밋 $(git log -1 --format='%h %s' "$c")" "$outside"
+  done
+done

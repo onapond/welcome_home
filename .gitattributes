@@ -1,0 +1,2 @@
+# 훅은 bash가 읽는다 — Windows(core.autocrlf=true)에서도 줄 끝을 LF로 받아야 구문 오류가 나지 않는다.
+.githooks/* text eol=lf
