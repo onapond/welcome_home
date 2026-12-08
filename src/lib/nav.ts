@@ -60,10 +60,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     key: "news",
     label: "교회소식",
-    href: "/news",
+    href: "/news/bulletin",
     children: [
-      { label: "소식", href: "/news" },
       { label: "주보", href: "/news/bulletin" },
+      { label: "소식", href: "/news" },
       { label: "온라인헌금", href: "/contact#giving" },
     ],
   },
