@@ -33,7 +33,7 @@
 - **프레임워크**: Next.js 14+ (App Router)
 - **스타일링**: Tailwind CSS
 - **언어**: TypeScript
-- **콘텐츠**: 저장소 파일(`content/`) — Claude Code가 고치고 git이 이력을 맡는다. Sanity는 제거함(2026-11-27 · 새 의존 추가 금지). 홈페이지는 Supabase를 쓰지 않는다(무료 한도 · 교적 DB와 분리). 폼 = Resend 메일 (사용자 결정 2026-11-27)
+- **콘텐츠**: 저장소 파일(`content/`) — Claude Code가 고치고 git이 이력을 맡는다. Sanity는 제거함(2026-11-27). 관리 화면 `/admin` = Sveltia CMS(CDN 판 고정 · `public/admin/config.yml`) — 같은 `content/` 파일을 PR로 고친다, 로그인 = GitHub App(`/api/cms/*`)(사용자 결정 2026-12-08 「관리서비스 붙여」). 그 밖의 새 의존은 추가하지 않는다. 홈페이지는 Supabase를 쓰지 않는다(무료 한도 · 교적 DB와 분리). 폼 = Resend 메일 (사용자 결정 2026-11-27)
 - **배포**: Vercel
 - **지도**: 구글 지도 삽입 · 카카오맵과 네이버 지도 길찾기
 - **영상**: YouTube embed (설교 아카이브)
@@ -191,7 +191,7 @@ src/
 | 명령 | 용도 |
 |---|---|
 | `npx tsc --noEmit && npm run lint && npm run build` | 점검(CHECK) |
-| `vercel --prod --yes --scope onaponds-projects` | 배포 — 유일한 경로(push는 배포 안 됨) |
+| main 병합 | 배포 — Vercel Git 연동으로 자동(2026-12-08~). 급할 때만 `vercel --prod --yes --scope onaponds-projects` |
 
 ## 운영 모델 (사용자 결정 2026-11-27)
 

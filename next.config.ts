@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // 관리 화면(Sveltia CMS) — public/admin/index.html
+        source: "/admin",
+        destination: "/admin/index.html",
+        permanent: false,
+      },
+      {
         // 새가족 소개는 따로 모은 목록에 있다 — 예전 연결(/news?category=새가족)도 그리로.
         // 다른 분류(category=중보기도 등)는 그대로 소식 목록의 필터로 연다.
         source: "/news",
