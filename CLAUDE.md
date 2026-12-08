@@ -119,7 +119,7 @@
 | 교회소개 | 소개 및 비전 `/about` · 교회연혁 `/about#history` · 섬기는 분들 `/about#staff` · 공동체 `/community` · 예배시간 `/visit/service-times` · 오시는길 `/visit/service-times#location` |
 | 예배/찬양 | 주일예배 `/sermons` · 금요예배 `/sermons/friday` · 찬양 `/sermons/praise` |
 | 교회앨범 | 청파앨범 `/news/gallery` · 특별영상 `/news/videos` · 새가족소개 `/news/newcomers` |
-| 교회소식 | 소식 `/news` · 주보 `/news/bulletin` · 온라인헌금 `/contact#giving` |
+| 교회소식 | 주보 `/news/bulletin`(최신 주보를 바로 펼침) · 소식 `/news` · 온라인헌금 `/contact#giving` |
 | 새가족 | 새가족 안내 `/visit` · 방문 예약 `/visit#reservation` · 문의 `/contact` |
 
 ## 페이지별 상세 요구사항
