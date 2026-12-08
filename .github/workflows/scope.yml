@@ -46,11 +46,13 @@ jobs:
           # (moving src/ into content/ is still a code change).
           # -z: 한글 · 공백 경로를 따옴표 · 이스케이프 없이 그대로 받는다(NUL로 나뉜 「상태, 경로」 짝).
           # 줄바꿈 · 탭이 든 이름은 아래 목록 파일을 깨므로 막는다.
+          # 목록을 파일로 먼저 받는다 — git이 중간에 실패하면 set -e 로 여기서 멈춘다(반복문 입력으로 바로 넘기면 실패가 묻힌다).
+          git -C .pr-content diff --name-status --no-renames -z "$mb" "$HEAD" > "$RUNNER_TEMP/pr-files.z"
           : > "$RUNNER_TEMP/pr-files.tsv"
           while IFS= read -r -d '' st && IFS= read -r -d '' f; do
             case "$f" in *$'\n'*|*$'\t'*) echo "파일 이름에 줄바꿈 · 탭을 쓸 수 없습니다"; exit 1 ;; esac
             printf '%s\t%s\n' "$st" "$f" >> "$RUNNER_TEMP/pr-files.tsv"
-          done < <(git -C .pr-content diff --name-status --no-renames -z "$mb" "$HEAD")
+          done < "$RUNNER_TEMP/pr-files.z"
           [ -s "$RUNNER_TEMP/pr-files.tsv" ] || { echo "바뀐 파일이 없습니다"; exit 1; }
           outside=$(cut -f2 "$RUNNER_TEMP/pr-files.tsv" | grep -vE '^(content/|public/images/|public/bulletins/)' || true)
           if [ -n "$outside" ]; then
@@ -80,6 +82,7 @@ jobs:
             exit 1
           fi
           shopt -s nocasematch extglob
+          awk -F'\t' '$1 != "D" { print $2 }' "$RUNNER_TEMP/pr-files.tsv" > "$RUNNER_TEMP/pr-added.txt"
           bad=""
           while IFS= read -r f; do
             [ -n "$f" ] || continue
@@ -91,7 +94,7 @@ jobs:
               *.pdf\|application/pdf) ;;
               *) bad="$bad$f ($mime)"$'\n' ;;
             esac
-          done < <(awk -F'\t' '$1 != "D" { print $2 }' "$RUNNER_TEMP/pr-files.tsv")
+          done < "$RUNNER_TEMP/pr-added.txt"
           if [ -n "$bad" ]; then
             echo "사진(webp · jpg · png · gif · avif)과 PDF만 올릴 수 있습니다:"
             printf '%s' "$bad" | sed 's/^/  /'
