@@ -3,8 +3,9 @@
 # 저장소 관리자(onapond)만 검토 후 병합할 수 있다.
 #
 # pull_request_target: always runs the workflow from main, never the PR's
-# copy, so a PR cannot edit this file to pass itself. The PR's code is not
-# checked out or executed — only its file list is read through the API.
+# copy, so a PR cannot edit this file to pass itself. The PR's commit is
+# fetched only as data (content/ · public/ files and the git tree) — its code
+# and settings are never installed or executed.
 name: 범위 검사
 on:
   pull_request_target:
@@ -17,25 +18,34 @@ jobs:
     name: scope
     runs-on: ubuntu-latest
     steps:
+      # 검사하는 커밋을 하나로 고정한다: 이 실행을 부른 PR 커밋(head.sha). 바뀐 파일 목록도 형식 검사도
+      # 모두 이 커밋에서 git으로 계산한다(API 목록은 그사이 새로 저장된 커밋 것일 수 있고 3,000개 한도가 있다).
+      - name: PR 커밋 받기(글 · 사진만 펼침)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: .pr-content
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            content
+            public
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
       - name: 바뀐 파일이 콘텐츠 범위 안인지
         env:
-          GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          # 바뀐 파일 목록을 한 번만 받아 뒤 단계도 같은 목록을 쓴다. 받다가 끊기거나(set -e)
-          # 개수가 PR의 바뀐 파일 수와 다르면(API는 최대 3,000개) 검사를 멈춘다.
-          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' > "$RUNNER_TEMP/pr-files.tsv"
-          want=$(gh api "repos/$REPO/pulls/$PR" --jq '.changed_files')
-          got=$(wc -l < "$RUNNER_TEMP/pr-files.tsv" | tr -d ' ')
-          if [ "$got" != "$want" ]; then
-            echo "바뀐 파일 목록을 다 받지 못했습니다($got / $want) — PR을 나눠 올려 주세요."
-            exit 1
-          fi
-          # Renames count both old and new paths (moving src/ into content/ is still a code change).
-          files=$(cut -f2,3 "$RUNNER_TEMP/pr-files.tsv" | tr '\t' '\n' | sed '/^$/d')
-          outside=$(printf '%s\n' "$files" | grep -vE '^(content/|public/images/|public/bulletins/)' || true)
+          git -C .pr-content fetch -q --no-tags --filter=blob:none "https://github.com/$REPO" "$BASE"
+          mb=$(git -C .pr-content merge-base "$BASE" "$HEAD")
+          # --no-renames: a rename shows as old path deleted + new path added, so both paths are checked
+          # (moving src/ into content/ is still a code change).
+          git -C .pr-content diff --name-status --no-renames "$mb" "$HEAD" > "$RUNNER_TEMP/pr-files.tsv"
+          outside=$(cut -f2 "$RUNNER_TEMP/pr-files.tsv" | grep -vE '^(content/|public/images/|public/bulletins/)' || true)
           if [ -n "$outside" ]; then
             echo "콘텐츠 범위 밖 파일이 있습니다 — 개발자(onapond) 검토 후 병합합니다:"
             printf '%s\n' "$outside" | sed 's/^/  /'
@@ -45,21 +55,11 @@ jobs:
 
       # 콘텐츠 PR(특히 관리 화면 /admin 에서 저장한 글)은 작업자 컴퓨터의 커밋 전 검사를 거치지 않으므로
       # 여기서 글 형식도 검사한다 — 통과해야 병합할 수 있다. 검사 코드는 main 것을 쓰고, PR에서는
-      # content/ · public/ 의 파일(글 · 사진)만 꺼내 읽는다(PR의 코드 · 설정은 받지도 실행하지도 않는다).
+      # 위에서 받은 content/ · public/ 의 파일(글 · 사진)만 읽는다.
       - name: main 코드 받기
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
-      - name: PR의 글 · 사진 받기
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
-          path: .pr-content
-          sparse-checkout: |
-            content
-            public
-          sparse-checkout-cone-mode: true
+          path: .main
           persist-credentials: false
       # 읽기 전에 막는다: 바로가기(심볼릭 링크)는 러너의 다른 파일을 가리킬 수 있고,
       # 사진 · 주보 폴더의 HTML · SVG 등은 사이트와 같은 주소에서 스크립트로 돌 수 있다.
@@ -84,7 +84,7 @@ jobs:
               *.pdf\|application/pdf) ;;
               *) bad="$bad$f ($mime)"$'\n' ;;
             esac
-          done < <(awk -F'\t' '$1 != "removed" { print $2 }' "$RUNNER_TEMP/pr-files.tsv")
+          done < <(awk -F'\t' '$1 != "D" { print $2 }' "$RUNNER_TEMP/pr-files.tsv")
           if [ -n "$bad" ]; then
             echo "사진(webp · jpg · png · gif · avif)과 PDF만 올릴 수 있습니다:"
             printf '%s' "$bad" | sed 's/^/  /'
@@ -94,8 +94,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: .main/package-lock.json
       - run: npm ci --ignore-scripts
+        working-directory: .main
       - name: 글 형식 검사
+        working-directory: .main
         env:
-          CHECK_CONTENT_ROOT: .pr-content
+          CHECK_CONTENT_ROOT: ${{ github.workspace }}/.pr-content
         run: node scripts/check-content.mjs

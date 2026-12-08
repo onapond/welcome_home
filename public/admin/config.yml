@@ -51,11 +51,13 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!2026년 11월 23일 주보$)" }
     summary: "{{date}} · {{title}}"
     sortable_fields: { fields: [date], default: { field: date, direction: descending } }
     fields:
       - { name: date, label: 주일 날짜, widget: datetime, type: date, picker_utc: true }
-      - { name: title, label: 제목, widget: string, required: false, hint: "예: 2026년 12월 2주 주보. 비우면 「날짜 + 주보」" }
+      - { name: title, label: 제목, widget: string, hint: "예: 2026년 12월 2주 주보" }
       - name: pdf
         label: 주보 PDF
         widget: file
@@ -78,6 +80,8 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!설교 제목$)" }
     summary: "{{date}} · {{kind}} · {{title}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     media_folder: /public/images/sermons
@@ -105,6 +109,8 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!찬양 제목$)" }
     summary: "{{date}} · {{title}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     fields:
@@ -121,6 +127,8 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!제목$)" }
     summary: "{{date}} · {{category}} · {{title}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     media_folder: /public/images/news
@@ -142,7 +150,7 @@ collections:
         required: false
         hint: "첫 사진이 소식 목록과 카카오톡 공유 미리보기에 나옵니다"
         fields:
-          - { name: src, label: 사진, widget: image }
+          - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: alt, label: 사진 설명, widget: string, required: false }
       - { name: body, label: 본문, widget: markdown, required: false }
 
@@ -154,6 +162,8 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!앨범 제목$)" }
     summary: "{{date}} · {{title}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     media_folder: /public/images/albums
@@ -166,14 +176,14 @@ collections:
         widget: select
         options: [예배, 행사, 수련회, 선교, 교육, 기타]
         default: 행사
-      - { name: cover, label: 표지 사진 (선택 · 비우면 첫 사진), widget: image, required: false }
+      - { name: cover, label: 표지 사진 (선택 · 비우면 첫 사진), widget: image, required: false, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
       - name: photos
         label: 사진
         label_singular: 사진
         widget: list
         min: 1
         fields:
-          - { name: src, label: 사진, widget: image }
+          - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: caption, label: 사진 설명, widget: string, required: false }
       - { name: body, label: 앨범 설명, widget: markdown, required: false }
 
@@ -185,6 +195,8 @@ collections:
     format: frontmatter
     slug: "{{year}}-{{month}}-{{day}}"
     delete: false
+    # 폴더의 _template.md(예시)는 목록에서 뺀다 — 예시만 쓰는 제목으로 가린다(제목이 없는 글도 가려지니 제목은 필수).
+    filter: { field: title, pattern: "^(?!영상 제목$)" }
     summary: "{{date}} · {{title}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     media_folder: /public/images/videos
@@ -199,6 +211,6 @@ collections:
         widget: list
         required: false
         fields:
-          - { name: src, label: 사진, widget: image }
+          - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: alt, label: 사진 설명, widget: string, required: false }
       - { name: body, label: 소개 글, widget: markdown, required: false }
