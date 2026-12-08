@@ -39,6 +39,7 @@ media_folder: /public/images/uploads
 public_folder: /images/uploads
 
 # 비어 있는 선택 항목은 파일에 쓰지 않는다(빈 값은 검사에서 오류).
+# 본문(markdown) 사진 설명(captioned_images)은 끈다 — 켜면 <figure> HTML로 저장되는데 홈페이지는 본문 HTML을 글자로 보인다.
 output:
   omit_empty_optional_fields: true
 
@@ -70,7 +71,7 @@ collections:
             config:
               slugify_filename: true
               filename_template: "{{slug}}"
-      - { name: body, label: 광고 내용, widget: markdown, required: false }
+      - { name: body, label: 광고 내용, widget: markdown, required: false, captioned_images: false }
 
   - name: sermons
     label: 설교
@@ -99,7 +100,7 @@ collections:
       - { name: scripture, label: 본문, widget: string, required: false, hint: "예: 요한복음 3:16" }
       - { name: series, label: 시리즈, widget: string, required: false }
       - { name: video, label: 영상 주소, widget: string, required: false, hint: "유튜브 주소(youtube.com · youtu.be)를 그대로 붙입니다" }
-      - { name: body, label: 요약 · 묵상 (선택), widget: markdown, required: false }
+      - { name: body, label: 요약 · 묵상 (선택), widget: markdown, required: false, captioned_images: false }
 
   - name: praise
     label: 찬양
@@ -152,7 +153,7 @@ collections:
         fields:
           - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: alt, label: 사진 설명, widget: string, required: false }
-      - { name: body, label: 본문, widget: markdown, required: false }
+      - { name: body, label: 본문, widget: markdown, required: false, captioned_images: false }
 
   - name: albums
     label: 사진첩
@@ -185,7 +186,7 @@ collections:
         fields:
           - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: caption, label: 사진 설명, widget: string, required: false }
-      - { name: body, label: 앨범 설명, widget: markdown, required: false }
+      - { name: body, label: 앨범 설명, widget: markdown, required: false, captioned_images: false }
 
   - name: videos
     label: 특별영상
@@ -213,4 +214,4 @@ collections:
         fields:
           - { name: src, label: 사진, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif,image/avif" }
           - { name: alt, label: 사진 설명, widget: string, required: false }
-      - { name: body, label: 소개 글, widget: markdown, required: false }
+      - { name: body, label: 소개 글, widget: markdown, required: false, captioned_images: false }
