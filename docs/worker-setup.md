@@ -11,10 +11,12 @@
 매주 올리는 것(주보 · 설교 · 찬양 · 소식 · 사진첩 · 특별영상)은 브라우저에서 직접 올린다.
 
 1. **https://www.chungpa21.org/admin** 을 열고 「GitHub로 로그인」을 누른다(작업자 GitHub 계정 · 저장소 초대를 수락한 계정). 처음 한 번은 GitHub가 「chungpa21-admin」 앱 허용을 묻는다 — 허용한다.
+   - **먼저 알아 둘 것**: 「저장」만 눌러도 글 · 사진 · PDF가 공개 저장소(GitHub)에 올라간다. 게시 전에 빼도 이전 기록에 남는다. 주보 PDF의 개인 정보(연락처 · 기도 제목 이름)와 사진 속 교인의 공개 동의를 **저장 전에** 확인한다.
 2. 왼쪽에서 종류(예: 주보)를 고르고 「새로 만들기」. 날짜 · 제목을 넣고 PDF · 사진을 끌어 넣는다(사진은 저장할 때 자동으로 줄어든다).
 3. 「저장」 → 상태를 「준비됨」으로 → 1~2분 뒤 「게시」. 게시하면 몇 분 뒤 홈페이지에 나온다.
    - 「게시」가 거절되면 GitHub 검사(범위 · 글 형식)가 아직 돌고 있거나 실패한 것이다. 1분 뒤 다시 누르고, 그래도 안 되면 개발자에게 화면을 보낸다.
-4. 지우기와 교회 정보 · 화면 문구 · 메뉴 사진 고치기는 관리 화면에서 하지 않는다. 아래 Claude Code로 하거나 개발자에게 요청한다.
+4. 12/8 이전에 옮겨 온 사진첩 · 소식은 사진이 사진 보관소(media.chungpa21.org)에 있어 관리 화면 미리보기에 사진이 안 보인다. 그런 글은 관리 화면에서 고치지 말고 Claude Code로 고친다(새 글은 상관없다).
+5. 지우기와 교회 정보 · 화면 문구 · 메뉴 사진 고치기는 관리 화면에서 하지 않는다. 아래 Claude Code로 하거나 개발자에게 요청한다.
 
 ## Claude Code로 할 때 — 작업자가 할 일은 두 가지뿐
 
@@ -292,7 +294,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 가1 | 홈 첫 장 표어 배너 그림 한 장(약 2400 × 650)과 대체 문구 | `pages/home.yaml`의 `banner.image` · `banner.alt`. 뒤쪽 사진 3장은 별도 항목 `hero.slides` |
 | 가2 | 담임목사 큰 사진(지금 185×219px) | `pages/about.yaml` |
 | 가3 | CU 로고 파일 | `pages/community.yaml` CU `logo` |
-| 가4 | 청소년부 사진(`community-students.webp`) 공개 여부 | 비공개로 정하면 아래 순서대로 한다. ① 작업자가 `pages/community.yaml` 청소년부의 `image`와 `site.yaml`의 `subTopPhotos` 세 항목(`about` · `album` · `visit`)을 다른 사진으로 바꾼다. ② 개발자에게 머리 띠 기본 사진(`src/components/layout/SubFrame.tsx`의 `SUB_TOP_FALLBACK`) 교체를 요청한다. ③ 모두 바꾼 뒤 원본 `public/images/site/community-students.webp`를 지운다(남아 있으면 주소로 직접 열린다). ④ 배포 뒤 청소년부 본문, 세 메뉴와 `/privacy`의 머리 띠, 옛 사진 주소가 열리지 않는지 확인한다. |
+| 가4 | 청소년부 사진(`community-students.webp`) 공개 여부 | 비공개로 정하면 ① `pages/community.yaml` 청소년부의 `image`를 다른 사진으로 바꾼다(메뉴 머리 띠는 12/8부터 이 사진을 쓰지 않는다). ② 바꾼 뒤 원본 `public/images/site/community-students.webp`를 지운다(남아 있으면 주소로 직접 열린다). ③ 반영 뒤 청소년부 본문과 옛 사진 주소가 열리지 않는지 확인한다. |
 | 가5 | 새가족 질문 답(복장 · 주차 · 예배 시간 · 아이 · 헌금 · 식사) | `pages/visit.yaml` |
 | 가6 | 처음 오시면 진행 순서(안내 위원 · 새가족 등록 · 식사) | `pages/visit.yaml` |
 | 가7 | 주차 지원 문구가 사실인지 | `site.yaml` |

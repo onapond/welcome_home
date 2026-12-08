@@ -18,15 +18,28 @@ const QUALITY = 85;
 const FOLDERS = ["uploads", "sermons", "news", "albums", "videos"];
 const UPLOAD = /^\d{8}-[0-9a-z]+\.webp$/;
 
+const THUMB = /^(\d{8}-[0-9a-z]+)-480\.webp$/;
+
 let made = 0;
+let removed = 0;
 for (const folder of FOLDERS) {
   const dir = path.join(IMAGES, folder);
   if (!fs.existsSync(dir)) continue;
-  for (const name of fs.readdirSync(dir)) {
+  const names = fs.readdirSync(dir);
+  for (const name of names) {
+    // 원본이 사라진 작은 사진은 지운다(남으면 옛 사진이 배포에 실린다).
+    const t = THUMB.exec(name);
+    if (t && !names.includes(`${t[1]}.webp`)) {
+      fs.rmSync(path.join(dir, name));
+      removed += 1;
+      continue;
+    }
     if (!UPLOAD.test(name)) continue;
+    const src = path.join(dir, name);
     const small = path.join(dir, name.replace(/\.webp$/, "-480.webp"));
-    if (fs.existsSync(small)) continue;
-    await sharp(path.join(dir, name))
+    // 원본을 같은 이름으로 바꿨으면 다시 만든다.
+    if (fs.existsSync(small) && fs.statSync(small).mtimeMs >= fs.statSync(src).mtimeMs) continue;
+    await sharp(src)
       .resize({ width: SMALL, height: SMALL, fit: "inside", withoutEnlargement: true })
       .webp({ quality: QUALITY })
       .toFile(small);
@@ -34,3 +47,4 @@ for (const folder of FOLDERS) {
   }
 }
 if (made) console.log(`관리 화면 사진의 작은 사진 ${made}장을 만들었습니다`);
+if (removed) console.log(`원본이 없는 작은 사진 ${removed}장을 지웠습니다`);

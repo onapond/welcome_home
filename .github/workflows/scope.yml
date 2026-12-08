@@ -52,6 +52,39 @@ jobs:
             public
           sparse-checkout-cone-mode: true
           persist-credentials: false
+      # 읽기 전에 막는다: 바로가기(심볼릭 링크)는 러너의 다른 파일을 가리킬 수 있고,
+      # 사진 · 주보 폴더의 HTML · SVG 등은 사이트와 같은 주소에서 스크립트로 돌 수 있다.
+      - name: 바로가기 · 사진과 PDF 아닌 파일 막기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          links=$(git -C .pr-content ls-tree -r HEAD -- content public | awk '$1 == "120000" { sub(/^[^\t]*\t/, ""); print }')
+          if [ -n "$links" ]; then
+            echo "바로가기(심볼릭 링크)는 올릴 수 없습니다:"
+            printf '%s\n' "$links" | sed 's/^/  /'
+            exit 1
+          fi
+          shopt -s nocasematch extglob
+          bad=""
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in public/images/*|public/bulletins/*) ;; *) continue ;; esac
+            mime=$(file -b --mime-type ".pr-content/$f")
+            # 확장자와 실제 내용이 둘 다 사진이거나 둘 다 PDF여야 한다(사진끼리는 확장자가 달라도 된다).
+            case "$f|$mime" in
+              *.webp\|image/@(webp|jpeg|png|gif|avif)|*.jp?(e)g\|image/@(webp|jpeg|png|gif|avif)|*.png\|image/@(webp|jpeg|png|gif|avif)|*.gif\|image/@(webp|jpeg|png|gif|avif)|*.avif\|image/@(webp|jpeg|png|gif|avif)) ;;
+              *.pdf\|application/pdf) ;;
+              *) bad="$bad$f ($mime)"$'\n' ;;
+            esac
+          done < <(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | select(.status != "removed") | .filename')
+          if [ -n "$bad" ]; then
+            echo "사진(webp · jpg · png · gif · avif)과 PDF만 올릴 수 있습니다:"
+            printf '%s' "$bad" | sed 's/^/  /'
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 24
