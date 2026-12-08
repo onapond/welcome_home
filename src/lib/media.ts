@@ -129,17 +129,26 @@ export function isEmbeddableMedia(src: string): boolean {
 
 /**
  * A photo with an optional smaller copy for lists. Content files name the
- * small copy explicitly (`thumb:`); it is never derived from the file name,
- * because photos staff upload by hand have no small copy.
+ * small copy explicitly (`thumb:`); it is not guessed from other file names,
+ * because photos staff upload by hand have no small copy. The one exception is
+ * CMS_UPLOAD below, whose small copy the build always makes.
  */
 export interface ImageRef {
   src: string;
   thumb?: string;
 }
 
+/**
+ * Photos uploaded in the admin screen (/admin, public/admin/config.yml) are named
+ * "YYYYMMDD-<random>.webp" and have no `thumb:`; scripts/cms-thumbs.mjs makes
+ * "YYYYMMDD-<random>-480.webp" next to each one before every build and dev run.
+ */
+const CMS_UPLOAD = /^\/images\/(?:uploads|sermons|news|albums|videos)\/\d{8}-[0-9a-z]+\.webp$/;
+
 /** URL for grids, cards and lists: the small copy when given, else the photo itself. */
 export function thumbUrl(img: ImageRef): string {
-  return mediaUrl(img.thumb ?? img.src);
+  const thumb = img.thumb ?? (CMS_UPLOAD.test(img.src) ? img.src.replace(/\.webp$/, "-480.webp") : undefined);
+  return mediaUrl(thumb ?? img.src);
 }
 
 // ─── Video (sermons · praise · videos) ─────────────────────────────────────────────────
