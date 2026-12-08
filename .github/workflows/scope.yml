@@ -24,8 +24,17 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
+          # 바뀐 파일 목록을 한 번만 받아 뒤 단계도 같은 목록을 쓴다. 받다가 끊기거나(set -e)
+          # 개수가 PR의 바뀐 파일 수와 다르면(API는 최대 3,000개) 검사를 멈춘다.
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' > "$RUNNER_TEMP/pr-files.tsv"
+          want=$(gh api "repos/$REPO/pulls/$PR" --jq '.changed_files')
+          got=$(wc -l < "$RUNNER_TEMP/pr-files.tsv" | tr -d ' ')
+          if [ "$got" != "$want" ]; then
+            echo "바뀐 파일 목록을 다 받지 못했습니다($got / $want) — PR을 나눠 올려 주세요."
+            exit 1
+          fi
           # Renames count both old and new paths (moving src/ into content/ is still a code change).
-          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          files=$(cut -f2,3 "$RUNNER_TEMP/pr-files.tsv" | tr '\t' '\n' | sed '/^$/d')
           outside=$(printf '%s\n' "$files" | grep -vE '^(content/|public/images/|public/bulletins/)' || true)
           if [ -n "$outside" ]; then
             echo "콘텐츠 범위 밖 파일이 있습니다 — 개발자(onapond) 검토 후 병합합니다:"
@@ -55,10 +64,6 @@ jobs:
       # 읽기 전에 막는다: 바로가기(심볼릭 링크)는 러너의 다른 파일을 가리킬 수 있고,
       # 사진 · 주보 폴더의 HTML · SVG 등은 사이트와 같은 주소에서 스크립트로 돌 수 있다.
       - name: 바로가기 · 사진과 PDF 아닌 파일 막기
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
           links=$(git -C .pr-content ls-tree -r HEAD -- content public | awk '$1 == "120000" { sub(/^[^\t]*\t/, ""); print }')
@@ -79,7 +84,7 @@ jobs:
               *.pdf\|application/pdf) ;;
               *) bad="$bad$f ($mime)"$'\n' ;;
             esac
-          done < <(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | select(.status != "removed") | .filename')
+          done < <(awk -F'\t' '$1 != "removed" { print $2 }' "$RUNNER_TEMP/pr-files.tsv")
           if [ -n "$bad" ]; then
             echo "사진(webp · jpg · png · gif · avif)과 PDF만 올릴 수 있습니다:"
             printf '%s' "$bad" | sed 's/^/  /'

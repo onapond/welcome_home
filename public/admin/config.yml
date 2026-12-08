@@ -91,7 +91,7 @@ collections:
         options: [주일예배, 수요예배, 금요기도회, 새벽기도, 특별예배]
         default: 주일예배
         hint: "금요기도회는 「금요예배」 목록에, 나머지는 「주일예배」 목록에 나옵니다"
-      - { name: preacher, label: 설교자, widget: string, required: false, default: 김항우 목사 }
+      - { name: preacher, label: 설교자, widget: string, required: false, hint: "예: 김항우 목사. 모르면 비웁니다" }
       - { name: scripture, label: 본문, widget: string, required: false, hint: "예: 요한복음 3:16" }
       - { name: series, label: 시리즈, widget: string, required: false }
       - { name: video, label: 영상 주소, widget: string, required: false, hint: "유튜브 주소(youtube.com · youtu.be)를 그대로 붙입니다" }
