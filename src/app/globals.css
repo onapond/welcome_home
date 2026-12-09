@@ -263,8 +263,8 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
 
   /*
     주 메뉴: 어느 메뉴에 올리든(또는 키보드로 들어오면) 모든 하위 메뉴 상자가 함께 열린다.
-    열린 목록은 흰 판 위의 글자이고, 마우스가 올라간(또는 키보드가 들어간) 메뉴의 목록만
-    남색 상자가 된다 — 「지금 고른 것 = 남색 채움」. 뒤의 흰 판(::after)은 항목이 가장 많은
+    열린 목록은 모두 흰 판 위의 글자이고, 마우스가 올라간(또는 키보드가 들어간) 줄 하나만
+    남색 채움이 된다 — 「지금 고른 것 = 남색 채움」. 뒤의 흰 판(::after)은 항목이 가장 많은
     메뉴 높이에 맞춘다(--gnb-rows, Header.tsx).
   */
   .gnb::after {
@@ -308,18 +308,10 @@ html:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
     transition: background-color 0.15s, color 0.15s;
   }
 
-  .gnb li:hover > .gnb-sub,
-  .gnb li:focus-within > .gnb-sub {
+  /* 목록은 모두 흰 판 그대로 두고, 마우스가 올라간(또는 키보드가 들어간) 줄 하나만 남색 채움 */
+  .gnb .gnb-sub a:hover,
+  .gnb .gnb-sub a:focus-visible {
     background-color: var(--color-primary);
-  }
-
-  .gnb li:hover > .gnb-sub > li + li > a,
-  .gnb li:focus-within > .gnb-sub > li + li > a {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
-
-  .gnb li:hover > .gnb-sub a,
-  .gnb li:focus-within > .gnb-sub a {
     color: var(--color-white);
   }
 
