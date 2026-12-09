@@ -14,6 +14,13 @@ description: 교회 작업자가 홈페이지 내용을 바꿀 때 — 주보 PD
 - 작성 규칙(파일 이름 · 날짜 · 사진 경로 · 항목)은 `content/README.md`와 각 폴더의 `_template.md`가 원본이다. 처음 다루는 종류면 먼저 읽는다.
 - 사람용 인계서 `docs/worker-setup.md` 2부가 이 규칙을 옮겨 둔 것이다. 규칙을 바꾸면 두 곳을 같이 고친다.
 
+## 개발자 전달 사항 — 시작할 때 먼저 읽는다
+
+개발자(onapond)가 남긴 확인 요청이다. 처리했으면 작업자에게 알리고, 다음 PR 본문에 「전달 사항 N 처리」라고 적는다(이 절은 개발자가 지운다).
+
+1. **(2026-12-09) 특송 영상 날짜** — PR #30(무인 자동 게시 `ChungpaHomepageNoon`)이 `content/videos/2026-12-09.md`(「[특송] 바이올린 독주 l 윤서연 청소년」)를 **12/9**로 올렸다. 12/6 주일 영상이면 파일을 `content/videos/2026-12-06.md`(같은 날 파일이 있으면 `2026-12-06-2.md`)로 옮기고 `date: 2026-12-06`으로 고친다. 어느 날 영상인지 작업자에게 확인한 뒤 고친다.
+2. **(2026-12-09) 자동 게시도 날짜 규칙을 지킨다** — 아래 「할 일별 파일」 표의 영상 · 찬양 줄: 날짜는 예배 · 행사 날짜다. 자동 게시는 사람이 화면을 보지 않고 운영에 나가므로, 날짜 · 제목이 애매한 글은 올리지 말고 PR 본문에 「확인 필요」로 남긴다.
+
 ## 시작 점검 — 세션에서 첫 작업 전에 한 번
 
 1. `gh auth status` — 로그인이 풀렸으면 작업자에게 **별도 터미널 창**에서 `gh auth login --hostname github.com --git-protocol https --web`을 하게 한다(코드 입력은 작업자가).
@@ -91,7 +98,7 @@ main에는 PR로만 들어간다. PR마다 GitHub가 두 검사를 돌린다: **
 | 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/폴더이름/` |
 | 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` — 분류 `category`(예배 · 행사 · 수련회 · 선교 · 교육 · 기타)를 작업자가 말하지 않았으면 2에서 함께 묻는다(「행사로 할까요?」처럼 제안해도 된다) | `public/images/albums/폴더이름/` |
 | 일정 | `content/events/` | `public/images/events/폴더이름/` |
-| 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/폴더이름/` |
+| 영상 · 찬양 | `content/videos/` · `content/praise/` — **날짜는 그 영상의 예배 · 행사 날짜**(주일 영상이면 그 주일). 유튜브 올린 날 · 작업한 날이 아니다. 어느 날 영상인지 모르면 묻는다(무인 실행이면 그 글은 빼고 PR 본문에 적는다) | `public/images/videos/폴더이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
 | 교역자 | `content/staff.yaml` | `public/images/staff/` |
 | 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner.image` · `banner.alt`, 뒤쪽 사진 = `hero.slides` | `public/images/site/` |
