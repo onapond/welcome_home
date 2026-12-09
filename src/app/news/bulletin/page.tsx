@@ -29,7 +29,7 @@ export default function BulletinPage() {
       <PageTitle title={page.heading} lines={[page.intro]} />
       {latest && (
         <section aria-labelledby="bulletin-latest" className="mb-14">
-          <div className="page-wrap max-w-3xl">
+          <div className="page-wrap max-w-5xl">
             <h2 id="bulletin-latest" className="text-xl font-semibold text-primary desk:text-2xl">
               {bulletinTitle(latest)}
             </h2>

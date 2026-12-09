@@ -77,11 +77,12 @@ export default function BulletinView({ bulletin: b }: { bulletin: Bulletin }) {
               <span className="sr-only">(새 창)</span>
             </a>
             <iframe
-              src={pdf}
+              // 쪽 목록을 닫고 폭에 맞춰 크게 보이게 (브라우저 PDF 보기 옵션)
+              src={`${pdf}#view=FitH&navpanes=0`}
               title={`${title} PDF 미리보기`}
               loading="lazy"
               className="mt-6 w-full rounded-xl border-0 bg-white"
-              style={{ height: "80vh", border: "1px solid rgba(43,58,140,0.1)" }}
+              style={{ height: "90vh", minHeight: "640px", border: "1px solid rgba(43,58,140,0.1)" }}
             />
           </>
         ) : pdf ? (

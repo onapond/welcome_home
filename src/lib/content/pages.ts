@@ -306,7 +306,7 @@ export interface HistoryDecade {
   entries: { date: string; text: string; highlight: boolean }[];
 }
 
-/** 연혁을 10년 단위로 묶는다. 최근 연대가 먼저, 연대 안에서는 오래된 순. */
+/** 연혁을 10년 단위로 묶는다. 최근 연대가 먼저, 연대 안에서도 최신순. */
 export function groupHistoryByDecade(
   history: ReturnType<typeof getHistory>,
 ): HistoryDecade[] {
@@ -317,6 +317,6 @@ export function groupHistoryByDecade(
     map.get(decade)!.entries.push(e);
   }
   const decades = [...map.values()].sort((a, b) => b.decade - a.decade);
-  for (const d of decades) d.entries.sort((a, b) => a.date.localeCompare(b.date));
+  for (const d of decades) d.entries.sort((a, b) => b.date.localeCompare(a.date));
   return decades;
 }
