@@ -15,7 +15,7 @@
 
 **12/8~12/9 (끝)** — 사용자 「관리서비스 붙여」 · 「1번 했어. 2번 직접해」 · 「안내문서 만들어」.
 - 관리 화면 https://www.chungpa21.org/admin (Sveltia CMS 5.0.6) — PR #25 병합 `ef0c8d1`. Codex 1~6차(6차 통과, `docs/reviews/2026-12-08-cms-admin-codex-*.md`). 사용자(onapond) 운영 로그인 됨.
-- GitHub App `chungpa21-admin`(App ID 6125119 · Client ID `Iv23liXVeRGKZOi6YFr0` · 설치 190661738, welcome_home만 · Contents/PR 쓰기 · 웹훅 끔). Vercel Production `CMS_GITHUB_CLIENT_ID` · `CMS_GITHUB_CLIENT_SECRET`(사용자가 대시보드로 넣음 · 끝 `…133f81f9`, 안 쓴 2개 삭제). 비밀값은 Preview에 없음.
+- GitHub App `chungpa21-admin`(App ID 6125119 · Client ID `Iv23liXVeRGKZOi6YFr0` · 설치 190661738, welcome_home만 · Contents/PR 쓰기 · 웹훅 끔 · **12/9 공개로 바꿈** — 비공개면 만든 계정 말고는 로그인 단계에서 GitHub 404). Vercel Production `CMS_GITHUB_CLIENT_ID` · `CMS_GITHUB_CLIENT_SECRET`(사용자가 대시보드로 넣음 · 끝 `…133f81f9`, 안 쓴 2개 삭제). 비밀값은 Preview에 없음.
 - **Vercel Git 연동 켬** — main 병합 = 운영 자동 배포. 비밀값만 바꿨을 때는 `vercel redeploy <최근 운영 배포 주소> --target production`.
 - PR #22 교회소식 → 주보 먼저 · PR #23 · #24 작업자 콘텐츠(12/6 설교 · 주보).
 - 협업 개발: `fluent44`(= 김유창 님, 사용자 확인 12/9)가 코드도 고칠 수 있게 `docs/developer-guide.md`(`dev/…` 브랜치 → PR → 개발자 `--admin` 병합). 보호 확인: 규칙 28280771(PR 필수 · scope 필수 · 강제 push/삭제 금지 · 관리자만 우회) · Actions 비밀 0 · 기본 토큰 읽기.
