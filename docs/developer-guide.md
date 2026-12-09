@@ -59,4 +59,4 @@
 1. PR의 바뀐 파일을 읽는다 — 위 「하지 않는 것」을 건드렸는지, 비밀값 · 외부 주소로 보내는 코드가 없는지.
 2. `check` 통과 · Codex 자동 검토 의견 · 미리보기 화면을 확인한다. Codex 의견은 참고일 뿐 병합 조건이 아니다 — 병합은 개발자만 정한다.
 3. 괜찮으면 `gh pr merge <번호> --merge --admin` — `scope` 실패는 코드 PR이라 당연하다. 병합하면 Vercel이 운영에 자동 배포한다.
-4. 비밀값은 계속 **Production에만** 둔다. Preview 환경에 넣으면 협업자 브랜치 코드가 읽을 수 있다.
+4. 비밀값은 계속 **Production에만** 둔다. Preview 환경에 넣으면 협업자 브랜치 코드가 읽을 수 있다. 비밀이 아닌 공개 값은 Preview에도 둔다 — 지금은 `NEXT_PUBLIC_MEDIA_BASE_URL=https://media.chungpa21.org`(없으면 미리보기의 옛 사진이 모두 깨진다, 12/9).
