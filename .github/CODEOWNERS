@@ -1,0 +1,6 @@
+# 코드 PR이 열리면 개발자(onapond)에게 검토 요청이 자동으로 간다 — 서로 알려 줄 필요 없음(2026-12-09).
+# 글 · 사진 · 주보만 바뀐 PR은 요청하지 않는다(작업자가 바로 게시). 아래쪽 줄이 이긴다.
+*                    @onapond
+/content/
+/public/images/
+/public/bulletins/
