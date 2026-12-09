@@ -77,11 +77,13 @@ export default function BulletinView({ bulletin: b }: { bulletin: Bulletin }) {
               <span className="sr-only">(새 창)</span>
             </a>
             <iframe
-              src={pdf}
+              // 쪽 목록을 닫고 폭에 맞춰 크게 보이게 (브라우저 PDF 보기 옵션)
+              src={`${pdf}#view=FitH&navpanes=0`}
               title={`${title} PDF 미리보기`}
               loading="lazy"
-              className="mt-6 w-full rounded-xl border-0 bg-white"
-              style={{ height: "80vh", border: "1px solid rgba(43,58,140,0.1)" }}
+              // 1200px 이상: 옆 메뉴(200px + 간격 48px) 아래 빈자리까지 왼쪽으로 넓힌다. 옆 메뉴 끝(상세 페이지 기준)과 겹치지 않게 위 간격을 늘림. 교회소식 하위 메뉴가 늘면 다시 확인
+              className="mt-6 w-full rounded-xl border-0 bg-white desk:mt-12 desk:-ml-[248px] desk:w-[calc(100%+248px)]"
+              style={{ height: "90vh", minHeight: "640px", border: "1px solid rgba(43,58,140,0.1)" }}
             />
           </>
         ) : pdf ? (
