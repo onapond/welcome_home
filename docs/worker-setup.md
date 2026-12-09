@@ -169,7 +169,7 @@ Claude Code는 같은 규칙을 저장소의 `.claude/skills/content-update/SKIL
 | 소식 · 공지 | `content/news/영문-이름.md` | `public/images/news/폴더이름/` |
 | 사진첩 | `content/albums/YYYY-MM-DD-영문-이름.md` | `public/images/albums/폴더이름/` |
 | 일정 | `content/events/` | `public/images/events/폴더이름/` |
-| 영상 · 찬양 | `content/videos/` · `content/praise/` | `public/images/videos/폴더이름/` |
+| 영상 · 찬양 | `content/videos/` · `content/praise/` — **날짜는 그 영상의 예배 · 행사 날짜**(주일 영상이면 그 주일). 유튜브 올린 날 · 작업한 날이 아니다. 어느 날 영상인지 모르면 묻는다(무인 실행이면 그 글은 빼고 PR 본문에 적는다) | `public/images/videos/폴더이름/` |
 | 페이지 문구 · 예배 시간 · 연락처 | `content/pages/*.yaml` · `content/site.yaml` | — |
 | 교역자 | `content/staff.yaml` | `public/images/staff/` |
 | 홈 첫 화면 슬라이더 | 첫 장 표어 그림 = `content/pages/home.yaml`의 `banner` · 뒤 사진들 = `hero.slides` | `public/images/site/` |
