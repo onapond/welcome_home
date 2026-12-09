@@ -18,8 +18,8 @@
 - GitHub App `chungpa21-admin`(App ID 6125119 · Client ID `Iv23liXVeRGKZOi6YFr0` · 설치 190661738, welcome_home만 · Contents/PR 쓰기 · 웹훅 끔). Vercel Production `CMS_GITHUB_CLIENT_ID` · `CMS_GITHUB_CLIENT_SECRET`(사용자가 대시보드로 넣음 · 끝 `…133f81f9`, 안 쓴 2개 삭제). 비밀값은 Preview에 없음.
 - **Vercel Git 연동 켬** — main 병합 = 운영 자동 배포. 비밀값만 바꿨을 때는 `vercel redeploy <최근 운영 배포 주소> --target production`.
 - PR #22 교회소식 → 주보 먼저 · PR #23 · #24 작업자 콘텐츠(12/6 설교 · 주보).
-- 협업 개발: `fluent44`(김유창 님으로 보임 — 확인 전)가 코드도 고칠 수 있게 `docs/developer-guide.md`(`dev/…` 브랜치 → PR → 개발자 `--admin` 병합). 보호 확인: 규칙 28280771(PR 필수 · scope 필수 · 강제 push/삭제 금지 · 관리자만 우회) · Actions 비밀 0 · 기본 토큰 읽기.
-- **다음 할 일**: 작업자 계정으로 /admin 첫 저장 → scope 통과 → 게시 → 자동 배포 확인(새 scope는 이 PR부터 적용) · `chungpa21c` 초대 수락(12/14까지) · 메가메뉴 「커서 올라간 줄만 파랗게」(협업자 첫 PR 후보) · 홈 슬라이드 「청년 몽골 비전트립」 교체 여부 · 휴대폰 주보 PDF(pdf.js는 새 의존이라 승인 필요).
+- 협업 개발: `fluent44`(= 김유창 님, 사용자 확인 12/9)가 코드도 고칠 수 있게 `docs/developer-guide.md`(`dev/…` 브랜치 → PR → 개발자 `--admin` 병합). 보호 확인: 규칙 28280771(PR 필수 · scope 필수 · 강제 push/삭제 금지 · 관리자만 우회) · Actions 비밀 0 · 기본 토큰 읽기.
+- **다음 할 일**: 작업자 계정으로 /admin 첫 저장 → scope 통과 → 게시 → 자동 배포 확인(새 scope는 이 PR부터 적용) · `chungpa21c` 초대 수락(12/14까지) · 메가메뉴 「커서 올라간 줄만 파랗게」 = **김유창 님이 직접 PR**(사용자 12/9 「메가메뉴는 김유창한테 맡길게」 — 우리는 PR 검토만) · 홈 슬라이드 「청년 몽골 비전트립」 교체 여부 · 휴대폰 주보 PDF(pdf.js는 새 의존이라 승인 필요).
 
 ## 이전 상태 — 2026-12-07 (밤 · m1~m7 · 도메인 전환 끝 · 작업자 자동화)
 
