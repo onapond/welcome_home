@@ -30,7 +30,7 @@
 4. **점검**: `npx tsc --noEmit && npm run lint && npm run build` — 실패하면 고친 뒤 다시.
 5. **커밋**: 메시지는 `[역할] 작업 내용` (예: `[frontend] 메가메뉴 마우스 올린 줄만 하늘색`). 한 PR에는 한 가지 일만.
 6. **올리기**: `git push -u origin dev/…` → `gh pr create --base main` (본문에 무엇을 · 왜 · 어떻게 확인했는지).
-7. **미리보기 · 자동 검토**: PR에 Vercel 봇이 미리보기 주소를 달고, Codex(`chatgpt-codex-connector`)가 자동으로 검토 의견을 단다(기준은 `AGENTS.md`). 미리보기에서 바뀐 화면을 확인하고, Codex 지적은 8번처럼 고친 뒤 개발자에게 PR 주소를 알린다.
+7. **미리보기 · 자동 검토**: PR을 올리면 나머지는 자동이다 — Vercel 봇이 미리보기 주소를 달고, Codex(`chatgpt-codex-connector`)가 검토 의견을 달고(기준은 `AGENTS.md`), 개발자(onapond)에게 검토 요청이 간다(`.github/CODEOWNERS`). **개발자에게 따로 알리지 않는다.** 미리보기에서 바뀐 화면을 확인하고, Codex 지적은 8번처럼 고친다. 병합되거나 의견이 달리면 GitHub가 PR 올린 사람에게 알린다.
 8. **검토 반영**: 개발자가 PR에 남긴 의견은 같은 브랜치에 커밋을 더해 고친다(강제 push 하지 않는다).
 
 ## 하지 않는 것 (바꾸려면 개발자와 먼저 상의)
@@ -43,6 +43,7 @@
 
 ## 개발자(onapond)가 하는 일 — 검토와 병합
 
+0. 코드 PR이 열리면 GitHub가 검토 요청 알림을 보낸다(메일 · GitHub 앱). Claude Code에 「열린 PR 검토해」라고 하면 된다.
 1. PR의 바뀐 파일을 읽는다 — 위 「하지 않는 것」을 건드렸는지, 비밀값 · 외부 주소로 보내는 코드가 없는지.
 2. `check` 통과 · Codex 자동 검토 의견 · 미리보기 화면을 확인한다. Codex 의견은 참고일 뿐 병합 조건이 아니다 — 병합은 개발자만 정한다.
 3. 괜찮으면 `gh pr merge <번호> --merge --admin` — `scope` 실패는 코드 PR이라 당연하다. 병합하면 Vercel이 운영에 자동 배포한다.
