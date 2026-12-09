@@ -21,6 +21,7 @@
 - 협업 개발: `fluent44`(= 김유창 님, 사용자 확인 12/9)가 코드도 고칠 수 있게 `docs/developer-guide.md`(`dev/…` 브랜치 → PR → 개발자 `--admin` 병합). 보호 확인: 규칙 28280771(PR 필수 · scope 필수 · 강제 push/삭제 금지 · 관리자만 우회) · Actions 비밀 0 · 기본 토큰 읽기.
 - **Codex 자동 PR 검토**(사용자 12/9 「2번으로 하되, 위험 요소를 제거해」): `chatgpt-codex-connector` 앱을 onapond의 welcome_home **하나에만** 설치. ChatGPT에 연결된 GitHub 계정 `tlsdygks1992-dotcom`(사용자 본인)을 협업자로 초대 → 수락함. 검토 기준 = 루트 `AGENTS.md`(관리자만 고침 · 바뀌면 P0). Codex는 의견만 — 병합 조건 아님. 저장소 설정(chatgpt.com/settings/code-review): 자동 리뷰 켬 · 리뷰 = 모든 PR · 트리거 = PR 열릴 때 · 철저한 검토 끔 · 크레딧 사용 끔. 실제 첫 자동 검토는 김유창 님 첫 PR에서 확인.
 - `chungpa21c`(교회 계정) 초대 수락 12/9 → 쓰기 권한. 유창 님이 관리 화면에 이 계정으로 로그인함(수락 전엔 「쓰기 권한이 없습니다」).
+- **코드 PR 흐름 자동화**(사용자 12/9 「자동으로 해야지」 · 「오전 9시에 pr 체크하는 형태로 해」): `.github/CODEOWNERS`(코드 PR → onapond 검토 요청 자동) · 매일 09:00 launchd `com.shin.chungpa-morning-review` → `~/Developer/welcome_home-ops/morning-review.sh`(저장소 밖 · 로그 `logs/날짜.log`). 조건 통과 PR만 병합, 아니면 「보류」 댓글. 조건은 `docs/developer-guide.md`. 12/9 시험 실행 정상(대상 0건) · Claude 판정 형식은 PR #32로 시험. **launchd 안에서 claude 판정이 실제로 도는 것은 첫 대상 PR 때 확인**. PR #32 · #33(유창 님 메뉴 · 주보 · 연혁) 12/9 병합.
 - **다음 할 일**: 작업자 계정으로 /admin 첫 저장 → scope 통과 → 게시 → 자동 배포 확인(새 scope는 이 PR부터 적용) · 메가메뉴 「커서 올라간 줄만 파랗게」 = **김유창 님이 직접 PR**(사용자 12/9 「메가메뉴는 김유창한테 맡길게」 — 우리는 PR 검토만) · 홈 슬라이드 「청년 몽골 비전트립」 교체 여부 · 휴대폰 주보 PDF(pdf.js는 새 의존이라 승인 필요).
 
 ## 이전 상태 — 2026-12-07 (밤 · m1~m7 · 도메인 전환 끝 · 작업자 자동화)
