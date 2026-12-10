@@ -11,6 +11,7 @@ import { getSite, getVideos } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd, videoJsonLd } from "@/lib/jsonld";
 import { mediaUrl, thumbUrl, videoEmbedAllow, videoEmbedUrl, videoThumb } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
+import { UNDER_SIDE_NAV } from "@/lib/layout";
 
 export const dynamicParams = false;
 
@@ -65,7 +66,7 @@ export default async function VideoPostPage({ params }: { params: Promise<{ id: 
             : []),
         ]}
       />
-      <div className="page-wrap max-w-3xl">
+      <div className="page-wrap">
         <div className="flex items-center justify-between gap-4">
           <Link href="/news/videos" className="-my-3 inline-flex items-center gap-1 py-3 text-sm font-medium" style={{ color: "var(--color-primary)" }}>
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -82,8 +83,9 @@ export default async function VideoPostPage({ params }: { params: Promise<{ id: 
           </p>
         </header>
 
+        {/* 1200px 이상: 옆 메뉴 아래까지 넓힌다. 제목이 한 줄이어도 옆 메뉴 끝과 겹치지 않게 위 간격을 늘림 */}
         {v.video && (
-          <div className="mt-8 rounded-2xl overflow-hidden" style={{ backgroundColor: "var(--color-dark)" }}>
+          <div className={`mt-8 desk:mt-32 rounded-2xl overflow-hidden ${UNDER_SIDE_NAV}`} style={{ backgroundColor: "var(--color-dark)" }}>
             <VideoFacade
               embedUrl={videoEmbedUrl(v.video)}
               allow={videoEmbedAllow(v.video)}
@@ -94,7 +96,7 @@ export default async function VideoPostPage({ params }: { params: Promise<{ id: 
         )}
 
         {v.body && (
-          <article className="mt-10">
+          <article className="mt-10 max-w-3xl">
             <Markdown>{v.body}</Markdown>
           </article>
         )}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Images } from "lucide-react";
 import { CARD_BORDER, EmptyState, MoreButton, chipStyle, fmtDate } from "@/components/features/news/shared";
+import { UNDER_SIDE_NAV } from "@/lib/layout";
 
 export interface AlbumItem {
   id: string;
@@ -47,7 +48,8 @@ export default function GalleryClient({ items }: { items: AlbumItem[] }) {
           ))}
         </div>
       )}
-      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {/* 1200px 이상: 옆 메뉴 아래까지 넓힌다(위 간격은 옆 메뉴 끝과 겹치지 않게) */}
+      <ul className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 desk:mt-24 ${UNDER_SIDE_NAV}`}>
         {filtered.slice(0, visible).map((a) => (
           <li key={a.id}>
             <Link

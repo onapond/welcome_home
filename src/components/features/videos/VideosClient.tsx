@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import VideoCard, { type VideoItem } from "@/components/features/sermons/VideoCard";
 import { EmptyState, MoreButton, chipStyle } from "@/components/features/news/shared";
+import { UNDER_SIDE_NAV } from "@/lib/layout";
 
 const PAGE_SIZE = 12;
 const ALL = "전체";
@@ -66,7 +67,8 @@ export default function VideosClient({ items }: { items: VideoItem[] }) {
       )}
       {filtered.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* 1200px 이상: 옆 메뉴 아래까지 넓힌다(검색 칸 · 연도 칸 아래라 옆 메뉴와 겹치지 않음) */}
+          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 ${UNDER_SIDE_NAV}`}>
             {filtered.slice(0, visible).map((v) => (
               <VideoCard key={v.id} item={v} />
             ))}

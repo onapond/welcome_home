@@ -9,6 +9,7 @@ import { albumCover, getAlbums, getSite } from "@/lib/content";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { mediaUrl, thumbUrl } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
+import { UNDER_SIDE_NAV } from "@/lib/layout";
 
 export const dynamicParams = false;
 
@@ -72,7 +73,10 @@ export default async function AlbumPage({ params }: { params: Promise<{ id: stri
             <Markdown>{a.body}</Markdown>
           </div>
         )}
-        <PhotoGrid photos={photos} albumTitle={a.title} />
+        {/* 1200px 이상: 옆 메뉴 아래까지 넓힌다. 옆 메뉴 끝과 겹치지 않게 위 간격을 둠 */}
+        <div className={`desk:mt-28 ${UNDER_SIDE_NAV}`}>
+          <PhotoGrid photos={photos} albumTitle={a.title} />
+        </div>
       </div>
     </main>
   );
