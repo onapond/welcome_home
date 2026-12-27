@@ -18,9 +18,9 @@ address:
   # postalCode: 우편번호 5자리를 따옴표로 감싸 적는다 (예: "01234"). TODO(교회 확인): 확인 후 # 를 지우고 적기
 
 # 검색엔진 소유 확인 코드(선택). <meta> 태그의 content="…" 값만 적는다.
-# verification:
-#   google: 구글 서치 콘솔 코드
-#   naver: 네이버 서치어드바이저 코드
+verification:
+  # google: 구글 서치 콘솔 코드
+  naver: 1deac2c167b7fe75ecb936cf009b6dc991da40eb   # 네이버 서치어드바이저 — 지우면 소유 확인이 풀린다
 
 phone: 02-714-0041~3
 fax: 02-711-8166
