@@ -9,8 +9,8 @@
 #   - 교통편 · 주차 안내는 홈에 없다 — location.yaml(교통편) · visit.yaml faq(주차)에 있다.
 
 banner:
-  # 옛 사이트의 2026 표어 배너
-  image: /images/site/home-banner.webp
+  # 2027 표어 배너(표어 영상과 같은 배경 · 붓글씨)
+  image: /images/site/home-banner-2027.webp
   alt: "{{motto.latest.text}}"
 
 firstVisit:
@@ -34,7 +34,6 @@ hero:
     - "{{vision}}"
     - 서울 용산, 함께 걸어가는 공동체
   slides:
-    # 사진: 옛 사이트 앨범에서 고름(2026 CU 몽골 비전트립 · 2025 전교인수련회 · 2025 부활절 칸타타)
-    - { label: 청년 몽골 비전트립, image: /images/site/hero-journey.webp }
-    - { label: 전교인수련회, image: /images/site/hero-together.webp }
-    - { label: 부활절 칸타타, image: /images/site/hero-worship.webp }
+    # 사진: 교회에서 고름(2026-12-27 CU 연말파티 · 2026-12-25 성탄 찬양)
+    - { label: CU 연말파티, image: /images/site/hero-cu-yearend.webp }
+    - { label: 성탄 찬양, image: /images/site/hero-christmas-choir.webp }
