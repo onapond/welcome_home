@@ -28,7 +28,7 @@ export default function Home() {
   const { banner, hero } = getHomePage();
   const slides = [
     { imageUrl: mediaUrl(banner.image), alt: banner.alt, artwork: true },
-    ...hero.slides.map((s) => ({ imageUrl: s.image ? mediaUrl(s.image) : null, alt: s.label })),
+    ...hero.slides.map((s) => ({ imageUrl: s.image ? mediaUrl(s.image) : null, alt: s.label, headline: s.headline })),
   ];
   const sermon = getSermons().find((s) => s.video);
   const albums = getAlbums()
