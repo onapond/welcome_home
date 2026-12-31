@@ -48,6 +48,7 @@ mottos:
   - { year: 2024, text: 우리는 한 가족입니다, keyword: 소속감 }
   - { year: 2025, text: 우리는 여행하는 사람들입니다, keyword: 순례 }
   - { year: 2026, text: 일어나 함께가자, keyword: 동행 }
+  - { year: 2027, text: 깨어나라 일어나라 나아가라, keyword: 나아감 }
 
 # 정기 예배 — icon: sun | moon | heart | sunrise | users | music
 # 이름 · 시간 · 장소는 옛 사이트 「예배시간」 그림(2025-10)대로 (2차 이전 m5, 11/28).
