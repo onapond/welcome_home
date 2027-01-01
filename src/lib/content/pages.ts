@@ -45,6 +45,8 @@ export const homeSchema = z.strictObject({
       .array(
         z.strictObject({
           label: text,
+          // 이 사진에만 쓰는 큰 문구. 비우면 위 headline(표어)이 나온다.
+          headline: optional(text),
           image: z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? null : v), optional(mediaPath)),
         }),
       )

@@ -11,6 +11,8 @@ export interface HomeSlide {
   alt: string;
   /** 글귀가 그림 안에 들어 있는 장(표어 배너) — 위에 표어 글을 얹지 않고 그림 전체가 보이게 둔다 */
   artwork?: boolean;
+  /** 이 사진에만 쓰는 큰 문구 — 없으면 공통 headline */
+  headline?: string;
 }
 
 export interface HomeSliderProps {
@@ -112,7 +114,7 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
                 fill
                 sizes="100vw"
                 priority={i === 0}
-                className="object-contain md:object-cover md:object-[85%_50%]"
+                className="object-contain md:object-cover md:object-center"
               />
             </>
           ) : !slide.imageUrl ? (
@@ -133,7 +135,9 @@ export default function HomeSlider({ slides, headline, lines }: HomeSliderProps)
               />
               <div className="absolute inset-0 bg-black/45" />
               <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-white">
-                <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight">{headline}</p>
+                <p className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight text-balance break-keep">
+                  {slide.headline ?? headline}
+                </p>
                 <p className="mt-3 text-sm leading-relaxed text-white/90 md:mt-5 md:text-xl">
                   {lines.map((line, j) => (
                     <span key={j} className="block">
